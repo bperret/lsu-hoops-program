@@ -1,0 +1,96 @@
+# LSU Hoops Gameday Program
+
+A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
+
+- **Cadence:** weekly, Mondays
+- **Current version:** 1.3
+- **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
+
+## Pages
+
+| Page | What it holds |
+|---|---|
+| Cover | Record, ranking, tournament odds, ticket stub for the next game |
+| Schedule | Next-game card with countdown, upcoming and results views, filters, Torvik win odds, box scores, calendar links |
+| Roster | Player cards with season stats; tap for background, stats, highlights, YouTube link; coaching staff |
+| Stats | Team vs opponent, KenPom, Torvik four factors, sortable player table |
+| March odds | Tournament odds, seed projections, title odds, how the 76-team field works |
+| How we play | Scouting report and press diagram |
+| Storylines | SEC vote, how the roster came together |
+| Future Tigers | 2027 recruiting class |
+| Tradition | Program history |
+| Fan guide | Season calendar, how to watch, glossary |
+| About | Changelog, update checklist, sources, accessibility notes |
+
+## Where the data lives
+
+All content is in plain arrays at the top of the script in `index.html`:
+
+| Constant | Contents |
+|---|---|
+| `EDITION` | Weekly edition label, dates, results-through date, end of the coming week (drives the "This week" scouting and the stale notice) |
+| `VERSION`, `UPDATED`, `RANK` | Version, update date, AP rank |
+| `G` | Every game. Finished games have `s` (score), `lsu` and `opp` box rows, `top`, `rec`. Upcoming games have `t` (ISO time, Central), `tv`, `wp` (Torvik win %), `pj` (projected score) |
+| `P` | Players: bio, per-game stats `st`, highlights, watch note |
+| `TEAM`, `KP`, `TR` | Team per-game stats, KenPom, Torvik |
+| `ODDS`, `PROJ`, `TITLE` | Tournament odds, bracket projections, title odds |
+| `POLLS`, `NEWS` | Weekly AP and Coaches ranks; daily-dose headlines (newest first) |
+| `RECRUITS`, `SCOUT` | 2027 signees; scouting notes for opponents in the coming week (matched by opponent name) |
+| `LOG`, `SRCS` | Changelog and source dates shown on the About page |
+
+Box rows are FG, FGA, 3P, 3PA, FT, FTA, ORB, TRB, AST, STL, BLK, TOV, PF.
+
+Record, projected finish, next game, countdown and the status strip are all derived from `G`. Do not hard-code them.
+
+## Monday edition checklist (about 30 minutes)
+
+Set `EDITION` first (label, date, next, nextLabel, thru, weekEnd). Breaking news midweek waits for Monday unless it changes the schedule.
+
+
+1. In `G`, add `s`, `lsu`, `opp`, `top` and `rec` to the finished game. Delete its `wp` and `pj`. Source: Sports-Reference game log.
+2. Update `RANK` after the Monday AP poll.
+3. Refresh `P[].st` from Sports-Reference per-game stats.
+4. Refresh `TEAM`, `KP`, `TR`, and every remaining game's `wp` and `pj` from Torvik.
+5. Add a `POLLS` row each Monday and new `NEWS` items. Swap `SCOUT` to the next opponent.
+6. Refresh `ODDS`, `PROJ`, `TITLE`. Add NET once the NCAA publishes it.
+7. Update player highlights and storylines.
+8. Bump `VERSION` and `UPDATED`. Add a `LOG` entry. Update `SRCS` dates.
+9. Run a syntax check and phone and desktop screenshots, then republish.
+
+## Sources
+
+Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN Bracketology (Lunardi), VegasInsider, Fanatics via Yahoo, NCAA.org, AP, CBS Sports, On3, Tiger Rag, The Reveille, And The Valley Shook, TigerDroppings.
+
+## Accessibility and mobile
+
+- Skip link. Each page title takes focus on navigation, and a live region announces the page.
+- Bottom tab bar under 700px (Home, Games, Roster, Stats, More), with safe-area padding.
+- Status strip with record, last five and next game on every page.
+- All targets 44px or larger. Visible gold focus ring.
+- Tables have captions, row and column headers, sticky first column, and `aria-sort` on sortable headers.
+- Dialogs return focus to the control that opened them. Esc closes them.
+- Win and loss are shown as text, not by color alone.
+- Spinning ball stops under reduced motion. Light and dark themes.
+
+## Changelog
+
+### 1.3 (Nov. 30, 2026)
+- Weekly cadence: edition stamp, weekly dose, scouting for every game in the coming week, "Played, score next edition" state, stale-edition notice, Monday checklist.
+
+### 1.2 (Nov. 30, 2026)
+- Fan critique pass. Added daily dose headlines, poll climb chart, Future Tigers page, next-opponent scouting, fan picks with homer meter (saved on the device only), tickets link on home games.
+- Updated AP No. 17 and Coaches No. 18. Added LSU hiring Jeffrey Kessler to the SEC vote storyline.
+- Added the "Last 5" label to the header results row.
+
+### 1.1 (Nov. 29, 2026)
+- Added Schedule game center: next-game countdown, upcoming and results views, filters, Torvik win odds, projected scores, Google Calendar links.
+- Added box scores for all 8 games, with top performers and recaps.
+- Added Stats page and March odds page.
+- Added season stats to roster cards and player sheets.
+- Mobile and accessibility pass (see above).
+- Fixed: the 2027 NCAA field is 76 teams, not 68.
+- Fixed: defensive rebounding now shows the season rate (about 70%).
+- Confirmed: Ole Miss is Sat., Feb. 6, 3 p.m., ESPN2.
+
+### 1.0 (Nov. 29, 2026)
+- First edition: cover, roster, schedule, scouting report, storylines, tradition, fan guide.
