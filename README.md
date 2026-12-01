@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 1.9
+- **Current version:** 2.0
 - **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
 
 ## Pages
@@ -35,7 +35,7 @@ All content is in plain arrays at the top of the script in `index.html`:
 | `TEAM`, `KP`, `TR` | Team per-game stats, KenPom, Torvik |
 | `ODDS`, `PROJ`, `TITLE` | Tournament odds, bracket projections, title odds |
 | `POLLS`, `NEWS` | Weekly AP and Coaches ranks; daily-dose headlines (newest first) |
-| `RECRUITS`, `SCOUT` | 2027 signees; scouting notes for opponents in the coming week (matched by opponent name) |
+| `RECRUITS`, `SCOUT` | 2027 signees; full scouting report per opponent in the coming week, matched by opponent name: record, conference, coach, team colors (c1, c2), team snapshot rows, lineupLabel ("Probable starters" when a lineup is reported, else "Players to know"), five players (number, name, pos, class, from, one-line stat, expandable stat pairs, note), bench note, keys to the game, sources. Sourced numbers only; leave a field blank rather than guess |
 | `RAFTERS` | Retired jerseys shown on the Tradition page |
 | `RUMORS` | Rumor Mill cards on the Storylines page (the page shows the top 6 by heat; keep at most 6 entries each week): title, claim, heat 1-5, reality check, source label and link. Real chatter only, labeled unverified; never crimes, personal conduct, health or family claims |
 | `LOG`, `SRCS` | Changelog and source dates shown on the About page |
@@ -75,6 +75,9 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 - Spinning ball stops under reduced motion. Light and dark themes.
 
 ## Changelog
+
+### 2.0 (Dec. 1, 2026)
+- This Week scouting reports with opponent lineups and tap-to-expand player stats.
 
 ### 1.9 (Nov. 30, 2026)
 - Player name in each player sheet links to the official LSU roster (photos and bios).
