@@ -48,6 +48,8 @@ Record, projected finish, next game, countdown and the status strip are all deri
 
 Set `EDITION` first (label, date, next, nextLabel, thru, weekEnd). Breaking news midweek waits for Monday unless it changes the schedule.
 
+Fan sources for the Rumor Mill and weekly dose: TigerDroppings LSU Basketball board and Rant (read directly), posts on X as quoted by news roundups, and r/LSUbasketball. Reddit is blocked for Claude's web tools, so use r/LSUbasketball only when Benton pastes posts or screenshots into the Monday session; never work around the block. Credit the subreddit and the post when used.
+
 
 1. In `G`, add `s`, `lsu`, `opp`, `top` and `rec` to the finished game. Delete its `wp` and `pj`. Source: Sports-Reference game log.
 2. Update `RANK` after the Monday AP poll.
