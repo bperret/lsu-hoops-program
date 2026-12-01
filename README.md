@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.2
+- **Current version:** 2.3
 - **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
 
 ## Pages
@@ -16,6 +16,7 @@ A living gameday program for the 2026-27 LSU men's basketball season. Built as o
 | Stats | Team vs opponent, KenPom, Torvik four factors, sortable player table |
 | March odds | Tournament odds, seed projections, title odds, how the 76-team field works |
 | How we play | Scouting report and press diagram |
+| Legend of tPear | Will Wade's saga (`SAGA`, `LORE`, `ERAS`); add to the Epilogue as the season goes |
 | Storylines | SEC vote, how the roster came together, Rumor Mill |
 | Future Tigers | 2027 recruiting class |
 | Tradition | Program history |
@@ -77,6 +78,9 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 - Spinning ball stops under reduced motion. Light and dark themes.
 
 ## Changelog
+
+### 2.3 (Dec. 1, 2026)
+- New Legend of tPear page.
 
 ### 2.2 (Dec. 1, 2026)
 - Losses on Road to Nashville are black with a white L; scouting players now carry official roster numbers and bios.
