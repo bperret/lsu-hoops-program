@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.4.1
+- **Current version:** 2.4.2
 - **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
 
 ## Pages
@@ -78,6 +78,9 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 - Spinning ball stops under reduced motion. Light and dark themes.
 
 ## Changelog
+
+### 2.4.2 (Dec. 1, 2026)
+- Smaller theme button on desktop.
 
 ### 2.4.1 (Dec. 1, 2026)
 - Theme switch (Auto, Dark, Light), saved in localStorage as `lsu-theme`.
