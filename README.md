@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 1.6
+- **Current version:** 1.7
 - **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
 
 ## Pages
@@ -20,7 +20,7 @@ A living gameday program for the 2026-27 LSU men's basketball season. Built as o
 | Future Tigers | 2027 recruiting class |
 | Tradition | Program history |
 | Fan guide | Season calendar, how to watch, glossary |
-| About | Changelog, update checklist, sources, accessibility notes |
+| About (unlisted) | Changelog, update checklist, sources. No menu link; opens only at `#desk-b7q4`. Not secure: the repo and page source are public. |
 
 ## Where the data lives
 
@@ -37,7 +37,7 @@ All content is in plain arrays at the top of the script in `index.html`:
 | `POLLS`, `NEWS` | Weekly AP and Coaches ranks; daily-dose headlines (newest first) |
 | `RECRUITS`, `SCOUT` | 2027 signees; scouting notes for opponents in the coming week (matched by opponent name) |
 | `RAFTERS` | Retired jerseys shown on the Tradition page |
-| `RUMORS` | Rumor Mill cards on the Storylines page: title, claim, heat 1-5, reality check, source label and link. Real chatter only, labeled unverified; never crimes, personal conduct, health or family claims |
+| `RUMORS` | Rumor Mill cards on the Storylines page (the page shows the top 6 by heat; keep at most 6 entries each week): title, claim, heat 1-5, reality check, source label and link. Real chatter only, labeled unverified; never crimes, personal conduct, health or family claims |
 | `LOG`, `SRCS` | Changelog and source dates shown on the About page |
 
 Box rows are FG, FGA, 3P, 3PA, FT, FTA, ORB, TRB, AST, STL, BLK, TOV, PF.
@@ -75,6 +75,9 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 - Spinning ball stops under reduced motion. Light and dark themes.
 
 ## Changelog
+
+### 1.7 (Nov. 30, 2026)
+- Rumor Mill capped at 6; sneaker trails moved into the hero and footer; schedule win bars fixed and list centered; Stats sections collapse; combined Make the Tournament graphic; How We Play tightened; jersey icon in Up in the Rafters; About page unlisted.
 
 ### 1.6 (Nov. 30, 2026)
 - Added favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png and site.webmanifest for bookmarks and home screens.
