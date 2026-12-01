@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 1.3
+- **Current version:** 1.4
 - **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
 
 ## Pages
@@ -16,7 +16,7 @@ A living gameday program for the 2026-27 LSU men's basketball season. Built as o
 | Stats | Team vs opponent, KenPom, Torvik four factors, sortable player table |
 | March odds | Tournament odds, seed projections, title odds, how the 76-team field works |
 | How we play | Scouting report and press diagram |
-| Storylines | SEC vote, how the roster came together |
+| Storylines | SEC vote, how the roster came together, Rumor Mill |
 | Future Tigers | 2027 recruiting class |
 | Tradition | Program history |
 | Fan guide | Season calendar, how to watch, glossary |
@@ -36,6 +36,7 @@ All content is in plain arrays at the top of the script in `index.html`:
 | `ODDS`, `PROJ`, `TITLE` | Tournament odds, bracket projections, title odds |
 | `POLLS`, `NEWS` | Weekly AP and Coaches ranks; daily-dose headlines (newest first) |
 | `RECRUITS`, `SCOUT` | 2027 signees; scouting notes for opponents in the coming week (matched by opponent name) |
+| `RUMORS` | Rumor Mill cards on the Storylines page: title, claim, heat 1-5, reality check, source label and link. Real chatter only, labeled unverified; never crimes, personal conduct, health or family claims |
 | `LOG`, `SRCS` | Changelog and source dates shown on the About page |
 
 Box rows are FG, FGA, 3P, 3PA, FT, FTA, ORB, TRB, AST, STL, BLK, TOV, PF.
@@ -73,6 +74,10 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 - Spinning ball stops under reduced motion. Light and dark themes.
 
 ## Changelog
+
+### 1.4 (Nov. 30, 2026)
+- Added the Rumor Mill to Storylines.
+- Monday editions now prepared by a scheduled task (Mondays 2:39 p.m. Central), which pushes to this repo.
 
 ### 1.3 (Nov. 30, 2026)
 - Weekly cadence: edition stamp, weekly dose, scouting for every game in the coming week, "Played, score next edition" state, stale-edition notice, Monday checklist.
