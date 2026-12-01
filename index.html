@@ -178,6 +178,40 @@ th[aria-sort=ascending] button::after{content:" ▴"}
 .log b{font:800 19px "Barlow Condensed",sans-serif;display:block}
 .log ul{margin:6px 0 0;padding-left:18px}
 .more{display:none}
+.ff{display:grid;gap:4px;margin-top:6px}
+.ffr{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 5.5em;gap:8px;align-items:center;padding:6px 8px;background:var(--panel)}
+.ffh{order:-1;background:none;font:800 15px "Barlow Condensed",sans-serif;padding-block:0}
+.ffh span{text-align:right}
+.ffl small{display:block;font-size:12px;color:var(--soft)}
+.ffv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ffv.win{color:var(--hi);font-weight:800}
+.ffv.win::before{content:"▲ ";font-size:11px}
+.db h4 .hint{font:500 14px Barlow;color:var(--soft);margin-left:6px}
+.road{margin-top:30px;text-align:center}
+.road h3{font-size:26px}
+.roadg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:12px;text-align:center}
+.rg{border:0;cursor:pointer;padding:6px 2px 5px;min-height:64px;font:inherit;display:grid;align-content:center;gap:1px;position:relative;background:var(--panel);color:var(--ink)}
+.rg small{font-size:11px;line-height:1.1;opacity:.85}
+.rg b{font:800 14px "Barlow Condensed",sans-serif;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg em{font:400 13px Graduate,serif;font-style:normal}
+.rg.w{background:var(--pur);color:#fff}
+.rg.w em{color:var(--gold)}
+.rg.l{background:#7a1d1d;color:#fff}
+.rg.sec{box-shadow:inset 0 -4px 0 var(--gold)}
+.rg.nx{outline:3px solid var(--gold);outline-offset:2px}
+.rg:hover{filter:brightness(1.08)}
+.roadkey{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:10px}
+.rk{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.rk.w{background:var(--pur)}.rk.l{background:#7a1d1d}.rk.u{background:linear-gradient(90deg,color-mix(in srgb,var(--pur) 15%,var(--panel)),color-mix(in srgb,var(--pur) 70%,var(--panel)))}.rk.sec{background:var(--panel);box-shadow:inset 0 -4px 0 var(--gold)}
+@media(max-width:600px){.roadg{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}}
+@media(max-width:600px){
+ .score{flex-wrap:nowrap;gap:8px}
+ .score div{padding:6px 8px;flex:1 1 0}
+ .score b{font-size:24px}
+ .score span{font-size:12px}
+ .hero h2{font-size:40px}
+ .hero .art{max-width:280px;margin:0 auto}
+}
 .wkh{text-align:center;margin:8px 0 12px}
 .scs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;max-width:980px;margin:0 auto 20px}
 .sc{border:1px solid var(--line);background:var(--bg);overflow:hidden}
@@ -389,6 +423,12 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Who to watch</h3><p>Donovan Dent runs everything: 16.5 points, 9.5 assists and 3.0 steals a game. He hit the shot that beat Gonzaga.</p><a href="#roster">Full roster</a></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">📈</i>How good are they?</h3><p>The computers say top 35 nationally, not top 20 yet. Bart Torvik gives LSU a 92% chance to make the NCAA Tournament.</p><a href="#tourney">March odds</a></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">⚖️</i>The big story</h3><p>SEC presidents meet Thursday, Dec. 3, to vote on whether to remove LSU from the league over the RJ Luis case.</p><a href="#story">Storylines</a></div>
+ </div>
+ <div class="wrap road">
+  <h3><i class="emo" aria-hidden="true">🛣️</i>Road to Nashville</h3>
+  <p class="src" id="roadSum"></p>
+  <div class="roadg" id="road"></div>
+  <p class="roadkey"><span><i class="rk w"></i>Win</span><span><i class="rk l"></i>Loss</span><span><i class="rk u"></i>Upcoming: darker means more likely to win</span><span><i class="rk sec"></i>SEC game</span></p>
  </div>
  <div class="wrap cols" style="margin-top:28px">
   <div><h3><i class="emo" aria-hidden="true">☕</i>The weekly dose</h3><p class="src" id="doseWk"></p><div class="dose" id="dose"></div></div>
@@ -629,7 +669,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 
 <script>
 {
-const VERSION="2.0";
+const VERSION="2.1";
 const UPDATED="Nov. 30, 2026";
 /* Weekly cadence: one edition every Monday after the AP poll. */
 const EDITION={label:"Week of Nov. 30",date:"2026-11-30",next:"2026-12-07",nextLabel:"Mon. Dec. 7",thru:"Nov. 26",weekEnd:"2026-12-07T00:00:00-06:00"};
@@ -760,7 +800,7 @@ const ODDS=[{h:"Projected record",v:null,f:"22-10",s:"Torvik and TeamRankings ag
 const PROJ=[["ESPN, Joe Lunardi","No. 7 seed","Nov. 24"],["Bart Torvik","Seed 6.3 on average","Nov. 29"],["TeamRankings","No. 6 seed, 22nd overall","Nov. 29"],["Lunardi, first in-season","No. 11 seed","Nov. 10"],["NCAA NET","Not released yet","Nov. 29"]];
 const TITLE=[["BetMGM","+3000","Late Oct."],["Bet365","+3500","Late Oct."],["Caesars","+3500","Late Oct."],["Fanatics","+4000","Nov. 10"],["DraftKings","+4500","Late Oct."],["FanDuel","+5000","Late Oct."]];
 const TERMS=[["Press","Guarding the other team the full length of the court to force turnovers. LSU's identity."],["Trap","Two defenders swarm the ball handler, usually near a sideline or corner."],["The paint","The painted lane under the basket. LSU scores most of its points there."],["Net rating","Points scored minus points allowed per 100 possessions, adjusted for opponent. KenPom and Torvik publish it."],["Effective FG%","Field goal percentage with threes counted as 1.5 makes."],["NET","The NCAA's official ranking, used by the selection committee to sort teams and quadrants."],["Quad 1 win","A win over a strong opponent, graded by location. The committee counts these."],["Bracketology","Projecting the NCAA Tournament field before Selection Sunday."],["Opening Round","The 12 games that start the 76-team tournament."],["Transfer portal","How college players change schools. Most of this roster came through it."],["Fifth-year senior","A player in a fifth college season. Dent and Clark won theirs in court."],["PMAC","The Pete Maravich Assembly Center, LSU's home arena since 1972."]];
-const LOG=[{v:"2.0",d:"Dec. 1, 2026",i:["This Week is now a full scouting report for each opponent: team snapshot, probable starters in the opponent's colors, tap any player for key stats and a note, bench notes, keys to the game and sources."]},{v:"1.9",d:"Nov. 30, 2026",i:["Player names in the player sheet now link to the official LSU roster for photos and bios."]},{v:"1.8",d:"Nov. 30, 2026",i:["Phones and tablets: the yellow status ribbon shrinks to one line (record, AP rank, next game) once you scroll down, and the bottom tab bar drops to icons only while you scroll down. Both return to full size at the top or when you scroll back up."]},{v:"1.7",d:"Nov. 30, 2026",i:["Rumor Mill capped at the top 6 each week.","Sneaker trails now walk along the bottom of the cover hero and the footer.","Schedule on desktop: win-chance bars show again, the list is centered at a readable width, and the next-game card is balanced.","Stats page: sections expand and collapse, with Expand All and Collapse All. KenPom and Torvik tables sit side by side.","March Odds: one combined Make the Tournament graphic with both models.","How We Play: diagram and the two game plans side by side, four compact cards below.","Up in the Rafters uses a jersey icon in place of the emoji.","About page is unlisted: no menu link; it opens only from a private address."]},{v:"1.6",d:"Nov. 30, 2026",i:["Bookmark and home-screen icon: a tiger-striped basketball on LSU purple with a gold border."]},{v:"1.5",d:"Nov. 30, 2026",i:["Layout pass at 360, 768, 1024, 1440 and 1920 wide: fixed the brand overlapping the menu, the menu running off tablets (tablets now get the bottom tab bar), and the empty column in This Week.","Centered view: page titles, intros, filters, the status strip, the hero and stat rows are centered.","Title Case for every title, menu item and button.","Jersey graphics on every roster card and player sheet, sneaker trails, and emoji section icons.","New on Tradition: Up in the Rafters (the five retired jerseys) and The Deaf Dome (PMAC history and traditions)."]},{v:"1.4",d:"Nov. 30, 2026",i:["New Rumor Mill on the Storylines page: the wildest TigerDroppings and X theories of the week, with a heat rating, a reality check and a link to each source.","Weekly Monday edition now prepared by a scheduled task."]},{v:"1.3",d:"Nov. 30, 2026",i:["Moved to a weekly cadence: a new edition every Monday after the polls.","Edition stamp in the header and footer, with the date of the next edition.","\"Daily dose\" is now the weekly dose.","Schedule shows scouting for every game in the coming week, not only the next game.","Games played after the edition date show \"Played, score next edition\" until Monday.","A notice appears if the edition is more than a week old.","About page: Monday edition checklist."]},{v:"1.2",d:"Nov. 30, 2026",i:["Fan critique pass (a lifelong-LSU-fan review).","New daily dose on the cover: dated headlines, newest first.","New poll climb chart on the cover: AP rank each week, plus the Coaches poll in the header.","New Future Tigers page: the No. 1 2027 recruiting class.","Scouting report for the next opponent on the Schedule page.","Make your own picks for every upcoming game, with a homer meter against Torvik. Picks stay on this device.","Tickets link on every home game.","Updated: AP No. 17, Coaches No. 18. SEC vote storyline adds LSU hiring Jeffrey Kessler.","Fixed: added the \"Last 5\" label to the results row in the header."]},{v:"1.1",d:"Nov. 29, 2026",i:["New Schedule game center: next-game card with countdown, upcoming and results views, filters, Torvik win odds and projected scores for every game, add-to-calendar links.","Box score for every finished game: team stats vs opponent, top performers and a short recap.","New Stats page: team vs opponent bars, KenPom and Torvik ratings with four factors, sortable player stats.","New March odds page: tournament odds, seed projections, title odds, and how the 76-team field works.","Season stats added to every player card and player sheet.","Mobile and accessibility pass: bottom tab bar on phones, status strip with record and next game, skip link, focus moves to each page title, labeled tables with sort state, focus returns after closing a sheet.","Fixed: the NCAA field is 76 teams in 2027, not 68.","Fixed: defensive rebounding note now shows the season rate (about 70%), not one game.","Confirmed: Ole Miss is Saturday, Feb. 6, 3 p.m. on ESPN2."]},{v:"1.0",d:"Nov. 29, 2026",i:["First edition: cover, roster with player sheets, schedule, scouting report, storylines, tradition and fan guide."]}];
+const LOG=[{v:"2.1",d:"Dec. 1, 2026",i:["New on the cover: Road to Nashville, every game of the season in one grid. Wins in purple; upcoming games shaded by Torvik win chance; SEC games underlined in gold; tap any game.","Every box score now shows the four factors (shooting, turnovers, offensive rebounding, free throw rate) with who won each.","Phone hero: the three stat boxes fit on one row and the artwork is smaller.","Hint text in headings keeps normal case."]},{v:"2.0",d:"Dec. 1, 2026",i:["This Week is now a full scouting report for each opponent: team snapshot, probable starters in the opponent's colors, tap any player for key stats and a note, bench notes, keys to the game and sources."]},{v:"1.9",d:"Nov. 30, 2026",i:["Player names in the player sheet now link to the official LSU roster for photos and bios."]},{v:"1.8",d:"Nov. 30, 2026",i:["Phones and tablets: the yellow status ribbon shrinks to one line (record, AP rank, next game) once you scroll down, and the bottom tab bar drops to icons only while you scroll down. Both return to full size at the top or when you scroll back up."]},{v:"1.7",d:"Nov. 30, 2026",i:["Rumor Mill capped at the top 6 each week.","Sneaker trails now walk along the bottom of the cover hero and the footer.","Schedule on desktop: win-chance bars show again, the list is centered at a readable width, and the next-game card is balanced.","Stats page: sections expand and collapse, with Expand All and Collapse All. KenPom and Torvik tables sit side by side.","March Odds: one combined Make the Tournament graphic with both models.","How We Play: diagram and the two game plans side by side, four compact cards below.","Up in the Rafters uses a jersey icon in place of the emoji.","About page is unlisted: no menu link; it opens only from a private address."]},{v:"1.6",d:"Nov. 30, 2026",i:["Bookmark and home-screen icon: a tiger-striped basketball on LSU purple with a gold border."]},{v:"1.5",d:"Nov. 30, 2026",i:["Layout pass at 360, 768, 1024, 1440 and 1920 wide: fixed the brand overlapping the menu, the menu running off tablets (tablets now get the bottom tab bar), and the empty column in This Week.","Centered view: page titles, intros, filters, the status strip, the hero and stat rows are centered.","Title Case for every title, menu item and button.","Jersey graphics on every roster card and player sheet, sneaker trails, and emoji section icons.","New on Tradition: Up in the Rafters (the five retired jerseys) and The Deaf Dome (PMAC history and traditions)."]},{v:"1.4",d:"Nov. 30, 2026",i:["New Rumor Mill on the Storylines page: the wildest TigerDroppings and X theories of the week, with a heat rating, a reality check and a link to each source.","Weekly Monday edition now prepared by a scheduled task."]},{v:"1.3",d:"Nov. 30, 2026",i:["Moved to a weekly cadence: a new edition every Monday after the polls.","Edition stamp in the header and footer, with the date of the next edition.","\"Daily dose\" is now the weekly dose.","Schedule shows scouting for every game in the coming week, not only the next game.","Games played after the edition date show \"Played, score next edition\" until Monday.","A notice appears if the edition is more than a week old.","About page: Monday edition checklist."]},{v:"1.2",d:"Nov. 30, 2026",i:["Fan critique pass (a lifelong-LSU-fan review).","New daily dose on the cover: dated headlines, newest first.","New poll climb chart on the cover: AP rank each week, plus the Coaches poll in the header.","New Future Tigers page: the No. 1 2027 recruiting class.","Scouting report for the next opponent on the Schedule page.","Make your own picks for every upcoming game, with a homer meter against Torvik. Picks stay on this device.","Tickets link on every home game.","Updated: AP No. 17, Coaches No. 18. SEC vote storyline adds LSU hiring Jeffrey Kessler.","Fixed: added the \"Last 5\" label to the results row in the header."]},{v:"1.1",d:"Nov. 29, 2026",i:["New Schedule game center: next-game card with countdown, upcoming and results views, filters, Torvik win odds and projected scores for every game, add-to-calendar links.","Box score for every finished game: team stats vs opponent, top performers and a short recap.","New Stats page: team vs opponent bars, KenPom and Torvik ratings with four factors, sortable player stats.","New March odds page: tournament odds, seed projections, title odds, and how the 76-team field works.","Season stats added to every player card and player sheet.","Mobile and accessibility pass: bottom tab bar on phones, status strip with record and next game, skip link, focus moves to each page title, labeled tables with sort state, focus returns after closing a sheet.","Fixed: the NCAA field is 76 teams in 2027, not 68.","Fixed: defensive rebounding note now shows the season rate (about 70%), not one game.","Confirmed: Ole Miss is Saturday, Feb. 6, 3 p.m. on ESPN2."]},{v:"1.0",d:"Nov. 29, 2026",i:["First edition: cover, roster with player sheets, schedule, scouting report, storylines, tradition and fan guide."]}];
 const SRCS=[["Results, box scores, player stats","Sports-Reference; ESPN","Nov. 29"],["Schedule, times, TV","LSU Athletics (Oct. 7 release)","Nov. 29"],["Win odds, projected scores, T-Rank","Bart Torvik","Nov. 29"],["KenPom ratings","KenPom","Nov. 29"],["Bracket projections","ESPN Lunardi; TeamRankings","Nov. 24-29"],["Title odds","VegasInsider; Fanatics via Yahoo","Late Oct., Nov. 10"],["Roster and bios","LSU Athletics; school and club bios","Nov. 29"],["Polls","AP; USA Today Coaches","Nov. 30"],["Recruiting","LSU Athletics; Tiger Rag; 247Sports","Nov. 30"],["Opponent scouting","Field Level Media","Nov. 30"],["Rafters and PMAC history","LSU Athletics Hall of Fame; LSU record book; The Reveille; TigerDroppings","Nov. 30"],["Rumor Mill","TigerDroppings; posts on X via Saturday Down South, College Football Network, Yahoo; Yardbarker","Nov. 30"],["Quotes and storylines","AP, CBS, ESPN, On3, Tiger Rag, Reveille, ATVS, TigerDroppings","Nov. 29"]];
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -864,6 +904,13 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)close();});
 
 const BOXH=["FG","3PT","FT","Off. reb","Rebounds","Assists","Steals","Blocks","Turnovers","Fouls"];
 const boxRows=g=>{const a=g.lsu,b=g.opp;const pr=(m,x)=>`${m}-${x}`;const r=[[pr(a[0],a[1])+` (${(a[0]/a[1]*100).toFixed(0)}%)`,pr(b[0],b[1])+` (${(b[0]/b[1]*100).toFixed(0)}%)`],[pr(a[2],a[3]),pr(b[2],b[3])],[pr(a[4],a[5]),pr(b[4],b[5])],[a[6],b[6]],[a[7],b[7]],[a[8],b[8]],[a[9],b[9]],[a[10],b[10]],[a[11],b[11]],[a[12],b[12]]];return r.map((x,i)=>`<tr><th scope="row">${BOXH[i]}</th><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("");};
+/* Dean Oliver's four factors, computed from each game's box score */
+const fourF=g=>{const a=g.lsu,b=g.opp;
+ const efg=x=>(x[0]+0.5*x[2])/x[1]*100, tov=x=>x[11]/(x[1]+0.44*x[5]+x[11])*100, ftr=x=>x[5]/x[1]*100;
+ const orb=(x,y)=>x[6]/(x[6]+(y[7]-y[6]))*100;
+ const R=[["Shooting (eFG%)",efg(a),efg(b),1,"40%"],["Turnover rate",tov(a),tov(b),-1,"25%"],["Off. rebound %",orb(a,b),orb(b,a),1,"20%"],["Free throw rate",ftr(a),ftr(b),1,"15%"]];
+ const won=R.filter(r=>r[3]*(r[1]-r[2])>0).length;
+ return`<h4>Four factors <span class="hint">LSU won ${won} of 4</span></h4><div class="ff">${R.map(r=>{const lw=r[3]*(r[1]-r[2])>0;return`<div class="ffr"><span class="ffl">${r[0]}<small>weight ${r[4]}</small></span><span class="ffv${lw?" win":""}">${r[1].toFixed(1)}</span><span class="ffv${!lw?" win":""}">${r[2].toFixed(1)}</span></div>`;}).join("")}<div class="ffr ffh"><span></span><span>LSU</span><span>${esc(short(g.o))}</span></div></div><p class="src" style="margin-top:4px">Dean Oliver's four factors explain most of who wins a game. Lower is better for turnovers. Computed from the box score.</p>`;};
 const openGame=i=>{
  const g=G[i];$("dNum").innerHTML=`<svg class="ico" style="width:52px;height:52px" aria-hidden="true"><use href="#i-ball"/></svg>`;$("dName").textContent=g.o;
  $("dSub").textContent=`${g.d} · ${locName[g.l]}${g.tv?" · "+g.tv:""}`;
@@ -871,6 +918,7 @@ const openGame=i=>{
  if(g.s){h+=`<div class="facts"><div><span>LSU</span><b class="num" style="font-size:30px">${g.s[0]}</b></div><div><span>${esc(short(g.o))}</span><b class="num" style="font-size:30px">${g.s[1]}</b></div><div><span>Margin</span><b>+${g.s[0]-g.s[1]}${g.ot?" ("+g.ot+")":""}</b></div><div><span>Record after</span><b>${(()=>{const k=done.slice(0,done.indexOf(g)+1);const w=k.filter(x=>x.s[0]>x.s[1]).length;return w+"-"+(k.length-w);})()}</b></div></div>`
   +`<p>${esc(g.rec)}</p><h4>Top performers</h4>${li(g.top)}`
   +`<h4>Team box score</h4><div class="scroll"><table><caption class="sr">Team box score</caption><thead><tr><th scope="col">Stat</th><th scope="col">LSU</th><th scope="col">${esc(short(g.o))}</th></tr></thead><tbody>${boxRows(g)}</tbody></table></div>`
+  +fourF(g)
   +`<p class="src">Team box score from Sports-Reference. <a href="https://www.sports-reference.com/cbb/schools/louisiana-state/men/2027-gamelogs.html">Full game log</a> · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent("LSU vs "+short(g.o)+" basketball highlights 2026")}">Highlights</a></p>`;}
  else{h+=`<div class="facts"><div><span>When</span><b>${g.t?new Date(g.t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"})+" CT":"TBA"}</b></div><div><span>Where</span><b>${locName[g.l]}</b></div><div><span>TV</span><b>${esc(g.tv||"TBA")}</b></div>${g.wp!=null?`<div><span>Win chance</span><b>${g.wp}%</b></div>`:""}</div>`
   +(g.n?`<p>${esc(g.n)}</p>`:"")
@@ -883,6 +931,17 @@ const openGame=i=>{
 $("schedList").addEventListener("click",e=>{const b=e.target.closest(".gm");if(b)openGame(+b.dataset.i);});
 
 drawPickSum();
+
+/* Road to Nashville: every game in one grid */
+{const AB={"LSU New Orleans":"UNO","Texas Southern":"TSU","Louisiana Tech":"La. Tech","No. 14 Gonzaga":"Gonzaga","UL Monroe":"ULM","Arizona State":"ASU","Wake Forest":"Wake","High Point":"High Pt.","Louisiana":"UL","Washington State":"WSU","South Carolina":"S. Car.","Alabama":"Bama","Tennessee":"Tenn.","Kentucky":"UK","Texas A&M":"A&M","Arkansas":"Ark.","Vanderbilt":"Vandy","Oklahoma":"OU","Mississippi State":"Miss. St.","Missouri":"Mizzou","SEC Tournament":"SEC"};
+ const ab=o=>{const k=short(o);return AB[k]||k;};
+ const sd=g=>g.d.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\. /,"");
+ $("road").innerHTML=G.map((g,i)=>{if(g.s){const w=g.s[0]>g.s[1];return`<button class="rg ${w?"w":"l"}${g.sec?" sec":""}" data-i="${i}" aria-label="${esc(g.d)}, ${esc(g.o)}, ${w?"won":"lost"} ${g.s[0]} to ${g.s[1]}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${w?"W":"L"}</em></button>`;}
+  const p=g.wp==null?null:g.wp;const bg=p==null?"var(--panel)":`color-mix(in srgb,var(--pur) ${Math.round(10+p*0.6)}%,var(--panel))`;const fg=p!=null&&p>=55?"#fff":"var(--ink)";
+  return`<button class="rg${g.sec?" sec":""}${g===NX?" nx":""}" data-i="${i}" style="background:${bg};color:${fg}" aria-label="${esc(g.d)}, ${esc(g.o)}${p!=null?", "+p+" percent win chance":""}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${p!=null?p+"%":(g.o==="SEC Tournament"?"Tourney":"TBD")}</em></button>`;}).join("");
+ const big=todo.filter(g=>g.wp!=null&&g.wp<50).length;
+ $("roadSum").textContent=`${W}-${L} so far. Torvik projects ${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}, with LSU the underdog in ${big} of the ${todo.filter(g=>g.wp!=null).length} games left. Tap any game.`;
+ $("road").addEventListener("click",e=>{const b=e.target.closest(".rg");if(b)openGame(+b.dataset.i);});}
 
 /* roster */
 let filt="all";
@@ -945,7 +1004,7 @@ $("srcs").innerHTML=SRCS.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td style=
 const SMALL=new Set(["a","an","the","and","or","but","nor","of","in","on","at","to","for","by","vs","via","from","with","as"]);
 const tc=str=>str.replace(/[A-Za-z][A-Za-z'’]*(?:-[A-Za-z'’]+)*/g,(w,off)=>{const lw=w.toLowerCase();if(/[A-Z].*[A-Z]|[a-z][A-Z]/.test(w))return w;if(off>0&&SMALL.has(lw)&&!/[:.!?]\s*$/.test(str.slice(0,off)))return lw;return w.split("-").map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join("-");});
 const TSEL="summary,h2,h3,h4,.month,.topnav a.t,.more a,.kicker,.btn,caption,.chip,.seg button,.pick button,.role,.bottom a,.bottom button";
-const tcAll=root=>{root.querySelectorAll(TSEL).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=tc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}});};
+const tcAll=root=>{root.querySelectorAll(TSEL).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement&&n.parentElement.closest(".hint"))continue;const v=tc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}});};
 tcAll(document);
 new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1){if(nd.matches&&nd.matches(TSEL))tcAll(nd.parentNode||document);else tcAll(nd);}}}).observe(document.body,{childList:true,subtree:true});
 
