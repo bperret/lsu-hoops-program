@@ -79,7 +79,7 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 
 ## Daily result patch
 
-A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. The task does not republish the Claude artifact.
+A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. Both scheduled tasks (daily result patch and Monday edition) push to GitHub, which deploys to Vercel, and then republish the Claude artifact (slug fea96e7f-7452-45a0-91d6-48a795b5189e). Benton approved automatic republishing on Dec. 2, 2026. If a run has no artifact tools, its report says the Claude link still needs a republish.
 
 ## Changelog
 
