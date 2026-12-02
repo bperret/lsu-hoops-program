@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.4.3
+- **Current version:** 2.5
 - **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
 
 ## Pages
@@ -82,6 +82,9 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. Both scheduled tasks (daily result patch and Monday edition) push to GitHub, which deploys to Vercel, and then republish the Claude artifact (slug fea96e7f-7452-45a0-91d6-48a795b5189e). Benton approved automatic republishing on Dec. 2, 2026. If a run has no artifact tools, its report says the Claude link still needs a republish.
 
 ## Changelog
+
+### 2.5 (Dec. 2, 2026)
+- Coach cards. `STAFF` is now a list of objects: id, name, role, ini (badge text), line, facts, big (key numbers), rec (head coaching record rows), path (career steps), bg, lsu, dyk, q, url. `legend:1` makes a tile link to the Legend of tPear instead of opening a card. `SUPPORT` lists support staff.
 
 ### 2.4.3 (Dec. 2, 2026)
 - Midweek result patch: Wake Forest W 84-80. A finished game may omit `lsu`/`opp` box arrays and carry a `note` instead; the game sheet then shows the note. Fill in the box arrays at the Monday edition.
