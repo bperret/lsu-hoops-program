@@ -77,6 +77,10 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 - Win and loss are shown as text, not by color alone.
 - Spinning ball stops under reduced motion. Light and dark themes.
 
+## Daily result patch
+
+A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. The task does not republish the Claude artifact.
+
 ## Changelog
 
 ### 2.4.3 (Dec. 2, 2026)
