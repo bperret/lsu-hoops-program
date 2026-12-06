@@ -3,8 +3,8 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.6.2
-- **Data as of:** Nov. 30, 2026 (8-0, AP No. 17, Coaches No. 18, next game Wake Forest on Dec. 1)
+- **Current version:** 2.6.3
+- **Data as of:** Dec. 5, 2026 (10-0, AP No. 17, Coaches No. 18, next game vs No. 1 Houston on Dec. 13). Polls and ratings as of Nov. 30.
 
 ## Pages
 
@@ -82,6 +82,10 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. Both scheduled tasks (daily result patch and Monday edition) push to GitHub, which deploys to Vercel, and then republish the Claude artifact (slug fea96e7f-7452-45a0-91d6-48a795b5189e). Benton approved automatic republishing on Dec. 2, 2026. If a run has no artifact tools, its report says the Claude link still needs a republish.
 
 ## Changelog
+
+### 2.6.3 (Dec. 5, 2026)
+- Result patch: Hofstra W 86-63.
+- Soft refresh: Houston `SCOUT` entry; `EDITION.weekEnd` moved to Dec. 14 so the Houston preview shows in This Week. SEC settlement: Storylines and cover card updated, Wade's three suspended games marked with `n` in `G`, expected ULM forfeit noted (record stays derived from `G` until the forfeit is applied; then set that game's result accordingly).
 
 ### 2.6.2 (Dec. 3, 2026)
 - Copy pass: fan-voice headings (How Good Are We?, How We Play, We Win on Defense), colon headlines, shorter card titles, tighter paragraphs, Rumor Mill ends "Chatter, not news."
