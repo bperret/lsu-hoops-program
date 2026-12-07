@@ -3,8 +3,8 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.6.5
-- **Data as of:** Dec. 5, 2026 (10-0, AP No. 17, Coaches No. 18, next game vs No. 1 Houston on Dec. 13). Polls and ratings as of Nov. 30.
+- **Current version:** 2.7
+- **Data as of:** Dec. 7, 2026 (10-0, AP No. 14, Coaches No. 16, next game vs No. 1 Houston on Dec. 13). Polls as of Dec. 7. KenPom, Torvik, win chances and player averages as of Nov. 26 to 30 (not refreshed Dec. 7; see 2.7).
 
 ## Pages
 
@@ -31,7 +31,7 @@ All content is in plain arrays at the top of the script in `index.html`:
 |---|---|
 | `EDITION` | Weekly edition label, dates, results-through date, end of the coming week (drives the "This week" scouting and the stale notice) |
 | `VERSION`, `UPDATED`, `RANK` | Version, update date, AP rank |
-| `G` | Every game. Finished games have `s` (score), `lsu` and `opp` box rows, `top`, `rec`. Upcoming games have `t` (ISO time, Central), `tv`, `wp` (Torvik win %), `pj` (projected score) |
+| `G` | Every game. Finished games have `s` (score), `lsu` and `opp` box rows, `top`, `rec`. Upcoming games have `t` (ISO time, Central; empty when the tip time is TBA), `day` (date only, used for This Week when `t` is empty), `tv`, `wp` (Torvik win %), `pj` (projected score) |
 | `P` | Players: bio, per-game stats `st`, highlights, watch note |
 | `TEAM`, `KP`, `TR` | Team per-game stats, KenPom, Torvik |
 | `ODDS`, `PROJ`, `TITLE` | Tournament odds, bracket projections, title odds |
@@ -82,6 +82,13 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. Both scheduled tasks (daily result patch and Monday edition) push to GitHub, which deploys to Vercel, and then republish the Claude artifact (slug fea96e7f-7452-45a0-91d6-48a795b5189e). Benton approved automatic republishing on Dec. 2, 2026. If a run has no artifact tools, its report says the Claude link still needs a republish.
 
 ## Changelog
+
+### 2.7 (Dec. 7, 2026)
+- Monday edition: AP No. 14, Coaches No. 16; POLLS row; NEWS.
+- Wake Forest and Hofstra box rows filled from CBS Sports box scores; their `note` fields removed. `TEAM` is now computed from all `G` box rows.
+- `SCOUT`: Houston kept, High Point added, Wake Forest and Hofstra removed. `EDITION.weekEnd` is Dec. 21. High Point's tip time is TBA, so it carries a new `day` field and the This Week filter now accepts `t` or `day`.
+- `RUMORS` refreshed (forfeit thread; settled-vote items marked moot).
+- Run without a browser: KenPom, Torvik, `wp`/`pj`, `ODDS`, `PROJ`, `TITLE` and `P[].st` were not refreshed. Refresh them first next Monday.
 
 ### 2.6.5 (Dec. 5, 2026)
 - Theme button: inline SVG icons (`.ti`, drawn in currentColor) replace the emoji; the phone button centers the icon and label with an 8px gap.
