@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.8
+- **Current version:** 2.9
 - **Data as of:** Dec. 7, 2026 (10-0, AP No. 14, Coaches No. 16, next game vs No. 1 Houston on Dec. 13). Polls as of Dec. 7. KenPom, Torvik, win chances and player averages as of Nov. 26 to 30 (not refreshed Dec. 7; see 2.7).
 
 ## Pages
@@ -82,6 +82,11 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. Both scheduled tasks (daily result patch and Monday edition) push to GitHub, which deploys to Vercel, and then republish the Claude artifact (slug fea96e7f-7452-45a0-91d6-48a795b5189e). Benton approved automatic republishing on Dec. 2, 2026. If a run has no artifact tools, its report says the Claude link still needs a republish.
 
 ## Changelog
+
+### 2.9 (Dec. 8, 2026)
+- Torvik ratings from `https://barttorvik.com/2027_team_results.csv` (WebFetch reads it; no browser needed): `TR` T-Rank and efficiencies, quality games, Wins Above Bubble. `tools/torvik_odds.py` recomputes `wp` and `pj` for every remaining game from those ratings; labels say "Torvik ratings".
+- Insight cards rewritten; 2-point % from box scores.
+- Monday checklist: refresh `tools/torvik_odds.py` ratings from the CSV and paste its output into `G`. KenPom still needs a browser or an approved fetch.
 
 ### 2.8 (Dec. 8, 2026)
 - Copy pass for Houston week: cover headline and cards, Storylines (Houston preview, settlement follow-up, timeline), `RUMORS` from this week's TigerDroppings threads, Hofstra highlights in `P[].hl`, How We Play cards, `SAGA` Now chapter.
