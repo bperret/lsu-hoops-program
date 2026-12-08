@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.9
+- **Current version:** 2.9.1
 - **Data as of:** Dec. 7, 2026 (10-0, AP No. 14, Coaches No. 16, next game vs No. 1 Houston on Dec. 13). Polls as of Dec. 7. KenPom, Torvik, win chances and player averages as of Nov. 26 to 30 (not refreshed Dec. 7; see 2.7).
 
 ## Pages
