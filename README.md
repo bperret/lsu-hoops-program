@@ -3,7 +3,7 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 2.9.2
+- **Current version:** 3.0
 - **Data as of:** Dec. 7, 2026 (10-0, AP No. 14, Coaches No. 16, next game vs No. 1 Houston on Dec. 13). Polls as of Dec. 7. KenPom, Torvik, win chances and player averages as of Nov. 26 to 30 (not refreshed Dec. 7; see 2.7).
 
 ## Pages
@@ -13,7 +13,7 @@ A living gameday program for the 2026-27 LSU men's basketball season. Built as o
 | Cover | Record, ranking, tournament odds, ticket stub for the next game |
 | Schedule | Next-game card with countdown, upcoming and results views, filters, Torvik win odds, box scores, calendar links |
 | Roster | Player cards with season stats; tap for background, stats, highlights, YouTube link; coaching staff |
-| Stats | Team vs opponent, KenPom, Torvik four factors, sortable player table |
+| Stats | Team vs opponent, NCAA NET, Torvik ratings and four factors, sortable player table |
 | March odds | Tournament odds, seed projections, title odds, how the 76-team field works |
 | How we play | Scouting report and press diagram |
 | Legend of tPear | Will Wade's saga (`SAGA`, `LORE`, `ERAS`); add to the Epilogue as the season goes |
@@ -33,7 +33,7 @@ All content is in plain arrays at the top of the script in `index.html`:
 | `VERSION`, `UPDATED`, `RANK` | Version, update date, AP rank |
 | `G` | Every game. Finished games have `s` (score), `lsu` and `opp` box rows, `top`, `rec`. Upcoming games have `t` (ISO time, Central; empty when the tip time is TBA), `day` (date only, used for This Week when `t` is empty), `tv`, `wp` (Torvik win %), `pj` (projected score) |
 | `P` | Players: bio, per-game stats `st`, highlights, watch note |
-| `TEAM`, `KP`, `TR` | Team per-game stats, KenPom, Torvik |
+| `TEAM`, `KP`, `TR` | Team per-game stats, NCAA NET (the `KP` name is kept), Torvik |
 | `ODDS`, `PROJ`, `TITLE` | Tournament odds, bracket projections, title odds |
 | `POLLS`, `NEWS` | Weekly AP and Coaches ranks; daily-dose headlines (newest first) |
 | `RECRUITS`, `SCOUT` | 2027 signees; full scouting report per opponent in the coming week, matched by opponent name: record, conference, coach, team colors (c1, c2), team snapshot rows, lineupLabel ("Probable starters" when a lineup is reported, else "Players to know"), five players (number, name, pos, class, from, one-line stat, expandable stat pairs, note), bench note, keys to the game, sources. Sourced numbers only; leave a field blank rather than guess. Take jersey numbers, height, class and hometown from the opponent's official athletics roster page |
@@ -45,26 +45,17 @@ Box rows are FG, FGA, 3P, 3PA, FT, FTA, ORB, TRB, AST, STL, BLK, TOV, PF.
 
 Record, projected finish, next game, countdown and the status strip are all derived from `G`. Do not hard-code them.
 
-## Monday edition checklist (about 30 minutes)
+## Monday edition
 
-Set `EDITION` first (label, date, next, nextLabel, thru, weekEnd). Breaking news midweek waits for Monday unless it changes the schedule.
+Follow [MONDAY.md](MONDAY.md). It updates this app and the Arizona app in one run, uses only sources a plain web fetch can read (no browser), and lists each source's freshness check. Every edition rewrites the cover, Storylines and Rumor Mill, not just the data.
 
-Fan sources for the Rumor Mill and weekly dose: TigerDroppings LSU Basketball board and Rant (read directly), posts on X as quoted by news roundups, and r/LSUbasketball. Reddit is blocked for Claude's web tools, so use r/LSUbasketball only when Benton pastes posts or screenshots into the Monday session; never work around the block. Credit the subreddit and the post when used.
+Fan sources: TigerDroppings LSU Basketball board and Rant. Reddit is blocked for Claude's web tools, so use r/LSUbasketball only when Benton pastes posts or screenshots into the Monday session; never work around the block.
 
-
-1. In `G`, add `s`, `lsu`, `opp`, `top` and `rec` to the finished game. Delete its `wp` and `pj`. Source: Sports-Reference game log.
-2. Update `RANK` after the Monday AP poll.
-3. Refresh `P[].st` from Sports-Reference per-game stats.
-4. Refresh `TEAM`, `KP`, `TR`, and every remaining game's `wp` and `pj` from Torvik.
-5. Add a `POLLS` row each Monday and new `NEWS` items. Swap `SCOUT` to the next opponent.
-6. Refresh `ODDS`, `PROJ`, `TITLE`. Add NET once the NCAA publishes it.
-7. Update player highlights and storylines.
-8. Bump `VERSION` and `UPDATED`. Add a `LOG` entry. Update `SRCS` dates.
-9. Run a syntax check and phone and desktop screenshots, then republish.
+Tools: `tools/torvik_odds.py` (win chances from Torvik's ratings file), `tools/team_avg.js` (team averages from the box rows).
 
 ## Sources
 
-Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN Bracketology (Lunardi), VegasInsider, Fanatics via Yahoo, NCAA.org, AP, CBS Sports, On3, Tiger Rag, The Reveille, And The Valley Shook, TigerDroppings.
+Sports-Reference, ESPN, LSU Athletics, NCAA NET, Bart Torvik (ratings file), TeamRankings, ESPN Bracketology (Lunardi), VegasInsider, Fanatics via Yahoo, NCAA.org, AP, CBS Sports, On3, Tiger Rag, The Reveille, And The Valley Shook, TigerDroppings.
 
 ## Accessibility and mobile
 
@@ -82,6 +73,11 @@ Sports-Reference, ESPN, LSU Athletics, KenPom, Bart Torvik, TeamRankings, ESPN B
 A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. Both scheduled tasks (daily result patch and Monday edition) push to GitHub, which deploys to Vercel, and then republish the Claude artifact (slug fea96e7f-7452-45a0-91d6-48a795b5189e). Benton approved automatic republishing on Dec. 2, 2026. If a run has no artifact tools, its report says the Claude link still needs a republish.
 
 ## Changelog
+
+### 3.0 (Dec. 8, 2026)
+- KenPom dropped. The stats page's first ratings table is now the NCAA NET (rank, quadrant records, Wins Above Bubble); `KP` holds it. Every KenPom line in the copy now cites NET or Torvik.
+- Player season stats from Sports-Reference through Dec. 5 (10 games).
+- New `MONDAY.md`: the browser-free Monday workflow with sources, the cache rule and freshness checks. New `tools/team_avg.js`.
 
 ### 2.9 (Dec. 8, 2026)
 - Torvik ratings from `https://barttorvik.com/2027_team_results.csv` (WebFetch reads it; no browser needed): `TR` T-Rank and efficiencies, quality games, Wins Above Bubble. `tools/torvik_odds.py` recomputes `wp` and `pj` for every remaining game from those ratings; labels say "Torvik ratings".
