@@ -6,6 +6,29 @@ A living gameday program for the 2026-27 LSU men's basketball season. Built as o
 - **Current version:** 3.0
 - **Data as of:** Dec. 7, 2026 (10-0, AP No. 14, Coaches No. 16, next game vs No. 1 Houston on Dec. 13). Polls as of Dec. 7. KenPom, Torvik, win chances and player averages as of Nov. 26 to 30 (not refreshed Dec. 7; see 2.7).
 
+## At A Glance
+
+| Item | Detail |
+|---|---|
+| App | Live site: https://lsu-hoops-program.vercel.app. Claude artifact: https://claude.ai/artifact/YSuoNvg6KJe1rpYfKpmVos |
+| Status | Seasonal (2026-27 season) |
+| Users and access | Public. Benton edits. |
+| Hosting | GitHub (`main`) deployed by Vercel, plus the Claude artifact (slug `fea96e7f-7452-45a0-91d6-48a795b5189e`) |
+| Code | `index.html` (the whole site); `tools/` for odds and team averages |
+| Data | Plain constants at the top of the script in `index.html` (see Where the data lives) |
+| Automation | Two scheduled tasks: the daily result patch and the Monday edition (both also update the Arizona app) |
+| Changelog | The Changelog section at the end of this README (the daily result patch writes there) and the page's `LOG` constant |
+| Version | In the bullet list above (the scheduled tasks update it) |
+| Related docs | [MONDAY.md](MONDAY.md), sister app [Arizona Hoops](https://github.com/bperret/arizona-hoops-program), [App Documentation Standard](https://claude.ai/artifact/UFpn4v3AfbNLw3tGeZheRZ) |
+
+## Making Changes
+
+Follow the shared checklist in the [App Documentation Standard](https://claude.ai/artifact/UFpn4v3AfbNLw3tGeZheRZ). Specific to this app:
+
+- The scheduled tasks edit the version and data-date bullets at the top of this README and its Changelog section. Keep those names and keep the changelog here, or update both scheduled tasks and MONDAY.md in the same change.
+- Edit data, not styles, in routine updates. Never hard-code what is derived from `G`.
+- Run `node --check` on the last script block and the Playwright check at 390 and 1280 wide before every push.
+
 ## Pages
 
 | Page | What it holds |
