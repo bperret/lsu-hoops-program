@@ -1,9 +1,9 @@
 // Recompute TEAM (per-game averages) from every finished game's box rows in G.
 // Usage: node tools/team_avg.js            -> prints the new TEAM line
-//        node tools/team_avg.js --write    -> replaces the TEAM line in index.html
+//        node tools/team_avg.js --write    -> replaces the TEAM line in data.js
 // Box rows: FG,FGA,3P,3PA,FT,FTA,ORB,TRB,AST,STL,BLK,TOV,PF
 const fs=require("fs"),path=require("path");
-const f=path.join(__dirname,"..","index.html");let s=fs.readFileSync(f,"utf8");
+const f=path.join(__dirname,"..","data.js");let s=fs.readFileSync(f,"utf8");
 const a=s.indexOf("const G=[");const b=s.indexOf("\n];",a);const G=eval(s.slice(a+8,b+3));
 const d=G.filter(g=>g.s&&g.lsu&&g.opp);
 const t=k=>{const R=d.map(g=>g[k]);const S=i=>R.reduce((x,y)=>x+y[i],0),n=d.length,pts=d.reduce((x,g)=>x+g.s[k=="lsu"?0:1],0);const f1=v=>(+v.toFixed(1)).toFixed(1);

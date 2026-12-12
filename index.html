@@ -397,6 +397,7 @@ details.sec>summary:focus-visible{outline:3px solid var(--gold)}
 .kpitr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media(max-width:820px){.kpitr{grid-template-columns:minmax(0,1fr)}}
 /* centered view */
+@media(max-width:600px){.hero .art{display:none}}
 @media(min-width:901px) and (max-width:1340px){.topnav a.t{font-size:15px;padding:13px 6px}.brand{font-size:16px;padding-right:6px}}
 .page h2,.lede,.page .wrap>h3,.page .wrap>.src,.cols>div>h2{text-align:center;margin-left:auto;margin-right:auto}
 .lede{max-width:62ch}
@@ -442,7 +443,7 @@ details.sec>summary:focus-visible{outline:3px solid var(--gold)}
 .dose{display:grid;gap:10px;margin-top:10px}
 .dose div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .dose b{font:800 16px "Barlow Condensed",sans-serif;color:var(--hi);white-space:nowrap}
-.polls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px;align-items:end;height:170px}
+.polls{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px;align-items:end;height:170px}
 .polls div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
 .polls i{display:block;width:100%;background:var(--pur);min-height:4px}
 :root .polls i{background:light-dark(#461d7c,#fdd023)}
@@ -480,7 +481,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 <header>
  <nav class="topnav" aria-label="Program pages"><div class="wrap">
   <a class="brand" href="#cover">Tiger Hoops</a>
-  <a class="t" href="#cover">Cover</a><a class="t" href="#schedule">Schedule</a><a class="t" href="#roster">Roster</a><a class="t" href="#stats">Stats</a><a class="t" href="#tourney">March odds</a><a class="t" href="#style">How we play</a><a class="t" href="#legend">Legend of tPear</a><a class="t" href="#story">Storylines</a><a class="t" href="#future">Future Tigers</a><a class="t" href="#history">Tradition</a><a class="t" href="#guide">Fan guide</a>
+  <a class="t" href="#cover">Home</a><a class="t" href="#schedule">Games</a><a class="t" href="#roster">Roster</a><a class="t" href="#stats">Stats</a><a class="t" href="#story">Storylines</a><a class="t" href="#legend">Legend of tPear</a><a class="t" href="#history">Lore</a>
  <button type="button" class="thm" data-thm>Auto</button></div></nav>
  <div class="strip" aria-label="Season status"><div class="wrap" id="strip"></div></div>
  <div class="stale" id="stale" hidden></div>
@@ -491,8 +492,8 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
  <div class="hero band"><div class="wrap">
   <div>
    <div class="kicker">Official gameday program · 2026-27 season</div>
-   <h2 id="h-cover" tabindex="-1">Ten down, No. 1 next</h2>
-   <p>Picked 14th in the SEC, now 10-0 and No. 14. The SEC fight is settled and tPear is on the bench Sunday. The final exam of non-conference play comes early: No. 1 Houston, on its own floor.</p>
+   <h2 id="h-cover" tabindex="-1"></h2>
+   <p id="cvD"></p>
    <div class="score" id="score"></div>
    <a class="btn" href="#schedule">Next game</a><a class="btn ghost" href="#roster">Meet the Tigers</a>
   </div>
@@ -530,10 +531,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
  </div>
  <div class="trail" aria-hidden="true" id="trail1"></div>
 </div>
- <div class="band"><div class="wrap grid3">
-  <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Who to watch</h3><p>The bigs. Houston outrebounds teams by 12.5 a game. Brice Dessert just had 13 rebounds against Hofstra, six on the offensive glass, and Michael Ruzic leads LSU in rebounds and blocks. Dent still runs everything.</p><a href="#roster">Full roster</a></div>
-  <div class="card"><h3><i class="emo" aria-hidden="true">📈</i>How good are we?</h3><p>The polls say No. 14. The computers are not sold: Torvik No. 34, NET No. 22. But Torvik's Wins Above Bubble, which only asks who you beat, ranks LSU 7th in the country. A win at Houston would end that argument.</p><a href="#tourney">March odds</a></div>
-  <div class="card"><h3><i class="emo" aria-hidden="true">⚖️</i>The fine print</h3><p>LSU stays in the SEC. Wade sits Dec. 22, Jan. 2 and Jan. 5. The ULM forfeit is still not on the books, and the fan base is not happy about any of it.</p><a href="#story">Storylines</a></div>
+ <div class="band"><div class="wrap grid3" id="cvCards">
  </div>
  <div class="wrap road">
   <h3><i class="emo" aria-hidden="true">🛣️</i>Road to Nashville</h3>
@@ -541,10 +539,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
   <div class="roadg" id="road"></div>
   <p class="roadkey"><span><i class="rk w"></i>Win</span><span><i class="rk l"></i>Loss</span><span><i class="rk u"></i>Upcoming: darker means more likely to win</span><span><i class="rk sec"></i>SEC game</span></p>
  </div>
- <div class="wrap cols" style="margin-top:28px">
-  <div><h3><i class="emo" aria-hidden="true">☕</i>The weekly dose</h3><p class="src" id="doseWk"></p><div class="dose" id="dose"></div></div>
-  <div><h3><i class="emo" aria-hidden="true">🪜</i>Poll climb</h3><p class="src">Where LSU has ranked each Monday this season.</p><div class="polls" id="polls"></div><p class="src">Unranked in the preseason. Source: AP and USA Today Coaches polls.</p></div>
- </div></div>
+</div>
 </section>
 
 <section class="page" id="p-schedule" aria-labelledby="h-schedule"><div class="band"><div class="wrap">
@@ -567,19 +562,16 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
  </div>
  <div class="roster" id="rosterGrid"></div>
  <h3 style="margin-top:36px;text-align:center"><i class="emo" aria-hidden="true">📋</i>Coaching Staff</h3>
- <p class="src" style="text-align:center;margin:4px auto 0">Tap anyone for a full card. Tap Wade for his story.</p>
+ <p class="src" style="text-align:center;margin:4px auto 0">Tap a coach for the full card. Tap Wade for his story.</p>
  <div class="staff" id="staff"></div>
- <h3 style="margin-top:32px;text-align:center"><i class="emo" aria-hidden="true">🗂️</i>Front Office &amp; Support</h3>
- <div class="staff sup" id="staffSup"></div>
- <h3 style="margin-top:32px;text-align:center"><i class="emo" aria-hidden="true">🏛️</i>LSU Leadership</h3>
- <div class="staff lead" id="staffLead"></div>
- <p class="src" style="text-align:center;margin:12px auto 0"><span class="nw">📋 Coach</span> · <span class="nw">💼 GM</span> · <span class="nw">⚙️ Chief of staff</span> · <span class="nw">📊 Analytics</span> · <span class="nw">🎥 Video</span> · <span class="nw">🗂️ Operations</span> · <span class="nw">🤝 External relations</span> · <span class="nw">💪 Strength</span> · <span class="nw">🩺 Trainer</span> · <span class="nw">🥗 Nutrition</span> · <span class="nw">🏛️ AD</span> · <span class="nw">🎓 President</span></p>
+ <p class="src" id="staffMore" style="text-align:center;margin:14px auto 0"></p>
 </div></div></section>
 
 <section class="page" id="p-stats" aria-labelledby="h-stats"><div class="band"><div class="wrap">
  <h2 id="h-stats" tabindex="-1"><i class="emo" aria-hidden="true">📊</i>We win on defense: the numbers agree</h2>
- <p class="lede">Opponents shoot 37.6% against the press. The catch: an easy schedule so far. Three of the last five games went to the final possession or to overtime.</p>
+ <p class="lede" id="stLede"></p>
  <div class="sumrow" id="statSum"></div>
+ <details class="sec" open><summary><span><i class="emo" aria-hidden="true">🪜</i>Poll climb</span></summary><div class="secb"><p class="src">Where LSU has ranked each Monday this season.</p><div class="polls" id="polls"></div><p class="src">Unranked in the preseason. Source: AP and USA Today Coaches polls.</p></div></details>
  <div class="xc"><button class="chip" id="expAll">Expand All</button><button class="chip" id="colAll">Collapse All</button></div>
  <details class="sec" open><summary><span><i class="emo" aria-hidden="true">💡</i>What the numbers say</span></summary><div class="secb"><div class="grid3" style="margin-top:12px" id="insights"></div></div></details>
  <details class="sec" open><summary><span><i class="emo" aria-hidden="true">⚔️</i>LSU vs opponents, per game</span></summary><div class="secb" style="max-width:760px;margin:0 auto"><p class="src"><span style="color:var(--hi)">■</span> LSU &nbsp; <span style="opacity:.6">■</span> Opponents</p>
@@ -592,34 +584,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
  <details class="sec"><summary><span><svg class="ico" style="width:1em;height:1.1em;margin-right:.3em" viewBox="0 0 64 72" aria-hidden="true"><use href="#i-jersey"/></svg>Player stats</span></summary><div class="secb"><p class="src">Tap a column heading to sort. Per game, 10 games through Dec. 5.</p>
  <div class="scroll"><table id="ptab"><caption class="sr">LSU player stats per game</caption><thead><tr id="phead"></tr></thead><tbody id="pbody"></tbody></table></div>
  <p class="src">Source: Sports-Reference, through Dec. 5. RJ Luis played one game and has left the team.</p></div></details>
-</div></div></section>
-
-<section class="page" id="p-tourney" aria-labelledby="h-tourney"><div class="band"><div class="wrap">
- <h2 id="h-tourney" tabindex="-1"><i class="emo" aria-hidden="true">🏆</i>On track for March: a 6 or 7 seed</h2>
- <p class="lede">Every major projection puts LSU in the 76-team field with room to spare. The SEC slate decides whether that becomes a protected seed.</p>
- <div class="odds" id="oddsCards"></div>
- <div class="cols" style="margin-top:28px">
-  <div>
-   <h3>Projections</h3>
-   <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">Tournament projections</caption><thead><tr><th scope="col">Source</th><th scope="col">Projection</th><th scope="col">As of</th></tr></thead><tbody id="proj"></tbody></table></div>
-   <h3 style="margin-top:22px">Odds to win it all</h3>
-   <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">National title odds</caption><thead><tr><th scope="col">Book</th><th scope="col">Odds</th><th scope="col">Implied</th></tr></thead><tbody id="title"></tbody></table></div>
-   <p class="src">BetMGM opened LSU at +15000. It said LSU became its biggest liability. Implied chance: 100 divided by (odds + 100), including the book's margin. Information only, not betting advice.</p>
-  </div>
-  <div>
-   <h3>The 2027 field</h3>
-   <div class="timeline" style="margin-top:12px">
-    <div><b>76 teams, up from 68</b>The NCAA expanded the field starting in 2027. Every conference champion gets in, plus at-large teams chosen by the committee.</div>
-    <div><b>Opening Round: 12 games</b>The 12 lowest-seeded conference champions and the 12 lowest-seeded at-large teams play first. A 6 or 7 seed skips this round.</div>
-    <div><b>March 16</b>The men's tournament begins on the Tuesday after Selection Sunday. The Round of 64 is still Thursday and Friday.</div>
-    <div><b>NET rankings</b>The committee's main sorting tool. LSU is No. 22 through Dec. 6: 1-0 in Quad 1 (Gonzaga), 3-0 in Quad 2, 6-0 in Quad 4. Houston is No. 2, so Sunday is another Quad 1 chance.</div>
-   </div>
-   <div class="callout"><b>Lunardi's projected path</b>No. 7 seed vs High Point in the first round, then No. 2 Virginia. LSU hosts High Point on Dec. 18.</div>
-  </div>
- </div>
-</div></div></section>
-
-<section class="page" id="p-style" aria-labelledby="h-style"><div class="band"><div class="wrap">
+</div></div><div class="band"><div class="wrap">
  <h2 id="h-style" tabindex="-1"><i class="emo" aria-hidden="true">👟</i>How we play</h2>
  <p class="lede">Press for 94 feet. Turn steals into layups. Crash the offensive glass. Trust Dent at the end.</p>
  <div class="hwp">
@@ -648,6 +613,29 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
   <div class="card"><h3><i class="emo" aria-hidden="true">🐢</i>Slow starts</h3><p style="margin:0">Down 13 at Gonzaga, 12 to Arizona State, 14 to SMU. LSU won all three. Against Hofstra it flipped: a 20-3 run to close the first half. Wade: "the way we're winning right now is not real sustainable."</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">🧊</i>Toughness</h3><p style="margin:0">Wade's word for the identity is mental dominance: "We got to be stone cold." Two overtime wins in two days backed it up.</p></div>
  </div>
+</div></div><div class="band"><div class="wrap">
+ <h2 id="h-tourney" tabindex="-1"><i class="emo" aria-hidden="true">🏆</i>On track for March: a 6 or 7 seed</h2>
+ <p class="lede">Every major projection puts LSU in the 76-team field with room to spare. The SEC slate decides whether that becomes a protected seed.</p>
+ <div class="odds" id="oddsCards"></div>
+ <div class="cols" style="margin-top:28px">
+  <div>
+   <h3>Projections</h3>
+   <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">Tournament projections</caption><thead><tr><th scope="col">Source</th><th scope="col">Projection</th><th scope="col">As of</th></tr></thead><tbody id="proj"></tbody></table></div>
+   <h3 style="margin-top:22px">Odds to win it all</h3>
+   <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">National title odds</caption><thead><tr><th scope="col">Book</th><th scope="col">Odds</th><th scope="col">Implied</th></tr></thead><tbody id="title"></tbody></table></div>
+   <p class="src">BetMGM opened LSU at +15000. It said LSU became its biggest liability. Implied chance: 100 divided by (odds + 100), including the book's margin. Information only, not betting advice.</p>
+  </div>
+  <div>
+   <h3>The 2027 field</h3>
+   <div class="timeline" style="margin-top:12px">
+    <div><b>76 teams, up from 68</b>The NCAA expanded the field starting in 2027. Every conference champion gets in, plus at-large teams chosen by the committee.</div>
+    <div><b>Opening Round: 12 games</b>The 12 lowest-seeded conference champions and the 12 lowest-seeded at-large teams play first. A 6 or 7 seed skips this round.</div>
+    <div><b>March 16</b>The men's tournament begins on the Tuesday after Selection Sunday. The Round of 64 is still Thursday and Friday.</div>
+    <div><b>NET rankings</b><span id="netLine"></span></div>
+   </div>
+   <div class="callout"><b>Lunardi's projected path</b>No. 7 seed vs High Point in the first round, then No. 2 Virginia. LSU hosts High Point on Dec. 18.</div>
+  </div>
+ </div>
 </div></div></section>
 
 <section class="page legend" id="p-legend" aria-labelledby="h-legend">
@@ -672,52 +660,22 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 <section class="page" id="p-story" aria-labelledby="h-story"><div class="band"><div class="wrap cols">
  <div>
   <h2 id="h-story" tabindex="-1"><i class="emo" aria-hidden="true">📰</i>Storylines</h2>
-  <h3 style="margin-top:20px">Sunday: the measuring stick</h3>
-  <p>Houston is 10-0, No. 1 in the AP poll with 57 of 60 first-place votes, No. 1 in Torvik and No. 2 in the NET. It allows 60.6 points a game, forces 15.7 turnovers and grabs 14 offensive rebounds a game. Torvik's Dec. 7 ratings make LSU about a 19% shot, Houston by 10.</p>
-  <p>The matchup is LSU's identity against Houston's. LSU presses for 94 feet and lives on turnovers and second chances. Houston almost never gives the ball away (10.3 turnovers a game) and owns the glass. Two Louisiana connections on the other bench: Dedan Thomas Jr., who played for LSU last season, and Monroe native Joseph Tugler, the 2025 Big 12 Defensive Player of the Year.</p>
-  <div class="callout"><b>Sunday, 2:30 p.m., ESPN</b>Toyota Center, Houston, in the Texas Children's Hoopfest. Wade coaches this one. Houston plays Alabama at Madison Square Garden Tuesday night first.</div>
-  <h3>The settlement, one week later</h3>
-  <p>The AP confirmed the suspension dates on Dec. 5: Louisiana (Dec. 22), South Carolina (Jan. 2) and Alabama (Jan. 5). Wade coaches Houston, High Point and Washington State. LSU has not named who runs the team while he is out. In 2019 it was assistant Tony Benford.</p>
-  <p>CBS Sports' Matt Norlander reported more: LSU takes a financial hit, but sources say it is not legally a "fine," and LSU's share of future SEC payouts is expected to be notably smaller than the other 15 schools'. The ULM game is unresolved. If it becomes a forfeit loss, Norlander wrote, it could cost LSU a seed line in March. The AP reported a vacated win instead, which would not count as a loss.</p>
-  <h3>How we got here</h3>
-  <p>RJ Luis Jr. was the 2025 Big East Player of the Year at St. John's. He signed NBA contracts with the Jazz and Celtics but never played a regular-season NBA game. A Baton Rouge judge ruled the SEC could not punish LSU for rostering him. LSU added him on Nov. 17. He played once: 11 points and 9 rebounds against ULM.</p>
-  <p>On Nov. 19, LSU President Wade Rousse told Wade not to play him. Luis has since left. The SEC still called a Dec. 3 meeting of presidents to consider expelling LSU. A federal judge refused to stop LSU from suing if it happens.</p>
-  <p>On Nov. 28, President Rousse told the other presidents he had lost confidence in Commissioner Greg Sankey. LSU hired Jeffrey Kessler, the antitrust lawyer who took on NASCAR. LSU said it would seek damages if expelled. Expulsion needs two-thirds of the other 15 presidents. An SEC source told CBS the push comes from the presidents, not Sankey.</p>
-  <div class="callout"><b>Settled: Thursday, Dec. 3</b>LSU and the SEC settled, and LSU stays in the conference. The terms are confidential. Wade: "I can't say anything more than that due to the confidentiality agreement." The ULM game: the AP reported LSU will vacate the win, which does not count as a loss. CBS reported a forfeit, which would. Nothing has been applied, so the record here stays as played.</div>
+  <div id="stMain"></div>
  </div>
  <div>
   <h3>How this roster happened</h3>
-  <div class="timeline" style="margin-top:12px">
-   <div><b>March 26</b>LSU fires Matt McMahon after a 15-17 season and rehires Wade.</div>
-   <div><b>April to May</b>Every player from last season leaves. Dioubate is the first transfer in. European pros Niang, Dessert and Ruzic sign.</div>
-   <div><b>August</b>UCLA guards Dent and Clark win court orders for a fifth year and commit.</div>
-   <div><b>Oct. 1</b>LSU has four eligible players. Clearances for Niang, Dessert and Clark arrive in October.</div>
-   <div><b>Nov. 14</b>Dent's last-second three beats No. 14 Gonzaga in Spokane.</div>
-   <div><b>Nov. 16</b>LSU enters the AP Top 25 for the first time since 2022.</div>
-   <div><b>Nov. 26</b>Second overtime win in two days. LSU is 8-0 and No. 20.</div>
-   <div><b>Dec. 1</b>Ugochukwu's late three beats Wake Forest 84-80. LSU is 9-0 for the first time in five years.</div>
-   <div><b>Dec. 3</b>LSU and the SEC settle. LSU stays in the league; Wade takes a three-game suspension.</div>
-   <div><b>Dec. 5</b>A 20-3 run to close the first half buries Hofstra, 86-63. Six Tigers in double figures. LSU is 10-0.</div>
-   <div><b>Dec. 7</b>Up three spots to No. 14 in the AP poll. No. 1 Houston is next.</div>
-  </div>
+  <div class="timeline" style="margin-top:12px" id="stLine"></div>
  </div>
-</div></div><div class="band rumor"><div class="wrap">
+</div></div><div class="band"><div class="wrap"><h2><i class="emo" aria-hidden="true">☕</i>The weekly dose</h2><p class="src" id="doseWk"></p><div class="dose" id="dose"></div></div></div><div class="band rumor"><div class="wrap">
  <h2><i class="emo" aria-hidden="true">🔥</i>The Rumor Mill</h2>
- <p class="lede">This week's six loudest takes from TigerDroppings, where the settlement threads ran past 85 replies. <b>None of this is verified.</b> Ranked by heat, with a reality check under each. Chatter, not news.</p>
+ <p class="lede" id="rmLede"></p>
  <div class="rumors" id="rumors"></div>
  <p class="src">Rumors are fan opinion, quoted or paraphrased from the linked posts. The program does not repeat claims about crimes, personal conduct, health or family. Refreshed every Monday.</p>
 </div></div>
 </section>
 
-<section class="page" id="p-future" aria-labelledby="h-future"><div class="band"><div class="wrap">
- <h2 id="h-future" tabindex="-1"><i class="emo" aria-hidden="true">⭐</i>Already signed: the No. 1 class in the country</h2>
- <p class="lede">Wade signed three five-star prospects on Nov. 11. 247Sports, On3 and ESPN all rank LSU's 2027 class first nationally. They arrive for the 2027-28 season.</p>
- <div class="roster" id="recruits" style="margin-top:18px"></div>
- <p class="src">Sources: LSU Athletics, Tiger Rag, Tiger Bait, Saturday Down South, 247Sports. Checked Nov. 30.</p>
-</div></div></section>
-
 <section class="page" id="p-history" aria-labelledby="h-history"><div class="band"><div class="wrap">
- <h2 id="h-history" tabindex="-1"><i class="emo" aria-hidden="true">🏛️</i>Tradition</h2>
+ <h2 id="h-history" tabindex="-1"><i class="emo" aria-hidden="true">🏛️</i>Lore</h2>
  <p class="lede">Football gets the headlines. The PMAC has its own legends.</p>
  <div class="grid3" style="margin-top:18px">
   <div class="card"><h3>Pistol Pete</h3><p>Pete Maravich scored 3,667 points in three varsity seasons, 44.2 a game. Both are still NCAA records, set before the three-point line existed. The arena carries his name.</p></div>
@@ -747,9 +705,12 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
   <div><h3>The night the dome shook</h3><p>Dec. 8, 1990: No. 2 Arizona came to Baton Rouge. Sophomore Shaquille O'Neal put up 29 points, 14 rebounds and 6 blocks in front of a packed PMAC. Dick Vitale called the game.</p><p>This season is the best chance in years to bring that noise back.</p></div>
  </div>
 </div></div>
-</section>
-
-<section class="page" id="p-guide" aria-labelledby="h-guide"><div class="band"><div class="wrap">
+<div class="band"><div class="wrap">
+ <h2 id="h-future" tabindex="-1"><i class="emo" aria-hidden="true">⭐</i>Already signed: the No. 1 class in the country</h2>
+ <p class="lede">Wade signed three five-star prospects on Nov. 11. 247Sports, On3 and ESPN all rank LSU's 2027 class first nationally. They arrive for the 2027-28 season.</p>
+ <div class="roster" id="recruits" style="margin-top:18px"></div>
+ <p class="src">Sources: LSU Athletics, Tiger Rag, Tiger Bait, Saturday Down South, 247Sports. Checked Nov. 30.</p>
+</div></div><div class="band"><div class="wrap">
  <h2 id="h-guide" tabindex="-1"><i class="emo" aria-hidden="true">🎟️</i>Fan guide</h2>
  <div class="cols" style="margin-top:16px">
   <div>
@@ -772,35 +733,9 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
  <div class="terms" style="margin-top:12px" id="terms"></div>
 </div></div></section>
 
-<section class="page" id="p-about" aria-labelledby="h-about"><div class="band"><div class="wrap cols">
- <div>
-  <h2 id="h-about" tabindex="-1"><i class="emo" aria-hidden="true">📘</i>About this program</h2>
-  <p class="callout" style="margin-top:12px"><b>Editor's desk</b>This page is unlisted. It has no menu link and opens only from its private address.</p><p>A weekly gameday program for the 2026-27 LSU men's basketball season. A new edition comes out every Monday. Every figure comes from a named source with the date it was checked.</p>
-  <h3 style="margin-top:20px">Changelog</h3>
-  <div class="log" id="log" style="margin-top:10px"></div>
- </div>
- <div>
-  <h3>Monday edition checklist</h3>
-  <p class="src">One update a week, Monday afternoon after the AP and Coaches polls come out. About 30 minutes.</p>
-  <ol>
-   <li>Results: move last week's games to results with scores, box scores, top performers and a one-line recap.</li>
-   <li>Polls: add this week's AP and Coaches ranks.</li>
-   <li>Stats: refresh player and team per-game stats.</li>
-   <li>Ratings and odds: Torvik ratings file, NCAA NET, bracket projections, then run tools/torvik_odds.py for every remaining game. See the Monday workflow in the README.</li>
-   <li>Weekly dose: replace with this week's 4 to 6 headlines.</li>
-   <li>This week: scouting notes for the coming week's opponents.</li>
-   <li>Edition stamp, changelog entry, test on phone and desktop, publish.</li>
-  </ol>
-  <p class="src">Breaking news midweek (like the SEC vote) waits for Monday unless it changes the schedule.</p>
-  <h3 style="margin-top:20px">Sources and dates</h3>
-  <div class="scroll"><table class="mt"><caption class="sr">Data sources</caption><thead><tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">Checked</th></tr></thead><tbody id="srcs"></tbody></table></div>
-  <h3 style="margin-top:20px">Accessibility</h3>
-  <p>Built to work with screen readers, keyboard only, large text, dark mode and reduced motion. On phones the menu moves to a bottom tab bar within thumb reach.</p>
- </div>
-</div></div></section>
 </main>
 
-<div class="more" id="moreMenu" aria-label="More pages"><button type="button" class="thm thm-m" data-thm>Auto</button><a href="#tourney">March odds</a><a href="#style">How we play</a><a href="#legend">Legend of tPear</a><a href="#story">Storylines</a><a href="#future">Future Tigers</a><a href="#history">Tradition</a><a href="#guide">Fan guide</a></div>
+<div class="more" id="moreMenu" aria-label="More pages"><button type="button" class="thm thm-m" data-thm>Auto</button><a href="#story">Storylines</a><a href="#legend">Legend of tPear</a><a href="#history">Lore</a></div>
 <nav class="bottom" aria-label="Main">
  <a href="#cover" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/></svg><span class="lbl">Home</span></a>
  <a href="#schedule" aria-label="Games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lbl">Games</span></a>
@@ -814,277 +749,17 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 
 <footer class="band" style="text-align:center"><div class="trail" aria-hidden="true" id="trail2" style="margin:0 0 18px"></div><div class="wrap" id="foot"></div></footer>
 
+<script src="data.js"></script>
 <script>
 {
-const VERSION="3.0.1";
-const UPDATED="Dec. 7, 2026";
-/* Weekly cadence: one edition every Monday after the AP poll. */
-const EDITION={label:"Week of Dec. 7",date:"2026-12-07",next:"2026-12-14",nextLabel:"Mon. Dec. 14",thru:"Dec. 5",weekEnd:"2026-12-21T00:00:00-06:00"};
-const RANK={ap:"No. 14",coach:"No. 16",asof:"AP poll, Dec. 7"};
-const POLLS=[["Pre","NR","NR"],["Nov. 9","NR","NR"],["Nov. 16","25","25"],["Nov. 23","20","23"],["Nov. 30","17","18"],["Dec. 7","14","16"]];
-const NEWS=[["Dec. 7","LSU climbs three spots to No. 14 in the AP poll and two to No. 16 in the Coaches poll. Houston stays No. 1 with 57 of 60 first-place votes."],["Dec. 7","Next up: No. 1 Houston, Sunday at 2:30 p.m. at Toyota Center on ESPN. Houston plays Alabama at Madison Square Garden on Tuesday first."],["Dec. 6","High Point, LSU's Dec. 18 visitor, routs Division III William Peace 127-61 to go 11-0. It is the longest active winning streak in Division I."],["Dec. 5","The AP confirms Wade's suspension: Dec. 22 vs Louisiana, Jan. 2 vs South Carolina and Jan. 5 at Alabama. He coaches Houston, High Point and Washington State."],["Dec. 5","LSU beats Hofstra 86-63 to go 10-0. Six Tigers in double figures; Saliou Niang scores a season-high 18 and Brice Dessert has 13 rebounds."],["Dec. 5","Wade confirms a three-game suspension from the LSU-SEC settlement: Louisiana, South Carolina and Alabama. He will coach against No. 1 Houston. Reports differ on the ULM game: the AP says LSU will vacate the win, which does not count as a loss; CBS reported a forfeit, which would."],["Dec. 1","LSU beats Wake Forest 84-80 in the SEC/ACC Challenge to go 9-0. Wake Forest erased a 16-point lead before Divine Ugochukwu's three with 30 seconds left."],["Dec. 1","Donovan Dent passes 2,000 career points."],["Nov. 30","LSU climbs to No. 17 in the AP poll and No. 18 in the Coaches poll after the two overtime wins."],["Nov. 30","LSU hires attorney Jeffrey Kessler and tells SEC presidents it will seek damages if expelled. The vote is Thursday."],["Nov. 11","Wade signs three five-stars on signing day. 247Sports, On3 and ESPN all rank the 2027 class No. 1."]];
-/* Rumor Mill: real fan-board and social chatter, labeled unverified. Heat 1-5. Never crimes, sexual, drugs, health or family claims about real people; never invent. */
-const RUMORS=[
-{h:5,t:"LSU caved",c:"The loudest reaction to the settlement: LSU's leadership folded when it should have fought. One poster called it a \"very poor decision by the LSU leadership to cower.\" Others pinned it on President Rousse and the Board of Supervisors.",src:"TigerDroppings, settlement report thread, Dec. 3",u:"https://www.tigerdroppings.com/lsu-basketball/report-will-wade-expected-to-be-suspended-as-part-of-lsu-sec-agreement/125986389/",r:"The terms are confidential. What is public: LSU stays in the SEC, Wade sits three games, and the ULM forfeit is pending."},
-{h:5,t:"The payout cut is the real penalty",c:"Posters fixed on CBS's line that LSU's SEC payouts will be \"substantially less\" and compared it with the $250,000 Ole Miss paid for storming the field.",src:"TigerDroppings, CBS details thread, Dec. 4",u:"https://www.tigerdroppings.com/lsu-basketball/cbs-sports-reporter-shares-new-details-on-will-wades-suspension-lsu-sec-agreement/125996170/",r:"CBS's Matt Norlander reported a financial hit that is not legally a \"fine.\" No figure has been made public."},
-{h:4,t:"\"Bama forfeited zero\"",c:"Fans pointed at Alabama, which they say kept every win last season with a disputed player on the floor, and asked why LSU is different.",src:"TigerDroppings, settlement report thread, Dec. 3",u:"https://www.tigerdroppings.com/lsu-basketball/report-will-wade-expected-to-be-suspended-as-part-of-lsu-sec-agreement/125986389/",r:"The SEC has not explained publicly why LSU's case drew penalties. The confidentiality agreement means it may never."},
-{h:4,t:"Who leaked it?",c:"Some posters do not trust the reports at all. One wrote that \"Ross is just blowing smoke\"; others asked why anonymous sources would leak confidential terms.",src:"TigerDroppings, settlement threads, Dec. 3-4",u:"https://www.tigerdroppings.com/lsu-basketball/cbs-sports-reporter-shares-new-details-on-will-wades-suspension-lsu-sec-agreement/125996170/",r:"The suspension part is confirmed. Wade spoke about it on Dec. 5, and the AP reported the dates."},
-{h:3,t:"It's a vacated win, not a loss",c:"On the poll thread, posters argued over what a ULM forfeit would mean. One called it a vacated win; another said the real damage shows up in the NET, not the AP poll.",src:"TigerDroppings, AP poll thread, Dec. 7",u:"https://www.tigerdroppings.com/lsu-basketball/lsu-moves-up-in-latest-ap-mens-basketball-top-25-poll/126038293/",r:"Norlander reported a forfeit would turn the win into a loss and could cost LSU a seed line. Nothing has been applied yet."},
-{h:2,t:"\"It's over. Let it be.\"",c:"A smaller camp wants to move on and talk basketball. Another poster's sarcastic reply: \"And suspend our coach.\"",src:"TigerDroppings, settlement report thread, Dec. 3",u:"https://www.tigerdroppings.com/lsu-basketball/report-will-wade-expected-to-be-suspended-as-part-of-lsu-sec-agreement/125986389/",r:"The basketball part is easy to like: 10-0, No. 14, and No. 1 Houston on Sunday with tPear on the bench."}
-];
-const RAFTERS=[["50","Bob Pettit","1951-54","Retired 1954. 27.4 points and 14.8 rebounds a game. Hall of Famer."],["23","Pete Maravich","1967-70","Retired 1970. NCAA record 3,667 points, 44.2 a game."],["33","Shaquille O'Neal","1989-92","Retired 2000. Two-time SEC Player of the Year."],["40","Rudy Macklin","1981 Final Four","Retired 2010. 2,080 points and a school-record 1,276 rebounds."],["35","Mahmoud Abdul-Rauf","1988-90","Retired 2020. Played as Chris Jackson. All-American."]];
-const SAGA=[
-{era:"2013 to 2017",ic:"🏀",away:1,sh:"Pre-LSU",t:"Before LSU",w:"Chattanooga and VCU",p:["Nashville native, Clemson Class of 2005, former Clemson student manager. Assistant at Harvard and VCU under Shaka Smart.","Two years as head coach at Chattanooga, then two at his old VCU job. LSU hired him in March 2017. He was 34."],r:[["2013-14","Chattanooga","18-15","CIT first round"],["2014-15","Chattanooga","22-10",""],["2015-16","VCU","25-11","NCAA Tournament"],["2016-17","VCU","26-9","NCAA Round of 64"]]},
-{era:"Act I",ic:"📈",sh:"Build",t:"The Build",w:"2017 to 2019",p:["Year one was a .500 team and an NIT trip. Year two was LSU's first outright SEC regular-season title in a decade.","TigerDroppings started the #EXTENDtPear campaign and never stopped."],r:[["2017-18","LSU","18-15","NIT"]],q:["Comfort is the enemy of progress.","Will Wade, December 2021"]},
-{era:"Act II",ic:"📞",sh:"Wiretap",t:"The Wiretap",w:"March 2019",cls:"dark",p:["Yahoo Sports reported a 2017 FBI wiretap. On it, tPear told middleman Christian Dawkins he had made a recruit a \"strong-ass offer.\" LSU suspended him on March 8 when he declined to meet with school officials.","The next night the PMAC chanted \"Free Will Wade\" and booed AD Joe Alleva. LSU clinched the SEC title anyway and reached the Sweet 16 under interim coach Tony Benford. LSU reinstated tPear on April 14 after he met with LSU and the NCAA and denied wrongdoing."],r:[["2018-19","LSU","25-5*","SEC champions. *Team went 28-7; Benford coached the last 5 games"]],q:["I went to him with a strong-ass offer.","Will Wade, 2017 wiretap (expletives removed)"],x:"He was reinstated the same Sunday Tiger Woods won the Masters and Game of Thrones started its final season. Fans called it the best news dump ever."},
-{era:"Act III",ic:"🚪",sh:"Firing",t:"The Firing",w:"2019 to 2022",cls:"dark",p:["He kept winning while the NCAA case built. LSU fired him on March 12, 2022, after the NCAA served its notice of allegations, days before the NCAA Tournament.","In 2023 an independent NCAA panel found Level I violations and gave him a two-year show-cause order and a 10-game suspension. Final LSU record: 105‑51."],r:[["2019-20","LSU","21-10","Tournament canceled (COVID)"],["2020-21","LSU","19-10","NCAA second round"],["2021-22","LSU","22-11","Fired before the NCAA Tournament"]]},
-{era:"Act IV",ic:"🤠",away:1,sh:"McNeese",t:"Lake Charles",w:"2023 to 2025",p:["McNeese hired him one year to the day after LSU fired him. Its welcome video cast him as an outlaw and ended: \"Willy the Kid is free.\"","He served the 10-game suspension, then won back-to-back Southland titles. In March 2025, No. 12 McNeese beat No. 5 Clemson, his alma mater, for the school's first NCAA Tournament win. He had already confirmed he was talking to NC State."],r:[["2023-24","McNeese","22-2*","NCAA Round of 64. *Team went 30-4; suspended first 10 games"],["2024-25","McNeese","28-7","NCAA Round of 32"]],x:"Student manager Amir \"Aura\" Khan led the team out with a boom box and became the first student manager with NIL deals, including Buffalo Wild Wings and Insomnia Cookies."},
-{era:"June 6, 2025",ic:"💰",sh:"Pay Legal",t:"Paying Players Becomes Legal",w:"House v. NCAA",cls:"gold",p:["A federal judge approved the House settlement. Schools can now pay athletes directly, up to $20.5 million per school in year one.","What got tPear fired was now an approved budget item."]},
-{era:"Act V",ic:"🐺",away:1,sh:"NC State",t:"One Year in Raleigh",w:"2025 to 2026",p:["Six-year deal at NC State. He kept one scholarship player from a 12-19 team, rebuilt the roster, and made the NCAA Tournament. In December he told reporters, \"We're not running a daycare.\""],r:[["2025-26","NC State","20-14","NCAA First Four"]],x:"When he left, NC State's AD said he could \"commiserate with [fans] in terms of feeling lied to.\" The resignation came by email from his agent."},
-{era:"October 2025",ic:"🏛️",sh:"Woodward",t:"Woodward Out",w:"LSU's front office changes",cls:"dark",p:["Four days after LSU fired football coach Brian Kelly, AD Scott Woodward, the man who fired tPear, was out after public criticism from the governor. Verge Ausberry became interim AD.","Matt McMahon's teams went 60-70 in four seasons."],x:"TigerDroppings has long claimed tPear got Alleva fired. Now the AD who fired tPear is gone too."},
-{era:"Act VI",ic:"🐯",sh:"Return",t:"The Return",w:"March 26, 2026",cls:"gold",p:["LSU fired McMahon and rehired tPear on a reported seven-year deal. \"This is our chance to come home,\" he said.","No NCAA penalties left, and as CBS Sports put it, NIL money to make strong-ass offers legally."],r:[["2026-27","LSU","{REC}","In progress"]],q:["Just accept tPear is back and enjoy the ride.","TigerDroppings poster, March 2026"]},
-{era:"Now",ic:"🔥",sh:"Now",t:"Year One, Again",w:"Updated each Monday",cls:"gold",p:["Picked 14th in the SEC. Record: {REC}. Beat Gonzaga on a step-back three with 1.5 seconds left. Settled with the SEC to stay in the league, at the cost of a three-game suspension for tPear that starts Dec. 22. Ranked No. 14. Next: No. 1 Houston, in Houston, with tPear on the bench."]}
-];
-const LORE=[["tPear","TigerDroppings' nickname for Wade. Fans wish him a Pearfect birthday and say he gives a tPear smile."],["#EXTENDtPear","The board's rallying cry during the first stint."],["Strong-ass offer","The wiretap phrase. Under NIL rules, now a legal recruiting pitch."],["Free Will Wade","The PMAC chant of March 2019, aimed at AD Joe Alleva."],["Free Javonte","The other PMAC chant that night, for freshman Javonte Smart, held out of the game."],["Deaf Dome","The PMAC, where students turned the 2019 Vanderbilt game into a \"Free Will Wade\" rally."]];
-const ROADLORE=[["Willy the Kid","McNeese's outlaw welcome video"],["Aura","McNeese's boom-box student manager"],["Daycare","his NC State press conference line"]];
-const ERAS={home:[["First stint","105-51"],["The return","{REC}"],["All at LSU","{ALL}"]],road:[["Chattanooga","40-25"],["VCU","51-20"],["McNeese","50-9"],["NC State","20-14"]]};
-const RECRUITS=[["Reese Alston","PG","6-2","Houston (Second Baptist)","Five-star point guard. First to sign on Nov. 11."],["King Gibson","G","6-5","Greensboro, N.C. (Spire Academy)","Five-star. Rivals ranks him the No. 1 combo guard in the class."],["Xavier Young","C","6-10","Lewisville, Texas (Faith Family Academy)","Five-star big man. Reclassified from 2028 to join a year early. Averaged 10.4 points and 7.8 rebounds on the UAA circuit."]];
-/* Weekly scouting for each opponent in the coming week. Refresh every Monday. players: tap a row to expand. Only sourced numbers. */
-const SCOUT=[
-{o:"Houston",rec:"10-0 · AP No. 1",conf:"Big 12",coach:"Kelvin Sampson",c1:"#C8102E",c2:"#FFFFFF",
- team:[["Points per game","87.1"],["Allowed per game","60.6 (8th)"],["Torvik / NET","No. 1 / No. 2"],["Torvik-based projection","Houston 79-69"],["LSU win chance","19%"]],
- lineupLabel:"Players to know",
- players:[
-  {n:"9",name:"Dedan Thomas Jr.",pos:"G",cl:"Sr.",from:"6-1 · Las Vegas · UNLV, LSU",line:"15.4 pts, 5.9 ast",st:[["Rebounds","2.0"],["Turnovers","1.6"],["FG%","46.9"],["3P%","46.2"],["FT%","82.7"]],note:"Played for LSU last season (15.3 points, 6.5 assists in 16 games before foot surgery). Scored 30 with no turnovers in the win over then-No. 1 Florida."},
-  {n:"25",name:"Mercy Miller",pos:"G",cl:"Jr.",from:"6-4 · Los Angeles",line:"15.9 pts",st:[["Rebounds","4.6"],["Assists","3.3"],["Steals","1.9"],["FG%","54.8"],["3P%","45.9"],["FT%","87.2"]],note:"Has scored 20 or more in five straight. Career-high 36 against Texas State on Dec. 5, 28 of them in the second half."},
-  {n:"23",name:"Delrecco Gillespie",pos:"F",cl:"Sr.",from:"6-8 · Benton Harbor, Mich. · Kent State",line:"10.8 pts, 6.6 reb",st:[["FG%","63.9"],["3P%","50.0"],["FT%","75.0"]],note:"Led the nation with 22 double-doubles at Kent State last season."},
-  {n:"11",name:"Joseph Tugler",pos:"F",cl:"Sr.",from:"6-8 · Monroe, La.",line:"6.8 reb, 1.7 blk",st:[["Points","7.7"],["Assists","2.1"],["Steals","1.6"],["FG%","42.9"]],note:"2025 Big 12 Defensive Player of the Year. A Louisiana native. 16 points and 10 rebounds against Texas State."},
-  {n:"24",name:"Chase McCarty",pos:"F",cl:"R-So.",from:"6-5 · Madison, Ala.",line:"8.9 pts",st:[["Rebounds","4.6"],["FG%","39.2"],["3P%","32.3"]],note:"Started the first seven games, then missed time injured. His status for LSU is not known."}
- ],
- bench:"No. 7 Chendall Weaver (G, 6-3, Texas and UT Arlington): 9.3 points, 50% from three. No. 2 Corey Hadnot II (G, 6-2, led the Horizon League at 20.4 points last season at Purdue Fort Wayne): 8.0 points, started when McCarty was out. No. 13 Arafan Diané (C, 7-0, Fr.) adds size. Season stats are through Dec. 2 (9 games). Houston plays Alabama at Madison Square Garden on Dec. 8 first.",
- keys:["Take care of the ball. Houston forces 15.7 turnovers and steals it 10 times a game, and commits only 10.3.","Finish defensive possessions. Houston grabs 14 offensive rebounds a game and outrebounds opponents by 12.5. Sampson: \"Our defensive rebounding is way more important than turnovers.\"","Press and shoot. Houston had 9 first-half turnovers against Texas State and led only 26-25 at the half, and it gives up 26 threes a game. Florida made 15 and still lost; Bashir needs volume."],
- src:"Sports-Reference and ESPN team stats (through Dec. 2); AP via KSAT (Dec. 6); AP poll (Nov. 30); CBS Sports (Nov. 30); UHCougars.com roster and bios; Southern Sports Today and WBBW (Dec. 4-6); projection from Torvik ratings (Dec. 7)"},
-{o:"High Point",rec:"11-0",conf:"Big South",coach:"Flynn Clayman",c1:"#330072",c2:"#FFFFFF",
- team:[["Last season","31-5, Big South champions"],["2026 NCAA Tournament","Beat Wisconsin in the first round"],["Win streak","11, longest active in Division I"],["Torvik-based projection","LSU 81-73"]],
- lineupLabel:"Players to know",
- players:[
-  {n:"",name:"Cam'Ron Fletcher",pos:"F",cl:"",from:"",line:"17 vs William Peace",st:[["vs William Peace","17 pts"]],note:"Led five Panthers in double figures in the 127-61 win on Dec. 6. His fifth double-figure game of the season."},
-  {n:"32",name:"Isaac Garrett",pos:"F",cl:"",from:"",line:"12 & 6 vs Wagner",st:[["vs Wagner","12 pts, 6 reb, 6 of 7 FG"]],note:"Led High Point in the 79-46 win over Wagner on Dec. 4. His sixth double-figure game of the season."},
-  {n:"4",name:"CJ Brown",pos:"G",cl:"",from:"",line:"13 vs George Mason",st:[["vs George Mason","13 pts"],["vs Wagner","10 pts, 5 ast"]],note:"Shared the team lead in the win over George Mason, then led the Panthers in assists against Wagner."},
-  {n:"",name:"Jason Rivera-Torres",pos:"G",cl:"",from:"",line:"13 vs George Mason",st:[["vs George Mason","13 pts"]],note:"Shared the team lead with Brown in the 73-49 win over George Mason on Dec. 2."},
-  {n:"",name:"Curtis Williams",pos:"G",cl:"",from:"",line:"3 of 5 from three",st:[["vs Wagner","11 pts, 3 of 5 from three"]],note:"Shooter off the Wagner box score."}
- ],
- bench:"High Point has not posted season averages in sources this program could reach this week, so the lines above are single games. Positions, classes and hometowns wait for the official roster. Clayman was 31-5 in his first season and signed a contract through 2030-31.",
- keys:["This is not a cupcake. High Point beat Wisconsin in last season's NCAA Tournament and has won 26 of its last 27 games.","Watch for a letdown. LSU plays No. 1 Houston five days earlier.","High Point spreads its scoring. Five players hit double figures on Dec. 6, and three different players led the team in its last three games."],
- src:"High Point Athletics recaps (Dec. 2, 4, 6) and coach bio; AP via ABC News (Dec. 4, 6); ESPN box score (Dec. 4); ESPN (Feb. 26); ClutchPoints; projection from Torvik ratings (Dec. 7)"}
-];
-
-/* Games. Completed: s=[LSU,Opp]; box rows are FG,FGA,3P,3PA,FT,FTA,ORB,TRB,AST,STL,BLK,TOV,PF (Sports-Reference). Upcoming: wp = Torvik win chance, pj = Torvik projected score. */
-const G=[
-{d:"Nov. 3",t:"2026-11-03T19:00:00-06:00",o:"LSU New Orleans",l:"H",tv:"SECN+",s:[100,57],lsu:[39,76,7,28,15,20,14,49,24,11,6,11,24],opp:[15,61,4,29,23,38,12,35,4,7,4,15,18],top:["Donovan Dent: 19 points, 10 assists, 0 turnovers","Saliou Niang: 14 points, 14 rebounds, 6 steals","Six Tigers in double figures"],rec:"Wade's return. The press held UNO to 18.5% shooting in the first half, and LSU scored 60 points in the paint."},
-{d:"Nov. 6",t:"2026-11-06T19:00:00-06:00",o:"Texas Southern",l:"H",tv:"SECN+",s:[92,51],lsu:[36,63,5,22,15,25,12,46,23,10,8,14,18],opp:[14,59,7,24,16,23,7,25,7,12,2,13,18],top:["Abdi Bashir Jr. carried the outside shooting; the rest of the team went 1 of 13 from three","LSU shot 57.6% in the second half"],rec:"Wade called the offense \"pedestrian\" after 14 turnovers and a 14% first half from three."},
-{d:"Nov. 9",t:"2026-11-09T19:00:00-06:00",o:"Louisiana Tech",l:"H",tv:"SECN+",s:[90,50],lsu:[31,55,8,24,20,29,7,30,21,16,5,12,15],opp:[18,57,2,16,12,19,14,29,4,6,1,22,21],top:["16 steals; Louisiana Tech turned it over 22 times"],rec:"The third straight 40-point win. Wade still flagged defensive rebounding: 62% against a 70% target."},
-{d:"Nov. 14",t:"2026-11-14T15:00:00-06:00",o:"at No. 14 Gonzaga",l:"A",tv:"",s:[81,80],big:1,lsu:[28,65,12,26,13,18,15,40,15,3,8,12,16],opp:[33,74,5,17,9,14,16,39,14,8,4,7,19],top:["Donovan Dent: 23 points, 10 assists, game-winning step-back three with 1.5 seconds left","Abdi Bashir Jr.: 15 points, 5 threes","Skyy Clark: 14 points","Michael Ruzic: 12 points, 12 rebounds (7 offensive)"],rec:"LSU trailed by 13 with eight minutes left, then closed on a 10-1 run in Spokane. First win over a ranked team in 15 tries."},
-{d:"Nov. 18",t:"2026-11-18T19:00:00-06:00",o:"UL Monroe",l:"H",tv:"SECN+",s:[79,67],lsu:[25,60,7,27,22,27,12,39,16,7,6,15,16],opp:[24,60,7,24,12,18,9,32,9,10,3,13,17],top:["Skyy Clark: 17 points","Mo Dioubate: 16 points, 8 rebounds","Abdi Bashir Jr.: 14 points","RJ Luis Jr.: 11 points, 9 rebounds in his only game","Donovan Dent: 8 points, 10 assists"],rec:"Trailed by three at halftime. LSU won second-chance points 19 to 7 despite 7 of 27 shooting from three."},
-{d:"Nov. 21",t:"2026-11-21T12:00:00-06:00",o:"Queens",l:"H",tv:"",s:[106,75],lsu:[37,58,12,23,20,26,7,28,25,8,10,10,17],opp:[25,63,9,24,16,21,12,25,13,8,0,12,20],top:["Donovan Dent: 20 points","Six Tigers in double figures"],rec:"A noon tip before the football game at Tennessee. LSU's best shooting day: 63.8% from the field."},
-{d:"Nov. 25",t:"2026-11-25T14:00:00-06:00",o:"vs Arizona State",l:"N",tv:"CBSSN",s:[94,92],ot:"2OT",big:1,lsu:[30,73,11,27,23,27,7,33,16,5,5,9,19],opp:[32,69,10,31,18,25,7,37,18,5,6,14,19],top:["Donovan Dent: 20 points, 12 assists","Michael Ruzic: 17 points, 11 rebounds off the bench","Bench: 35 points"],rec:"Acrisure Series, Palm Desert. LSU trailed by 12 in the second half and won in double overtime."},
-{d:"Nov. 26",t:"2026-11-26T19:00:00-06:00",o:"vs SMU",l:"N",tv:"CBSSN",s:[95,86],ot:"OT",big:1,lsu:[28,56,8,20,31,40,5,28,15,11,7,14,20],opp:[29,62,10,23,18,22,6,28,22,3,2,17,25],top:["Mo Dioubate: career-high 28 points, 10 rebounds, 16 of 20 free throws","Donovan Dent: 20 points, 9 assists, 3 steals","Skyy Clark: 19 points, 5 straight to open overtime"],rec:"SMU led 34-20 late in the first half. LSU closed the half 16-4 and won in overtime the day after the Arizona State game."},
-{d:"Dec. 1",t:"2026-12-01T20:00:00-06:00",o:"Wake Forest",l:"H",tv:"SEC Network",n:"SEC/ACC Challenge",s:[84,80],big:1,lsu:[28,53,8,20,20,28,4,26,17,9,7,7,18],opp:[28,56,9,18,15,20,8,34,13,4,3,12,20],top:["Donovan Dent: 17 points, 8 assists, 4 steals, the clinching free throws, and his 2,000th career point","Skyy Clark: 16 points, 4 threes","Divine Ugochukwu: 13 points, 3 of 4 from three, including the go-ahead three with 30 seconds left","Mo Dioubate: 12 points, 8 rebounds"],rec:"SEC/ACC Challenge at the PMAC. LSU led 72-56 with 6:13 left, then Wake Forest went on a 20-4 run and took an 80-79 lead with 41 seconds left. Ugochukwu answered with a three. Wade: \"We relaxed a little bit when we got up 15 points in the first half and relaxed again when we got up 16 in the second half.\""},
-{d:"Sat. Dec. 5",t:"2026-12-05T13:00:00-06:00",o:"Hofstra",l:"H",tv:"SECN+",s:[86,63],lsu:[29,51,5,14,23,29,10,29,11,5,1,10,12],opp:[26,57,5,20,6,11,12,29,10,6,2,15,19],top:["Saliou Niang: season-high 18 points on 7 of 9 shooting, 5 rebounds","Brice Dessert: 11 points, 13 rebounds (6 offensive), his first double-double of the season","Donovan Dent: 13 points, 3 assists, a fadeaway at the halftime buzzer","Mo Dioubate: 13 points, 4 rebounds","Abdi Bashir Jr.: 12 points, 4 threes"],rec:"A 20-3 run to close the first half, capped by Dent's buzzer-beater, made it 44-23 at the break. Six Tigers scored in double figures, LSU won the paint 44-24, made 23 of 29 free throws and committed only 10 turnovers. Wade: \"I thought Saliou was outstanding.\""},
-{d:"Sun. Dec. 13",t:"2026-12-13T14:30:00-06:00",o:"vs Houston",l:"N",tv:"ESPN",n:"Toyota Center, Houston",big:1,wp:19,pj:[69,79]},
-{d:"Fri. Dec. 18",t:"",day:"2026-12-18T12:00:00-06:00",o:"High Point",l:"H",tv:"SECN+",n:"Time TBA",wp:74,pj:[81,73]},
-{d:"Tue. Dec. 22",t:"2026-12-22T17:00:00-06:00",o:"Louisiana",l:"H",tv:"SEC Network",n:"Wade suspended (1 of 3)",wp:98,pj:[82,59]},
-{d:"Mon. Dec. 28",t:"2026-12-28T19:00:00-06:00",o:"Washington State",l:"H",tv:"SECN+",wp:94,pj:[84,67]},
-{d:"Sat. Jan. 2",t:"2027-01-02T14:30:00-06:00",o:"South Carolina",l:"H",tv:"SEC Network",sec:1,n:"SEC opener · Wade suspended (2 of 3)",big:1,wp:78,pj:[77,69]},
-{d:"Tue. Jan. 5",t:"2027-01-05T18:00:00-06:00",o:"at Alabama",l:"A",tv:"SEC Network",sec:1,n:"Wade suspended (3 of 3)",wp:45,pj:[85,86]},
-{d:"Sat. Jan. 9",t:"2027-01-09T19:30:00-06:00",o:"Tennessee",l:"H",tv:"SEC Network",sec:1,big:1,wp:56,pj:[75,73]},
-{d:"Wed. Jan. 13",t:"2027-01-13T18:00:00-06:00",o:"at Kentucky",l:"A",tv:"SEC Network",sec:1,n:"Rupp Arena",big:1,wp:53,pj:[77,77],even:1},
-{d:"Sat. Jan. 16",t:"2027-01-16T17:00:00-06:00",o:"at Texas A&M",l:"A",tv:"SEC Network",sec:1,wp:37,pj:[84,87]},
-{d:"Tue. Jan. 19",t:"2027-01-19T20:00:00-06:00",o:"Texas",l:"H",tv:"SEC Network",sec:1,wp:51,pj:[80,80],even:1},
-{d:"Sat. Jan. 23",t:"2027-01-23T14:30:00-06:00",o:"Auburn",l:"H",tv:"SEC Network",sec:1,big:1,wp:61,pj:[77,74]},
-{d:"Tue. Jan. 26",t:"2027-01-26T20:00:00-06:00",o:"at Arkansas",l:"A",tv:"SEC Network",sec:1,wp:44,pj:[76,77]},
-{d:"Sat. Jan. 30",t:"2027-01-30T14:30:00-06:00",o:"at Georgia",l:"A",tv:"SEC Network",sec:1,wp:53,pj:[80,79]},
-{d:"Tue. Feb. 2",t:"2027-02-02T20:00:00-06:00",o:"Vanderbilt",l:"H",tv:"ESPNU",sec:1,wp:43,pj:[75,77]},
-{d:"Sat. Feb. 6",t:"2027-02-06T15:00:00-06:00",o:"Ole Miss",l:"H",tv:"ESPN2",sec:1,wp:55,pj:[76,74]},
-{d:"Sat. Feb. 13",t:"2027-02-13T12:00:00-06:00",o:"at Oklahoma",l:"A",tv:"SEC Network",sec:1,wp:66,pj:[76,72]},
-{d:"Wed. Feb. 17",t:"2027-02-17T19:00:00-06:00",o:"Florida",l:"H",tv:"SEC Network",sec:1,big:1,wp:45,pj:[75,76]},
-{d:"Sat. Feb. 20",t:"2027-02-20T17:00:00-06:00",o:"at Mississippi State",l:"A",tv:"SEC Network",sec:1,wp:54,pj:[77,75]},
-{d:"Wed. Feb. 24",t:"2027-02-24T18:00:00-06:00",o:"at Auburn",l:"A",tv:"SEC Network",sec:1,wp:38,pj:[74,77]},
-{d:"Sat. Feb. 27",t:"2027-02-27T19:30:00-06:00",o:"Texas A&M",l:"H",tv:"SEC Network",sec:1,wp:60,pj:[87,84]},
-{d:"Tue. Mar. 2",t:"2027-03-02T20:00:00-06:00",o:"Arkansas",l:"H",tv:"ESPNU",sec:1,wp:67,pj:[79,74]},
-{d:"Sat. Mar. 6",t:"2027-03-06T13:00:00-06:00",o:"at Missouri",l:"A",tv:"SEC Network",sec:1,n:"Regular-season finale",wp:47,pj:[77,78]},
-{d:"Mar. 10-14",t:"",o:"SEC Tournament",l:"N",tv:"SEC Network, ESPN",n:"Bridgestone Arena, Nashville",big:1}
-];
 const done=G.filter(g=>g.s),todo=G.filter(g=>!g.s);
 const W=done.filter(g=>g.s[0]>g.s[1]).length,L=done.length-W;
 /* Records are derived, never typed: {REC} this season, {ALL} Wade at LSU (first stint 105-51). */
 {const fill=v=>typeof v==="string"?v.replace(/\{REC\}/g,`${W}-${L}`).replace(/\{ALL\}/g,`${105+W}-${51+L}`):Array.isArray(v)?v.map(fill):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fill(x)])):v;
  for(const [o,k] of [[ERAS,"home"]])o[k]=fill(o[k]);
- SAGA.forEach((b,i)=>SAGA[i]=fill(b));}
+ SAGA.forEach((b,i)=>SAGA[i]=fill(b));
+ COPY.cover=fill(COPY.cover);COPY.story=fill(COPY.story);}
 
-/* Players: per-game stats from Sports-Reference through Nov. 26 (g,min,pts,reb,ast,stl,blk,tov,fg,3p,ft) */
-const P=[
-{n:"3",name:"Donovan Dent",pos:"G",ht:"6-2",cl:"5th-year senior",from:"Riverside, Calif.",prev:"New Mexico, UCLA",role:"Floor general",rot:1,st:[10,34.8,16.2,2.4,8.7,2.8,.9,2.1,.41,.308,.714],
-bg:["Starred at Centennial High in Corona and was California Mr. Basketball in 2022.","Mountain West Player of the Year at New Mexico in 2025, averaging 20.4 points and 6.4 assists.","Averaged 13.3 points and 7.6 assists at UCLA in 2025-26, third in the nation in assists.","Planned to retire before a court order gave him a fifth season. Wade compares him to Tremont Waters."],
-hl:["Leads the team in points (16.2), assists (8.7) and steals (2.8).","Vs Wake Forest: 17 points, 8 assists, 4 steals, the clinching free throws, and his 2,000th career point.","Season opener: 19 points, 10 assists, zero turnovers.","At No. 14 Gonzaga: 23 points, 10 assists, a halftime buzzer-beater and the game-winning step-back three with 1.5 seconds left.","Vs Arizona State: 20 points, 12 assists. Vs SMU: 20 points, 9 assists, 3 steals."],watch:"His shooting. He is at 41% from the field and 31% from three, so his scoring comes from volume and free throws."},
-{n:"10",name:"Mo Dioubate",pos:"F",ht:"6-8",cl:"Senior",from:"Queens, N.Y.",prev:"Alabama, Kentucky",role:"Enforcer",rot:1,st:[10,24.9,13.5,6.4,1.2,1.0,1.2,1.2,.639,.333,.667],
-bg:["Two seasons at Alabama, with trips to the Final Four and the Elite Eight.","Averaged 8.8 points and 5.5 rebounds at Kentucky in 2025-26.","Wade's first transfer commitment after returning to LSU."],
-hl:["Second on the team in scoring at 13.8 a game on 62% shooting.","Vs Hofstra: 13 points.","Career-high 28 points and 10 rebounds vs SMU, 16 of 20 at the line.","16 points and 8 rebounds vs ULM; 7 offensive rebounds at Gonzaga."],watch:"Late fouls. His foul on SMU's final possession sent that game to overtime."},
-{n:"32",name:"Michael Ruzic",pos:"C",ht:"7-0",cl:"Freshman",from:"Zadar, Croatia",prev:"Joventut Badalona (Spain)",role:"Bench big",rot:1,st:[10,23.1,12.1,7.3,1.4,.3,1.7,1.2,.694,.313,.811],
-bg:["Born in France to Croatian parents. Named after Michael Jordan and Michael Schumacher.","His father played pro basketball and his mother was a top Croatian volleyball player.","Played three seasons for Joventut in Spain's top league and made the 2026 All-ACB Young Players Team."],
-hl:["Leads the team in rebounds (8.5) and blocks (2.0) while shooting 71% from the field.","12 points and 12 rebounds, 7 offensive, at Gonzaga.","17 points and 11 rebounds off the bench vs Arizona State."],watch:"NBA scouts are watching. He has the highest ceiling on the roster."},
-{n:"1",name:"Abdi Bashir Jr.",pos:"G",ht:"6-7",cl:"Senior",from:"Omaha, Neb.",prev:"Monmouth, Kansas State",role:"Sharpshooter",rot:1,st:[10,24.9,11.9,2.2,1.4,.2,0.0,1.1,.398,.407,.857],
-bg:["Led the nation in made threes at Monmouth in 2024-25 and once hit 10 threes for 38 points against Rutgers.","Averaged 13.2 points and shot 44.4% from three at Kansas State in 2025-26.","Wade signed him for his \"elite shooting ability.\""],
-hl:["Team's best three-point shooter at 41.8%.","Vs Hofstra: 12 points on four threes, two of them in the 20-3 run that closed the first half.","Carried the shooting vs Texas Southern when the rest of the team went 1 of 13 from deep.","15 points and five threes at Gonzaga, four of them in the second half."],watch:"The swing factor. Big nights from him decide close games."},
-{n:"55",name:"Skyy Clark",pos:"G",ht:"6-2",cl:"5th-year senior",from:"Los Angeles",prev:"Illinois, Louisville, UCLA",role:"Steady guard",rot:1,st:[10,32.5,11.6,2.5,2.0,1.1,.1,1.1,.393,.365,.885],
-bg:["Won a national title at Montverde Academy as a high school senior.","Played at Illinois, then averaged a career-high 13.2 points at Louisville.","Two seasons at UCLA beside Dent. Shot 43% from three last season."],
-hl:["Best free-throw shooter in the rotation at 88%.","Vs Hofstra: 11 points, 6 of 7 at the line.","17 points to lead LSU past ULM.","19 points vs SMU after a scoreless first half, with 5 straight to open overtime."],watch:"A slow shooting start (34% from three). If he heats up, the offense opens."},
-{n:"13",name:"Brice Dessert",pos:"C",ht:"7-0",cl:"5th-year senior",from:"Paris, France",prev:"Strasbourg, Anadolu Efes",role:"Rim protector",rot:1,st:[10,18.0,8.4,4.9,.4,.4,1.1,1.3,.692,null,.571],
-bg:["Trained at INSEP, the French national academy, and won youth medals with France.","Played on French national teams with Victor Wembanyama.","Came from EuroLeague club Anadolu Efes with a 7-4 wingspan. One season of college eligibility, then due back at Efes."],
-hl:["Vs Hofstra: 11 points, 13 rebounds (6 offensive), his first double-double of the season.","Shooting 70% from the field.","He and Ruzic combined for 19 rebounds and 5 blocks against Gonzaga."],watch:"Free throws (54%) and defensive rebounding."},
-{n:"7",name:"Saliou Niang",pos:"F",ht:"6-8",cl:"Junior",from:"Born in Dakar, Senegal; raised in Italy",prev:"Fortitudo Bologna, Trento, Virtus Bologna",role:"Point of the press",rot:1,st:[10,24.9,8.5,5.3,2.2,1.8,1.1,1.9,.558,.2,.833],
-bg:["Moved to Italy at age 2 and plays for the Italian national team. Averaged 10.2 points at EuroBasket 2025.","Won the 2025 Italian Cup with Trento.","The Cleveland Cavaliers drafted him 58th in 2025 and still hold his NBA rights. He chose LSU to keep developing."],
-hl:["Vs Hofstra: season-high 18 points on 7 of 9 shooting.","Second on the team with 2.0 steals a game.","Season opener: 14 points, 14 rebounds, 6 steals and 5 assists.","Wade compares him to Tari Eason, the 2022 first-round pick from his first LSU run."],watch:"Deflections and steals at the front of the press."},
-{n:"99",name:"Divine Ugochukwu",pos:"G",ht:"6-3",cl:"Junior",from:"",prev:"Miami, Michigan State",role:"Combo guard",rot:1,st:[10,20.2,6.2,1.9,.9,.9,.1,1.2,.588,.389,.882],
-bg:["Played at Miami, then Michigan State, where the Spartans went 11-1 in his starts.","Scored 23 against Penn State in 2025-26.","Wade likes that he can play both guard spots."],
-hl:["Nearly 20 minutes a game as the first guard off the bench.","Hit the go-ahead three with 30 seconds left to beat Wake Forest. 13 points, 3 of 4 from three."],watch:"Minutes behind Dent and Clark."},
-{n:"18",name:"Gilad Levy",pos:"C",ht:"7-3",cl:"Junior",from:"Israel",prev:"",role:"Tallest Tiger",rot:0,st:[4,3.0,2.5,.5,0.0,0.0,0.0,.5,.667,.333,.5],bg:["One of Wade's international additions and the tallest player on the roster."],hl:[],watch:"Size off the bench."},
-{n:"2",name:"Austin Nunez",pos:"G",ht:"6-2",cl:"5th-year senior",from:"San Antonio",prev:"Arizona State, Ole Miss, UTSA",role:"Depth guard",rot:0,st:null,bg:["A former four-star recruit.","Started 21 games at UTSA last season and averaged 9.8 points."],hl:[],watch:"Has not appeared in a game yet."},
-{n:"5",name:"Jordan Bender",pos:"F",ht:"6-7",cl:"Freshman",from:"",prev:"",role:"Depth",rot:0,st:[4,2.3,.5,.3,0.0,0.0,0.0,0.0,1.0,1.0,null],bg:[],hl:[],watch:""},
-{n:"0",name:"Luke Stansbury",pos:"G",ht:"6-3",cl:"Senior",from:"",prev:"",role:"Depth",rot:0,st:[2,1.0,0,.5,0,0,0,0,0,0,0],bg:[],hl:[],watch:""},
-{n:"4",name:"Bradley Fife",pos:"G",ht:"5-10",cl:"Freshman",from:"",prev:"",role:"Depth",rot:0,st:[2,1.0,0,0,0,0,0,0,null,null,null],bg:[],hl:[],watch:""},
-{n:"22",name:"Strake Pearson",pos:"C",ht:"7-0",cl:"Freshman",from:"",prev:"",role:"Depth",rot:0,st:[1,1.0,0,1.0,0,0,0,0,null,null,null],bg:[],hl:[],watch:""}
-];
-const STAFF=[
-{id:"wade",grp:"coach",em:"📋",name:"Will Wade",role:"Head Coach",ini:"🍐",line:"Second stint. LSU 2017-22, then McNeese and NC State.",legend:1},
-{id:"stansbury",grp:"coach",em:"📋",name:"Rick Stansbury",role:"Associate Head Coach",ini:"RS",line:"Mississippi State's all-time wins leader. 441 career wins as a head coach.",
- facts:[["Hometown","Battletown, Ky."],["Born","Dec. 23, 1959"],["Alma mater","Campbellsville (1982)"],["Joined LSU","April 2026"]],
- big:[["441","Head coaching wins"],["2004","SEC Coach of the Year"],["5","SEC West titles"],["14","Seasons at Mississippi State"]],
- rec:[["Mississippi State","1998-2012","293-166","SEC record 122-102. School's all-time wins leader."],["Western Kentucky","2016-23","148-89","Four 20-win seasons, a Conference USA title, a 2018 NIT semifinal."],["Overall","","441-255","NCAA Tournament 4-6, NIT 10-7."]],
- path:[["1983-84","Cumberland (Ky.), assistant"],["1984-90","Austin Peay, assistant"],["1990-98","Mississippi State, assistant, then associate head coach under Richard Williams"],["1998-2012","Mississippi State, head coach"],["2014-16","Texas A&M, assistant, then associate head coach"],["2016-23","Western Kentucky, head coach"],["2023-25","Memphis, assistant"],["April 2026","LSU, associate head coach"]],
- bg:["Played at Campbellsville (Ky.) from 1977 to 1981 and is in its athletics Hall of Fame.","Spent eight years as Mississippi State's top recruiter before taking over as head coach.","At Memphis he ran the team as acting head coach while Penny Hardaway served a suspension in November 2023."],
- lsu:["Wade's first hire of the second stint.","His son Isaac is LSU's Director of Analytics and Scouting.","His son Luke is a senior guard on this roster, No. 0."],
- dyk:"Stansbury has the highest salary on Wade's staff, according to Sports Illustrated.",
- q:["His time at Mississippi State and Western Kentucky speaks for itself.","Will Wade"],url:"https://lsusports.net/staff/rick-stansbury"},
-{id:"jones",grp:"coach",em:"📋",name:"Johnny Jones",role:"Assistant Coach",ini:"JJ",line:"LSU player, assistant and head coach. Now on staff for a fourth role.",
- facts:[["Hometown","DeRidder, La."],["Born","March 30, 1961"],["Alma mater","LSU (1985)"],["Joined LSU","April 2026"]],
- big:[["90","Wins as LSU head coach, 5th all-time"],["2","Final Fours: 1981 as a player, 1986 as a coach"],["3","Straight SWAC tournament titles"],["14th","Season on LSU's staff"]],
- rec:[["Memphis (interim)","1999-2000","15-16",""],["North Texas","2001-12","190-146","Two Sun Belt titles and NCAA trips (2007, 2010). School-record 24 wins in 2010."],["LSU","2012-17","90-72","One NCAA Tournament (2015). Coached No. 1 pick Ben Simmons."],["Texas Southern","2018-26","133 wins","SWAC tournament champions 2021, 2022, 2023. NCAA First Four wins in 2021 and 2022."]],
- path:[["1980-84","LSU, player under Dale Brown"],["1984-97","LSU, student assistant, assistant, then associate coach"],["1997-99","Memphis, associate coach"],["1999-2000","Memphis, interim head coach"],["2000-01","Alabama, assistant"],["2001-12","North Texas, head coach"],["2012-17","LSU, head coach"],["2017-18","Nevada, associate coach"],["2018-26","Texas Southern, head coach"],["April 2026","LSU, assistant coach"]],
- bg:["Played four seasons at LSU and had 271 career assists, one of 35 Tigers with 200 or more.","As an assistant he helped recruit Shaquille O'Neal to LSU.","His LSU teams produced four NBA draft picks: Ben Simmons, Johnny O'Bryant III, Jarell Martin and Jordan Mickey.","In 2023 his Texas Southern team became the first No. 8 seed to win the SWAC tournament.","Inducted into the North Texas Hall of Fame."],
- lsu:["Only the third person to both play for LSU and serve as its head coach.","LSU fired him in March 2017 after a 10-21 season, and hired Wade to replace him. Nine years later, Wade hired him back.","His 2015 NCAA Tournament team lost in the first round to NC State, Wade's last school."],
- dyk:"Counting playing, assisting and head coaching, Jones has been part of close to 500 LSU games.",
- q:["He knows how special LSU is as a school and how important the LSU brand is.","Will Wade"],url:"https://lsusports.net/staff/johnny-jones"},
-{id:"stoudamire",grp:"coach",em:"📋",name:"Damon Stoudamire",role:"Assistant Coach",ini:"DS",line:"13 NBA seasons, 1996 Rookie of the Year, head coach at Pacific and Georgia Tech.",
- facts:[["Played","Arizona, then 13 NBA seasons"],["Head coach","Pacific, Georgia Tech"],["NBA staff","Grizzlies, Celtics"],["Joined LSU","April 2026"]],
- big:[["13","NBA seasons"],["1996","NBA Rookie of the Year"],["2020","Ben Jobe National Coach of the Year"],["2","Elite Eights as an Arizona assistant"]],
- rec:[["Pacific","2016-21","","Ben Jobe National Coach of the Year in 2020."],["Georgia Tech","2023-26","","NIT in 2025. Let go after three seasons."]],
- path:[["2008-09","Rice, director of player development"],["2009-11","Memphis Grizzlies, assistant"],["2011-13","Memphis, assistant"],["2013-15","Arizona, assistant"],["2015-16","Memphis, assistant"],["2016-21","Pacific, head coach"],["2021-23","Boston Celtics, assistant"],["2023-26","Georgia Tech, head coach"],["April 2026","LSU, assistant coach"]],
- bg:["An Arizona legend as a player. As an Arizona assistant under Sean Miller, the Wildcats had back-to-back 30-win seasons and two Elite Eights.","Coached for Lionel Hollins with the Memphis Grizzlies, a team he had played for.","The Ben Jobe award goes each year to the top minority coach in Division I."],
- lsu:["Coached against Wade in the ACC last season.","The third former Division I head coach on Wade's staff.","Named in October to the Silver Wave Media list of the most impactful high-major assistants."],
- dyk:"Stoudamire is one of three former Division I head coaches working as LSU assistants. Sports Illustrated called it one of the most experienced assistant staffs in college basketball.",
- q:["His NBA success and his years of college basketball coaching experience brings a perspective to our coaching staff that will be very useful.","Will Wade"],url:"https://lsusports.net/staff/damon-stoudamire"},
-{id:"hamilton",grp:"coach",em:"📋",name:"Vernon Hamilton",role:"Assistant Coach",ini:"VH",line:"Wade's Clemson connection. Third stop with him since 2020.",
- facts:[["Hometown","Richmond, Va."],["Alma mater","Clemson (2007)"],["With Wade","LSU, McNeese, NC State"],["Joined LSU","May 2026"]],
- big:[["5","NCAA Tournaments on Wade's staff"],["3","NBA first-rounders he helped develop at LSU"],["1st","American to coach the KBL All-Star game"],["3","Schools on Wade's staff"]],
- path:[["Earlier","Dallas Mavericks, player development"],["2018-20","Jeonju KCC Egis (South Korea), assistant, then associate head coach"],["2020-21","LSU, assistant to the head coach"],["2021-22","LSU, director of player development"],["2022-23","Georgetown, director of player development"],["2023-25","McNeese, assistant"],["2025-26","NC State, assistant"],["May 2026","LSU, assistant coach"]],
- bg:["Played at Clemson while Wade was a student manager and graduate assistant there.","His South Korean team reached the KBL semifinals in 2019. He was also the youngest coach picked for the KBL All-Star game.","At LSU he worked with Cam Thomas, Tari Eason and Trendon Watford."],
- lsu:["During Wade's 10-game suspension at McNeese in 2023, Hamilton and Brandon Chambers ran the team.","Named in October to the Silver Wave Media list of the most impactful high-major assistants, with Stoudamire."],
- dyk:"Wade on Hamilton: \"I've known Vernon since we were both in college at Clemson.\"",
- q:["His work here in player development previously and his work with top players at McNeese and NC State on our staff was a big part of our ability to get to the NCAA Tournament.","Will Wade"],url:"https://lsusports.net/staff/vernon-hamilton"},
-{id:"hsu",grp:"coach",em:"📋",name:"Marc Hsu",role:"Assistant Coach",ini:"MH",line:"About 18 years as a Division I assistant. Worked for Stansbury at Western Kentucky.",
- facts:[["Hometown","Queens, N.Y."],["Alma mater","Cabrini (2003)"],["Last job","VP, Versus Basketball agency"],["Joined LSU","2026"]],
- big:[["18","Years as a Division I assistant"],["47","Wins in two WKU seasons with Stansbury"],["5","Years as a player agent"],["2018","NIT semifinal with WKU"]],
- path:[["2007-08","Oregon State, director of operations"],["2008-10","Binghamton, assistant"],["2017-19","Western Kentucky, assistant under Stansbury"],["2019-21","DePaul, assistant"],["2021-26","Versus Basketball, vice president"],["2026","LSU, assistant coach"]],
- bg:["Binghamton won a conference title and made the NCAA Tournament while he was there.","His two Western Kentucky teams won 47 games and reached the 2018 NIT semifinals.","Spent five years on the other side of the table as a vice president at a player representation agency."],
- lsu:["Reunited with Stansbury, his old boss at Western Kentucky.","Same hometown as LSU forward Mo Dioubate: Queens, N.Y."],
- url:"https://lsusports.net/staff/marc-hsu"}
-];
-STAFF.push(
-{id:"goldin",grp:"support",em:"⚙️",name:"Greg Goldin",role:"Chief of Staff & Director of Performance",line:"Wade's right hand since Chattanooga. Runs the program's performance side.",
- facts:[["From","New York"],["Alma mater","Canisius (2011)"],["Master's","VCU (2012)"],["Joined LSU","May 2026"]],
- big:[["5","Schools with Wade"],["10+","Years in D-I strength work"]],
- path:[["2012-13","Murray State, director of strength and conditioning"],["2013-15","Chattanooga, strength coach under Wade"],["2015-17","VCU, sports performance director under Wade"],["2017-21","LSU, strength and conditioning coach"],["2021-23","U.S. Navy Special Operations, human performance manager"],["2023-25","Penn State, strength and conditioning coach"],["2025-26","NC State, chief of staff and director of Pack Performance"],["May 2026","LSU, chief of staff and director of performance"]],
- bg:["Leads strength and conditioning, sports medicine, nutrition and mental performance.","The program's main contact with the athletic department, plus facility planning and performance technology.","Helps recruiting by profiling players and projecting their long-term development."],
- lsu:["Was LSU's strength coach for Wade's entire first run, 2017 to 2021."],
- dyk:"Between basketball jobs he built human performance programs for Navy Special Operations, including the tests used to measure them.",
- q:["Greg Goldin is a welcome addition back at LSU.","Will Wade"],url:"https://lsusports.net/staff/greg-goldin"},
-{id:"dupree",grp:"support",em:"💼",name:"Ronald Dupree",role:"General Manager",line:"LSU's first-ever GM. Former Tiger star, six NBA seasons, Bucks scouting director.",
- facts:[["Hometown","Biloxi, Miss."],["Born","Jan. 26, 1981"],["Played at LSU","1999-2003"],["GM since","April 2025"]],
- big:[["1,726","Career points at LSU, 9th all-time"],["907","Career rebounds, 9th all-time"],["3","Times All-SEC"],["11","Years as a pro"]],
- path:[["1999-2003","LSU, forward under John Brady"],["2003-14","Pro career, six NBA seasons (undrafted)"],["2014-15","LSU, student assistant; finished his degree"],["2016-17","Nevada, assistant"],["2017-23","Milwaukee Bucks, scout"],["2023-25","Milwaukee Bucks, director of global scouting"],["April 2025","LSU, general manager"]],
- bg:["As a freshman in 2000 he was part of LSU's SEC title and Sweet 16 team.","Hired by Matt McMahon in 2025 as the program's first general manager, and kept on by Wade.","Handles roster building, player evaluation, NIL and revenue sharing."],
- lsu:["One of the few former star players now running a college program's front office."],
- q:["I am super excited to help navigate this program into a new frontier of NIL and revenue sharing.","Ronald Dupree, 2025"],url:"https://lsusports.net/staff/ronald-dupree"},
-{id:"istansbury",grp:"support",em:"📊",name:"Isaac Stansbury",role:"Director of Analytics & Scouting",line:"Rick's son. Petroleum engineer turned basketball analytics man.",
- facts:[["Played","Mississippi State, 2019-24"],["Degrees","Petroleum engineering, MBA"],["With Wade","McNeese, NC State"],["Joined LSU","May 2026"]],
- big:[["4","Times on SEC Academic Honor Roll"],["24","Games played at Mississippi State"]],
- path:[["2019-24","Mississippi State, player"],["2024-25","McNeese, graduate assistant"],["2025-26","NC State, analytics"],["May 2026","LSU, director of analytics and scouting"]],
- bg:["Earned a petroleum engineering degree from Mississippi State in May 2023, then an MBA.","Twice named to the SEC Community Service Team."],
- lsu:["Works on the same staff as his father, associate head coach Rick Stansbury, and his brother Luke, a guard on the roster."],
- q:["I believe strongly in analytics and Isaac will be a big help for us in that regard.","Will Wade"],url:"https://lsusports.net/sports/mb/roster/staff"},
-{id:"bjones",grp:"support",em:"🎥",name:"Brady Jones",role:"Director of Scouting & Video",line:"Former LSU student manager on the 2019 SEC title team. Runs film and opponent breakdowns.",
- facts:[["Hometown","Plainfield, Ill."],["Alma mater","LSU (2022)"],["With Wade","LSU, McNeese, NC State"],["Joined LSU","May 2026"]],
- path:[["2018-22","LSU, student manager"],["2022-23","TCU, graduate assistant"],["2023-25","McNeese, video and analytics coordinator"],["2025-26","NC State, video coordinator"],["May 2026","LSU, director of scouting and video"]],
- bg:["Oversees all scouting and video: opponent breakdowns, film prep and analytics support for the coaches.","Works with USA Basketball in the offseason."],
- lsu:["Was a student manager on LSU's 2019 SEC championship team, Wade's first run."],
- q:["Brady Jones will serve us well in scouting and video, two important elements of the program.","Will Wade"],url:"https://lsusports.net/sports/mb/roster/staff"},
-{id:"flory",grp:"support",em:"🗂️",name:"Nick Flory",role:"Director of Basketball Operations",line:"Baton Rouge native and U-High alum. Third season running Wade's operations.",
- facts:[["Hometown","Baton Rouge"],["High school","University High"],["Alma mater","LSU"],["Joined LSU","May 2026"]],
- big:[["58-11","McNeese record in his two seasons"],["3","State titles at U-High"]],
- path:[["2018-20","LSU, student manager"],["2020-22","LSU, graduate assistant under Wade"],["2022-23","Link Academy, assistant; won the GEICO high school national title"],["2023-25","McNeese, director of basketball operations"],["2025-26","NC State, director of basketball operations"],["May 2026","LSU, director of basketball operations"]],
- bg:["Won three Louisiana state titles at University High, 2014 to 2016.","Spent summer 2022 working for NBA skills trainer Phil Beckner."],
- lsu:["Son of former LSU volleyball coach Fran Flory."],
- q:["Nick Flory has handled this position with success in our last three seasons at McNeese and NC State.","Will Wade"],url:"https://lsusports.net/sports/mb/roster/staff"},
-{id:"vial",grp:"support",em:"🤝",name:"Reed Vial",role:"Exec. Assistant to the Head Coach & External Relations",line:"Former LSU walk-on who played for both Johnny Jones and Wade. Co-founded a sneaker business.",
- facts:[["Hometown","Baton Rouge"],["Alma mater","LSU (2018, finance)"],["MBA","LSU (2021), sports marketing"],["With Wade","LSU, McNeese, NC State"]],
- big:[["2","Seasons as an LSU walk-on"],["👟","Co-founded Footswagg"]],
- path:[["2016-18","LSU, walk-on under Johnny Jones, then Will Wade"],["Summer 2018","Nike World Headquarters, basketball sports marketing intern"],["2019-21","LSU, graduate assistant"],["Later","Hyperice, Austin, Texas"],["2023-25","McNeese, special assistant"],["2025-26","NC State staff"],["2026","LSU, executive assistant to the head coach and coordinator of external relations"]],
- bg:["Helps run basketball operations and logistics.","Oversees external relations: marketing, branding, fan engagement, creative strategy and social media.","He and his younger brother Ryland grew Footswagg from a high school startup into an online sneaker and apparel resale business."],
- lsu:["Played for two of the men now on this staff: Johnny Jones in 2016-17 and Wade in 2017-18.","Has worked with Wade at every stop since Wade's return to coaching."],
- dyk:"He played for Johnny Jones and Will Wade at LSU. Now he works alongside both of them.",url:"https://lsusports.net/sports/mb/roster/season/2026-27/staff/reed-vial-staff"},
-{id:"brock",grp:"support",em:"💪",name:"Marcus Brock",role:"Strength & Conditioning Coach",line:"Came from Missouri State. Builds individual programs for each player.",
- facts:[["Alma mater","Incarnate Word (2016)"],["Last job","Missouri State"],["Joined LSU","May 2026"]],
- path:[["Earlier","Florida Atlantic"],["2022","Baylor, assistant strength coach"],["2022-23","Texas, assistant strength coach"],["2023-26","Missouri State, strength and conditioning"],["May 2026","LSU, head basketball strength coach"]],
- bg:["Designs both team and individual strength programs."],
- q:["His ability to design specialized programs for players that involve both the strength component and range of movement patterns will be beneficial to us.","Will Wade"],url:"https://lsusports.net/staff/marcus-brock"},
-{id:"eddy",grp:"support",em:"🩺",name:"Shawn Eddy",role:"Senior Associate Athletic Trainer",line:"30th year at LSU, 20th with men's basketball. Followed Wade to NC State and back.",
- facts:[["Undergrad","West Virginia (1994)"],["Master's","Vanderbilt"],["At LSU since","July 1996"],["Role","Men's basketball trainer"]],
- big:[["30","Seasons at LSU"],["20","Seasons with men's basketball"]],
- path:[["1994-96","Vanderbilt, graduate assistant athletic trainer"],["1996","LSU, joins athletic training staff"],["Nine years","LSU baseball, head athletic trainer"],["2005","Promoted to senior associate athletic trainer"],["2025-26","NC State, athletic trainer for Wade"],["2026","LSU, men's basketball trainer"]],
- bg:["Has overseen athletic training for the Tiger Girls and supervised LSU's athletic training center."],
- lsu:["Nine years as head trainer for LSU baseball at Alex Box Stadium."],
- q:["He was a big assist to us last year at NC State.","Will Wade"],url:"https://lsusports.net/sports/mb/roster/staff"},
-{id:"awade",grp:"support",em:"🥗",name:"Allison Wade",role:"Associate Director of Performance Nutrition",line:"Registered dietitian. Wade calls her the best in her field he has worked with.",
- facts:[["From","Pittsburgh"],["Degree","Master's, Pittsburgh"],["Credentials","MS, RDN, LDN, CSSD"],["Joined LSU","May 2026"]],
- path:[["Earlier","Pittsburgh sports nutrition program, volunteer"],["Earlier","Private practice nutrition coaching"],["2025-26","NC State, director of Olympic sports nutrition"],["May 2026","LSU, associate director of performance nutrition"]],
- bg:["Handles fueling and hydration for the team.","Also works with LSU's nationally ranked men's and women's golf teams."],
- lsu:["Worked closely with Wade's men's basketball team at NC State."],
- q:["She is the best in her profession I have worked with in my coaching career.","Will Wade"],url:"https://lsusports.net/sports/mb/roster/staff"},
-{id:"ausberry",grp:"lead",em:"🏛️",name:"Verge Ausberry",role:"Director of Athletics",line:"Former LSU linebacker. The AD who brought Wade back.",
- facts:[["Hometown","New Iberia, La."],["Degrees","LSU, BS and MS"],["At LSU since","1991"],["AD since","Oct. 2025"]],
- big:[["2","SEC titles as a player"],["1991","Joined LSU athletics as an intern"]],
- path:[["Before 1991","LSU, linebacker on two SEC title teams"],["1991","LSU athletics, intern"],["2001","Associate AD, hired by Skip Bertman"],["2019","Executive deputy AD and executive director of external relations"],["Oct. 2025","Interim AD after Scott Woodward's exit"],["Nov. 2025","Permanent AD, named by new president Wade Rousse"],["March 2026","Rehires Will Wade"]],
- bg:["Took over when Gov. Jeff Landry pushed Woodward aside after LSU fired football coach Brian Kelly.","Hired Lane Kiffin as LSU's football coach in his first month."],
- lsu:["Announced Wade's return on March 26, 2026."],url:"https://lsusports.net/staff-directory"},
-{id:"rousse",grp:"lead",em:"🎓",name:"Wade Rousse",role:"President, LSU System",line:"Was McNeese's president when Wade coached there. Now LSU's.",
- facts:[["Named","Nov. 4, 2025"],["Before","President of McNeese"],["At McNeese","2019 to 2025"],["Title","President, LSU System"]],
- path:[["From 2019","McNeese, dean of the College of Business, then VP for advancement and executive VP"],["May 2024","McNeese, president"],["Nov. 2025","LSU System, president"]],
- bg:["His first move as LSU president was removing the interim tag from Verge Ausberry.","The board split the job: Rousse runs the LSU System, and James Dalton is chancellor of the Baton Rouge campus.","In May 2026 he said the future of a new LSU basketball arena was in doubt."],
- lsu:["On March 20, 2025, he celebrated on the court with Wade after McNeese upset Clemson in the NCAA Tournament."],
- dyk:"Wade has now worked for Rousse at two schools: McNeese and LSU.",url:"https://www.lsu.edu/president/"}
-);
-
-const TEAM={lsu:{pts:90.7,fg:51.0,tp:35.9,ft:75.1,reb:34.8,ast:18.3,stl:8.5,blk:6.3,tov:11.4},opp:{pts:70.1,fg:39.5,tp:30.1,ft:68.7,reb:31.3,ast:11.4,stl:6.9,blk:2.7,tov:14.0}};
-const KP=[["NET rank","No. 22",""],["Quad 1","1-0",""],["Quad 2","3-0",""],["Quad 3","0-0",""],["Quad 4","6-0",""],["Wins Above Bubble","+2.34","7"]];
-const TR=[["T-Rank","No. 34",""],["Adjusted offense","119.0","29"],["Adjusted defense","98.7","41"],["Effective FG%","57.1","30"],["Opponent eFG%","43.0","12"],["Turnover rate","16.8","134"],["Turnovers forced","19.5","90"],["Offensive rebound %","34.3","116"],["Opp. offensive rebound %","29.8","117"],["Free throw rate","41.9","88"],["2-point %","59.5","29"],["Opponent 2-point %","42.9","14"],["3-point %","35.5","95"],["Opponent 3-point %","28.7","51"]];
-const MAKE=[["Bart Torvik",92.4,"Includes a 5.7% chance of the SEC's automatic bid"],["TeamRankings",91,"3% chance of a No. 1 seed"]];
-const ODDS=[{h:"Projected record",v:null,f:"22-10",s:"Torvik (Dec. 7) and TeamRankings agree. Torvik projects 9-9 in the SEC."},{h:"Win the title",v:2.4,f:"+4000",s:"Fanatics Sportsbook, Nov. 10. About a 2.4% implied chance."}];
-const PROJ=[["ESPN, Joe Lunardi","No. 7 seed","Nov. 24"],["Bart Torvik","Seed 6.3 on average","Nov. 29"],["TeamRankings","No. 6 seed, 22nd overall","Nov. 29"],["Lunardi, first in-season","No. 11 seed","Nov. 10"],["NCAA NET","No. 22 (Quad 1: 1-0)","Dec. 6"]];
-const TITLE=[["BetMGM","+3000","Late Oct."],["Bet365","+3500","Late Oct."],["Caesars","+3500","Late Oct."],["Fanatics","+4000","Nov. 10"],["DraftKings","+4500","Late Oct."],["FanDuel","+5000","Late Oct."]];
-const TERMS=[["Press","Guarding the other team the full length of the court to force turnovers. LSU's identity."],["Trap","Two defenders swarm the ball handler, usually near a sideline or corner."],["The paint","The painted lane under the basket. LSU scores most of its points there."],["Net rating","Points scored minus points allowed per 100 possessions, adjusted for opponent. Torvik publishes it."],["Effective FG%","Field goal percentage with threes counted as 1.5 makes."],["NET","The NCAA's official ranking, used by the selection committee to sort teams and quadrants."],["Quad 1 win","A win over a strong opponent, graded by location. The committee counts these."],["Bracketology","Projecting the NCAA Tournament field before Selection Sunday."],["Opening Round","The 12 games that start the 76-team tournament."],["Transfer portal","How college players change schools. Most of this roster came through it."],["Fifth-year senior","A player in a fifth college season. Dent and Clark won theirs in court."],["PMAC","The Pete Maravich Assembly Center, LSU's home arena since 1972."]];
-const LOG=[{v:"3.0.1",d:"Dec. 12, 2026",i:["Records on the Legend page are computed from the games, not typed.","ULM game: both reports shown (AP: vacated win, not a loss; CBS: forfeit).","News list in date order.","Link preview text and image for texts and social posts.","New tools/check.js: data checks that must always pass."]},{v:"3.0",d:"Dec. 8, 2026",i:["KenPom dropped. The stats page now leads with the NCAA NET (No. 22, quadrant records, Wins Above Bubble). Every KenPom line in the copy now cites NET or Torvik.","Player season stats current through Dec. 5 (Sports-Reference, 10 games).","New browser-free Monday workflow (MONDAY.md in the repo)."]},{v:"2.9.2",d:"Dec. 8, 2026",i:["NCAA NET added: No. 22 through Dec. 6, with quadrant records."]},{v:"2.9.1",d:"Dec. 8, 2026",i:["KenPom still unreachable without a browser; its tables stay dated Nov. 29. Schedule card adds CBB Review's Dec. 7 note on LSU's KenPom luck. Houston game callout names the Texas Children's Hoopfest."]},{v:"2.9",d:"Dec. 8, 2026",i:["Torvik refresh without a browser: T-Rank (No. 34), adjusted offense (29th) and defense (41st), quality games and Wins Above Bubble (7th) from Torvik's free ratings file, Dec. 7.","Every remaining game's win chance and projected score recomputed from those ratings. Houston: 19%, Houston 79-69. The model matches Torvik's own game numbers within a few points.","New What the Numbers Say cards: the résumé (Wins Above Bubble), the defense slip, the schedule. 2-point shooting now from the box scores (60.2%).","Labels now say \"Torvik ratings\" where the number is our estimate. KenPom and Torvik's four factors are still Nov. 29."]},{v:"2.8",d:"Dec. 8, 2026",i:["Full copy pass for Houston week. New cover: \"Ten down, No. 1 next,\" with new Who to Watch, How Good Are We and Fine Print cards.","Storylines rebuilt: Sunday at Houston, the settlement one week later (suspension dates, payout hit, forfeit and seeding), with the old SEC fight as background.","Rumor Mill: six new takes from this week's TigerDroppings settlement and poll threads.","Player notes from Hofstra; How We Play and the Legend's Now chapter updated.","Fix: Hofstra turnovers are 15 (ESPN box and LSU recap), not 12."]},{v:"2.7",d:"Dec. 7, 2026",i:["Monday edition: AP No. 14, Coaches No. 16. New poll row and weekly dose.","Full box scores and four factors for Wake Forest and Hofstra. Team averages now come from all 10 box scores.","This Week: Houston (Dec. 13) and a new High Point report (Dec. 18). Wake Forest and Hofstra reports retired.","Rumor Mill: the forfeit question from the SEC statement thread; settled-vote chatter marked moot.","Not refreshed this week: KenPom, Torvik, win chances, bracket projections and player season averages. Those sources need a browser; they return next Monday."]},{v:"2.6.5",d:"Dec. 5, 2026",i:["Theme button: crisp sun, moon and half-circle icons replace the emoji, centered with the word and evenly spaced."]},{v:"2.6.4",d:"Dec. 5, 2026",i:["Cover ticket: the venue word on the stub (PMAC, AWAY or NEUTRAL) now shrinks to fit, so NEUTRAL no longer runs off the ticket."]},{v:"2.6.3",d:"Dec. 5, 2026",i:["Result patch: Hofstra W 86-63. LSU is 10-0.","Houston scouting report added to This Week (Dec. 13, Toyota Center).","SEC settlement: LSU stays in the conference; Wade suspension games marked on the schedule; expected ULM forfeit noted (not yet applied)."]},{v:"2.6.2",d:"Dec. 3, 2026",i:["Copy pass: fan-voice headings (How Good Are We?, How We Play, We Win on Defense), colon headlines, shorter card titles, tighter paragraphs, Rumor Mill ends \"Chatter, not news.\""]},{v:"2.6.1",d:"Dec. 2, 2026",i:["Added Reed Vial's card. Front Office & Support is now an even three by three grid."]},{v:"2.6",d:"Dec. 2, 2026",i:["Full cards for the whole staff: eight front office and support staff (GM, chief of staff, analytics, video, operations, strength, trainer, nutrition) and LSU leadership (AD Verge Ausberry, President Wade Rousse).","Role emojis and badge colors tell coaches, support staff and leadership apart, with a key below the grid."]},{v:"2.5",d:"Dec. 2, 2026",i:["Coach cards: tap any assistant on the Roster page for a full card with key numbers, head coaching record, career path, background, LSU connections, a Wade quote and a link to the official bio. Tapping Will Wade opens the Legend of tPear.","Coaching staff grid is now an even three by two layout, with the support staff listed below."]},{v:"2.4.3",d:"Dec. 2, 2026",i:["Midweek result update: Wake Forest win (84-80), 9-0 record, team scoring and shooting averages, news, and player highlights. Player season averages, the full team box score, polls and ratings update in Monday's edition."]},{v:"2.4.2",d:"Dec. 1, 2026",i:["Smaller theme button on desktop."]},{v:"2.4.1",d:"Dec. 1, 2026",i:["Theme switch: Auto (follows your device), Dark, or Light. In the top menu on desktop and in the More menu on phones. Your choice is saved on that device."]},{v:"2.4",d:"Dec. 1, 2026",i:["Legend of tPear redesign: one centered timeline with an emoji badge on each chapter, chapter jump buttons, LSU records up top with the other stops in small type, and non-LSU chapters shown smaller and muted.","Season tables, quotes and side notes are centered; body text stays left-aligned for reading."]},{v:"2.3.1",d:"Dec. 1, 2026",i:["Legend of tPear: plainer writing, every season record in the timeline, always \"tPear.\""]},{v:"2.3",d:"Dec. 1, 2026",i:["New page: The Legend of tPear, Will Wade's career from Chattanooga to the LSU return, with every season record, side notes, and TigerDroppings lore."]},{v:"2.2",d:"Dec. 1, 2026",i:["Road to Nashville: losses show black with a white L.","Scouting reports: every listed player now has his jersey number, height, class and hometown from the official Wake Forest and Hofstra rosters."]},{v:"2.1",d:"Dec. 1, 2026",i:["New on the cover: Road to Nashville, every game of the season in one grid. Wins in purple; upcoming games shaded by Torvik win chance; SEC games underlined in gold; tap any game.","Every box score now shows the four factors (shooting, turnovers, offensive rebounding, free throw rate) with who won each.","Phone hero: the three stat boxes fit on one row and the artwork is smaller.","Hint text in headings keeps normal case."]},{v:"2.0",d:"Dec. 1, 2026",i:["This Week is now a full scouting report for each opponent: team snapshot, probable starters in the opponent's colors, tap any player for key stats and a note, bench notes, keys to the game and sources."]},{v:"1.9",d:"Nov. 30, 2026",i:["Player names in the player sheet now link to the official LSU roster for photos and bios."]},{v:"1.8",d:"Nov. 30, 2026",i:["Phones and tablets: the yellow status ribbon shrinks to one line (record, AP rank, next game) once you scroll down, and the bottom tab bar drops to icons only while you scroll down. Both return to full size at the top or when you scroll back up."]},{v:"1.7",d:"Nov. 30, 2026",i:["Rumor Mill capped at the top 6 each week.","Sneaker trails now walk along the bottom of the cover hero and the footer.","Schedule on desktop: win-chance bars show again, the list is centered at a readable width, and the next-game card is balanced.","Stats page: sections expand and collapse, with Expand All and Collapse All. KenPom and Torvik tables sit side by side.","March Odds: one combined Make the Tournament graphic with both models.","How We Play: diagram and the two game plans side by side, four compact cards below.","Up in the Rafters uses a jersey icon in place of the emoji.","About page is unlisted: no menu link; it opens only from a private address."]},{v:"1.6",d:"Nov. 30, 2026",i:["Bookmark and home-screen icon: a tiger-striped basketball on LSU purple with a gold border."]},{v:"1.5",d:"Nov. 30, 2026",i:["Layout pass at 360, 768, 1024, 1440 and 1920 wide: fixed the brand overlapping the menu, the menu running off tablets (tablets now get the bottom tab bar), and the empty column in This Week.","Centered view: page titles, intros, filters, the status strip, the hero and stat rows are centered.","Title Case for every title, menu item and button.","Jersey graphics on every roster card and player sheet, sneaker trails, and emoji section icons.","New on Tradition: Up in the Rafters (the five retired jerseys) and The Deaf Dome (PMAC history and traditions)."]},{v:"1.4",d:"Nov. 30, 2026",i:["New Rumor Mill on the Storylines page: the wildest TigerDroppings and X theories of the week, with a heat rating, a reality check and a link to each source.","Weekly Monday edition now prepared by a scheduled task."]},{v:"1.3",d:"Nov. 30, 2026",i:["Moved to a weekly cadence: a new edition every Monday after the polls.","Edition stamp in the header and footer, with the date of the next edition.","\"Daily dose\" is now the weekly dose.","Schedule shows scouting for every game in the coming week, not only the next game.","Games played after the edition date show \"Played, score next edition\" until Monday.","A notice appears if the edition is more than a week old.","About page: Monday edition checklist."]},{v:"1.2",d:"Nov. 30, 2026",i:["Fan critique pass (a lifelong-LSU-fan review).","New daily dose on the cover: dated headlines, newest first.","New poll climb chart on the cover: AP rank each week, plus the Coaches poll in the header.","New Future Tigers page: the No. 1 2027 recruiting class.","Scouting report for the next opponent on the Schedule page.","Make your own picks for every upcoming game, with a homer meter against Torvik. Picks stay on this device.","Tickets link on every home game.","Updated: AP No. 17, Coaches No. 18. SEC vote storyline adds LSU hiring Jeffrey Kessler.","Fixed: added the \"Last 5\" label to the results row in the header."]},{v:"1.1",d:"Nov. 29, 2026",i:["New Schedule game center: next-game card with countdown, upcoming and results views, filters, Torvik win odds and projected scores for every game, add-to-calendar links.","Box score for every finished game: team stats vs opponent, top performers and a short recap.","New Stats page: team vs opponent bars, KenPom and Torvik ratings with four factors, sortable player stats.","New March odds page: tournament odds, seed projections, title odds, and how the 76-team field works.","Season stats added to every player card and player sheet.","Mobile and accessibility pass: bottom tab bar on phones, status strip with record and next game, skip link, focus moves to each page title, labeled tables with sort state, focus returns after closing a sheet.","Fixed: the NCAA field is 76 teams in 2027, not 68.","Fixed: defensive rebounding note now shows the season rate (about 70%), not one game.","Confirmed: Ole Miss is Saturday, Feb. 6, 3 p.m. on ESPN2."]},{v:"1.0",d:"Nov. 29, 2026",i:["First edition: cover, roster with player sheets, schedule, scouting report, storylines, tradition and fan guide."]}];
-const SRCS=[["Results and box scores","Sports-Reference; CBS Sports box scores","Dec. 7"],["Player season averages","Sports-Reference","Dec. 8"],["Schedule, times, TV","LSU Athletics (Oct. 7 release)","Nov. 29"],["Win odds, projected scores","Our estimate from Bart Torvik's ratings file","Dec. 7"],["T-Rank, efficiencies, Wins Above Bubble","Bart Torvik ratings file","Dec. 7"],["Four factors","Bart Torvik","Nov. 29"],["Bracket projections","ESPN Lunardi; TeamRankings","Nov. 24-29"],["Title odds","VegasInsider; Fanatics via Yahoo","Late Oct., Nov. 10"],["Roster and bios","LSU Athletics; school and club bios","Nov. 29"],["Polls","AP; USA Today Coaches via ESPN and WAFB","Dec. 7"],["NET rankings","NCAA.com","Dec. 6"],["Recruiting","LSU Athletics; Tiger Rag; 247Sports","Nov. 30"],["Opponent scouting","Houston: Sports-Reference, ESPN, UHCougars.com; High Point: High Point Athletics, AP, ESPN","Dec. 7"],["Rafters and PMAC history","LSU Athletics Hall of Fame; LSU record book; The Reveille; TigerDroppings","Nov. 30"],["Rumor Mill","TigerDroppings settlement, CBS details and AP poll threads","Dec. 8"],["Quotes and storylines","AP, CBS, ESPN, On3, Tiger Rag, Reveille, ATVS, TigerDroppings","Nov. 29"]];
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -1102,7 +777,14 @@ let PK={};try{PK=JSON.parse(localStorage.getItem("lsuPicks")||"{}")}catch(e){PK=
 
 /* header strip, cover */
 $("strip").innerHTML=`<span class="s-rec"><b>${W}-${L}</b> · AP ${esc(RANK.ap)}<span class="s-co"> · Coaches ${esc(RANK.coach)}</span></span><span class="s-ed">${esc(EDITION.label)} edition</span><span class="s-l5">Last 5</span><span class="form" aria-label="Last five games: ${done.slice(-5).map(g=>g.s[0]>g.s[1]?"win":"loss").join(", ")}">${done.slice(-5).map(g=>`<i>${g.s[0]>g.s[1]?"W":"L"}</i>`).join("")}</span><span class="s-nx">Next: <a href="#schedule" style="margin-left:6px">${esc(NX.o)}, ${esc(NX.d)}${NX.tv?", "+esc(NX.tv):""}</a></span>`;
-$("score").innerHTML=`<div><b>${W}-${L}</b><span>Record</span></div><div><b>${esc(RANK.ap)}</b><span>${esc(RANK.asof)}</span></div><div><b>92%</b><span>NCAA odds, Torvik</span></div>`;
+const EXP=todo.reduce((a,g)=>a+(g.wp||0)/100,0),NWP=todo.filter(g=>g.wp!=null).length;
+const MK=Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length);
+$("score").innerHTML=`<div><b>${Math.round(W+EXP)}-${Math.round(L+NWP-EXP)}</b><span>Projected finish</span></div><div><b>${MK}%</b><span>Make March (${esc(MAKE[0][3])})</span></div><div><b>${esc(KP[0][1])}</b><span>NCAA NET</span></div>`;
+$("h-cover").textContent=COPY.cover.title;$("cvD").textContent=COPY.cover.deck;
+$("cvCards").innerHTML=COPY.cover.cards.map(c=>`<div class="card"><h3><i class="emo" aria-hidden="true">${c.e}</i>${esc(c.t)}</h3><p>${esc(c.p)}</p><a href="${esc(c.href)}">${esc(c.link)}</a></div>`).join("");
+$("stMain").innerHTML=COPY.story;$("stLine").innerHTML=COPY.timeline.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join("");
+$("rmLede").innerHTML=COPY.rumorLede;$("stLede").textContent=COPY.statsLede;
+$("netLine").textContent=`The committee's main sorting tool. LSU is ${KP[0][1]} (${KP.slice(1,5).map(q=>q[0]+": "+q[1]).join(", ")}).`;
 $("tkO").textContent=short(NX.o).toUpperCase();$("tkD").textContent=NX.d+(NX.tv?" · "+NX.tv:"");$("tkV").textContent=NX.l==="H"?"PMAC":NX.l==="A"?"AWAY":"NEUTRAL";
 {const fitV=()=>{const t=$("tkV");t.setAttribute("font-size","24");const w=t.getComputedTextLength();if(w>58)t.setAttribute("font-size",(24*58/w).toFixed(1));};fitV();if(document.fonts)document.fonts.ready.then(fitV);}
 $("foot").textContent=`${EDITION.label} edition (version ${VERSION}). New editions every Monday. Next: ${EDITION.nextLabel}. Built for personal use from LSU Athletics, Sports-Reference, ESPN, NCAA, Bart Torvik, TeamRankings, AP, CBS, On3, Tiger Rag, And The Valley Shook and TigerDroppings reporting.`;
@@ -1186,7 +868,7 @@ const drawPickSum=()=>{const v=Object.values(PK);const w=v.filter(x=>x==="W").le
 
 /* dialog */
 const dlg=$("dlg");let opener=null;
-const show=()=>{opener=document.activeElement;try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}$("dX").focus();};
+const show=()=>{opener=document.activeElement;tcAll(dlg);try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}$("dX").focus();};
 const close=()=>{dlg.close();};
 dlg.addEventListener("close",()=>{if(opener&&opener.focus)opener.focus();});
 $("dX").addEventListener("click",close);
@@ -1243,8 +925,7 @@ drawRoster();
 document.querySelectorAll(".pf").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".pf").forEach(c=>c.setAttribute("aria-pressed",c===b));drawRoster();}));
 const tile=c=>c.legend?`<a class="cc wade" href="#legend"><span class="cb" aria-hidden="true">${c.ini}</span><span class="ct"><small class="cr">${c.em} ${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>Read the Legend of tPear →</em></span></a>`:`<button type="button" class="cc ${c.grp}" data-c="${c.id}"><span class="cb" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span><span class="ct"><small class="cr">${c.grp==="coach"?c.em+" ":""}${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>Open card →</em></span></button>`;
 $("staff").innerHTML=STAFF.filter(c=>c.grp==="coach").map(tile).join("");
-$("staffSup").innerHTML=STAFF.filter(c=>c.grp==="support").map(tile).join("");
-$("staffLead").innerHTML=STAFF.filter(c=>c.grp==="lead").map(tile).join("");
+$("staffMore").textContent="Also on staff: "+SUPPORT.map(x=>x[0]+" ("+x[1]+")").join(", ")+".";
 const openC=id=>{const c=STAFF.find(x=>x.id===id);if(!c||c.legend)return;
  $("dNum").innerHTML=`<span class="cb big ${c.grp}" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span>`;
  $("dName").innerHTML=`<a class="plink" href="${c.url}" title="Official LSU bio">${esc(c.name)}<span aria-hidden="true"> ↗</span><span class="sr"> (official LSU bio, opens LSUsports.net)</span></a>`;$("dSub").textContent=c.em+" "+c.role;
@@ -1259,7 +940,7 @@ const openC=id=>{const c=STAFF.find(x=>x.id===id);if(!c||c.legend)return;
  +`<p class="src">Sources: LSU Athletics and LSU.edu releases and bios, ESPN, AP, Sports Illustrated, Saturday Down South, Tiger Rag, WBRZ, The Reveille.</p>`
  +`<p style="margin-top:12px"><a class="btn" href="${c.url}">${c.grp==="lead"?"Official Page":"Official LSU Bio"}</a></p>`;
  show();};
-["staff","staffSup","staffLead"].forEach(k=>$(k).addEventListener("click",e=>{const b=e.target.closest("button.cc");if(b)openC(b.dataset.c);}));
+["staff"].forEach(k=>$(k).addEventListener("click",e=>{const b=e.target.closest("button.cc");if(b)openC(b.dataset.c);}));
 const openP=n=>{
  const p=P.find(x=>x.n===n);if(!p)return;
  $("dNum").innerHTML=jersey(p.n);$("dName").innerHTML=`<a class="plink" href="https://lsusports.net/sports/mb/roster" title="Official LSU photo and bio">${esc(p.name)}<span aria-hidden="true"> ↗</span><span class="sr"> (official LSU photo and bio, opens LSUsports.net)</span></a>`;$("dSub").textContent=posName[p.pos]+" · "+p.role;
@@ -1275,13 +956,13 @@ const openP=n=>{
 $("rosterGrid").addEventListener("click",e=>{const b=e.target.closest(".pc");if(b)openP(b.dataset.n);});
 
 /* stats */
-$("statSum").innerHTML=`<div><b>+${(TEAM.lsu.pts-TEAM.opp.pts).toFixed(1)}</b><span>Point margin per game</span></div><div><b>No. 22</b><span>NCAA NET</span></div><div><b>No. 34</b><span>Bart Torvik T-Rank</span></div><div><b>No. 26</b><span>Sports-Reference SRS (21.28)</span></div>`;
+$("statSum").innerHTML=`<div><b>+${(TEAM.lsu.pts-TEAM.opp.pts).toFixed(1)}</b><span>Point margin per game</span></div><div><b>${esc(KP[0][1])}</b><span>NCAA NET</span></div><div><b>${esc(TR[0][1])}</b><span>Bart Torvik T-Rank</span></div>`;
 const VS=[["Points","pts",""],["FG %","fg","%"],["3-point %","tp","%"],["Free throw %","ft","%"],["Rebounds","reb",""],["Assists","ast",""],["Steals","stl",""],["Blocks","blk",""],["Turnovers","tov",""]];
 $("vsBars").innerHTML=VS.map(([l,k,u])=>{const a=TEAM.lsu[k],b=TEAM.opp[k],m=Math.max(a,b);return`<div class="r"><span>${l}</span><span class="bars" aria-hidden="true"><i style="width:${a/m*100}%"></i><i class="op" style="width:${b/m*100}%"></i></span><b>${a.toFixed(1)}${u}</b><span>${b.toFixed(1)}${u}</span></div>`;}).join("");
 const mrow=r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${r[2]?"No. "+esc(r[2]):""}</td></tr>`;
 $("kp").innerHTML=KP.map(mrow).join("");$("tr").innerHTML=TR.map(mrow).join("");
-$("advNote").textContent="NET through Dec. 6. Torvik T-Rank and efficiencies Dec. 7; four factors Nov. 29. Opponents rebound 29.8% of their misses, so LSU grabs about 70%.";
-$("insights").innerHTML=[["A résumé, not a rating","Torvik's Wins Above Bubble counts how many more wins LSU has than a bubble team would against the same schedule. LSU ranks 7th in the country, Arizona 5th, Houston 1st. Torvik's efficiency rating (34th) is far less impressed; the NET has LSU 22nd."],["The defense slipped","Torvik's adjusted defense dropped from 25th to 41st over the Wake Forest and Hofstra games. Wake Forest shot 50% and made 9 of 18 threes. Opponents still shoot 39.5% against LSU across all 10 games."],["Soft schedule, close games","Torvik counts one quality game so far: Gonzaga. In the NET, LSU is 1-0 in Quad 1 and 6-0 in Quad 4. Four wins came in overtime or by four points or less; CBB Review (Dec. 7) calls LSU possibly the luckiest undefeated team in the country. Houston is the real test."]].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
+$("advNote").textContent=ADVNOTE;
+$("insights").innerHTML=INSIGHTS.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
 const PC=[["name","Player"],["g","G"],["min","Min"],["pts","Pts"],["reb","Reb"],["ast","Ast"],["stl","Stl"],["blk","Blk"],["tov","TO"],["fg","FG%"],["tp","3P%"],["ft","FT%"]];
 const rows=P.filter(p=>p.st).map(p=>({name:p.name,n:p.n,g:p.st[0],min:p.st[1],pts:p.st[2],reb:p.st[3],ast:p.st[4],stl:p.st[5],blk:p.st[6],tov:p.st[7],fg:p.st[8],tp:p.st[9],ft:p.st[10]}));
 rows.push({name:"RJ Luis Jr. (left team)",n:"12",g:1,min:15.0,pts:11.0,reb:9.0,ast:1.0,stl:0,blk:1.0,tov:1.0,fg:.333,tp:.25,ft:.8});
@@ -1298,26 +979,23 @@ $("expAll").addEventListener("click",()=>document.querySelectorAll("details.sec"
 $("colAll").addEventListener("click",()=>document.querySelectorAll("details.sec").forEach(d=>d.open=false));
 
 /* tourney */
-$("oddsCards").innerHTML=`<div class="card make"><span style="font-size:15px;color:var(--soft)">Make the tournament</span><b class="bn">${Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length)}%</b><span style="font-size:14px;color:var(--soft)">Average of ${MAKE.length} models</span>${MAKE.map(m=>`<div class="mk"><span><b>${esc(m[0])}</b><b>${m[1]}%</b></span><div class="gauge" aria-hidden="true"><i style="width:${m[1]}%"></i></div><small>${esc(m[2])}</small></div>`).join("")}</div>`+ODDS.map(o=>`<div class="card"><span style="font-size:15px;color:var(--soft)">${esc(o.h)}</span><b class="bn">${esc(o.f)}</b>${o.v!=null&&o.v>10?`<div class="gauge" aria-hidden="true"><i style="width:${o.v}%"></i></div>`:""}<p class="src" style="margin:4px 0 0">${esc(o.s)}</p></div>`).join("");
+$("oddsCards").innerHTML=`<div class="card make"><span style="font-size:15px;color:var(--soft)">Make the tournament</span><b class="bn">${Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length)}%</b><span style="font-size:14px;color:var(--soft)">Average of ${MAKE.length} models</span>${MAKE.map(m=>`<div class="mk"><span><b>${esc(m[0])}</b><b>${m[1]}%</b></span><div class="gauge" aria-hidden="true"><i style="width:${m[1]}%"></i></div><small>${esc(m[2])} (${esc(m[3])})</small></div>`).join("")}</div>`+ODDS.map(o=>`<div class="card"><span style="font-size:15px;color:var(--soft)">${esc(o.h)}</span><b class="bn">${esc(o.f)}</b>${o.v!=null&&o.v>10?`<div class="gauge" aria-hidden="true"><i style="width:${o.v}%"></i></div>`:""}<p class="src" style="margin:4px 0 0">${esc(o.s)}</p></div>`).join("");
 $("proj").innerHTML=PROJ.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
 $("title").innerHTML=TITLE.map(r=>{const o=+r[1].replace("+","");return`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${(100/(o+100)*100).toFixed(1)}%</td></tr>`;}).join("");
 
 /* guide, about */
 $("terms").innerHTML=TERMS.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join("");
-$("log").innerHTML=LOG.map(e=>`<div><b>Version ${esc(e.v)} · ${esc(e.d)}</b>${li(e.i)}</div>`).join("");
-$("srcs").innerHTML=SRCS.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td style="white-space:normal">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
 
 /* Title Case for titles */
-const SMALL=new Set(["a","an","the","and","or","but","nor","of","in","on","at","to","for","by","vs","via","from","with","as"]);
-const tc=str=>str.replace(/[A-Za-z][A-Za-z'’]*(?:-[A-Za-z'’]+)*/g,(w,off)=>{const lw=w.toLowerCase();if(/[A-Z].*[A-Z]|[a-z][A-Z]/.test(w))return w;if(off>0&&SMALL.has(lw)&&!/[:.!?]\s*$/.test(str.slice(0,off)))return lw;return w.split("-").map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join("-");});
-const TSEL="summary,h2,h3,h4,.month,.topnav a.t,.more a,.kicker,.btn,caption,.chip,.seg button,.pick button,.role,.bottom a,.bottom button";
-const tcAll=root=>{root.querySelectorAll(TSEL).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement&&n.parentElement.closest(".hint"))continue;const v=tc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}});};
+var SMALL=new Set(["a","an","the","and","or","but","nor","of","in","on","at","to","for","by","vs","via","from","with","as"]);
+var tc=str=>str.replace(/\p{L}[\p{L}'’]*(?:-[\p{L}'’]+)*/gu,(w,off)=>{const lw=w.toLowerCase();if(/\p{Lu}.*\p{Lu}|\p{Ll}\p{Lu}/u.test(w))return w;if(off>0&&SMALL.has(lw)&&!/[:.!?]\s*$/.test(str.slice(0,off)))return lw;return w.split("-").map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join("-");});
+var TSEL="summary,h2,h3,h4,.month,.topnav a.t,.more a,.kicker,.btn,caption,.chip,.seg button,.pick button,.role,.bottom a,.bottom button";
+var tcAll=root=>{root.querySelectorAll(TSEL).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement&&n.parentElement.closest(".hint"))continue;const v=tc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}});};
 tcAll(document);
-new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1){if(nd.matches&&nd.matches(TSEL))tcAll(nd.parentNode||document);else tcAll(nd);}}}).observe(document.body,{childList:true,subtree:true});
 
 /* routing */
-const pages=["cover","schedule","roster","stats","tourney","style","legend","story","future","history","guide","about"];
-const names={cover:"Cover",schedule:"Schedule",roster:"Roster",stats:"Stats",tourney:"March odds",style:"How we play",legend:"Legend of tPear",story:"Storylines",future:"Future Tigers",history:"Tradition",guide:"Fan guide",about:"About"};
+const pages=["cover","schedule","roster","stats","story","legend","history"];
+const names={cover:"Home",schedule:"Games",roster:"Roster",stats:"Stats",story:"Storylines",legend:"Legend of tPear",history:"Lore"};
 const more=$("moreMenu"),mb=$("moreBtn");
 const setMore=o=>{more.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);if(o)document.querySelector(".bottom").classList.remove("compact");};
 mb.addEventListener("click",()=>setMore(!more.classList.contains("open")));
@@ -1335,10 +1013,11 @@ mb.addEventListener("click",()=>setMore(!more.classList.contains("open")));
 
 let first=true;
 const route=()=>{
- let h=location.hash.slice(1);if(h==="desk-b7q4")h="about";else if(h==="about"||!pages.includes(h))h="cover";
+ tcAll(document);
+ const OLD={tourney:"stats",style:"stats",future:"history",guide:"history"};let h=location.hash.slice(1);h=OLD[h]||h;if(!pages.includes(h))h="cover";
  pages.forEach(p=>$("p-"+p).classList.toggle("on",p===h));
- document.querySelectorAll(".topnav a.t,.bottom a").forEach(a=>a.getAttribute("href")==="#"+h&&h!=="about"?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- const inMore=["tourney","style","legend","story","future","history","guide","about"].includes(h);
+ document.querySelectorAll(".topnav a.t,.bottom a").forEach(a=>a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ const inMore=["story","legend","history"].includes(h);
  inMore?mb.setAttribute("aria-current","page"):mb.removeAttribute("aria-current");
  setMore(false);
  const cur=document.querySelector(".topnav a[aria-current]");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});

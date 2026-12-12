@@ -1,7 +1,8 @@
 // Load the data constants from index.html without running the page.
 const fs=require('fs');
-const s=fs.readFileSync(process.argv[2]||require('path').join(__dirname,'..','index.html'),'utf8');
-const js=s.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g,'');
+const dir=process.argv[2]||require('path').join(__dirname,'..');
+const s=fs.readFileSync(dir+'/index.html','utf8');
+const js=fs.readFileSync(dir+'/data.js','utf8')+'\n'+s.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g,'');
 function grab(name){
   const re=new RegExp('^const '+name+'\\s*=\\s*','m'); const m=re.exec(js); if(!m) return undefined;
   let i=m.index+m[0].length, open=js[i], close={'[':']','{':'}','"':'"'}[open];
