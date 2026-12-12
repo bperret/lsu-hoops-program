@@ -1,0 +1,38 @@
+// Lie-detector checks for index.html. Run: node tools/check.js [path]. Exit 1 on any failure.
+// Each check is something that must be 100% true if the data is right.
+const {grab,js}=require('./load.js');
+const G=grab('G'),TEAM=grab('TEAM'),P=grab('P'),SCOUT=grab('SCOUT'),EDITION=grab('EDITION'),NEWS=grab('NEWS'),RUMORS=grab('RUMORS'),ERAS=grab('ERAS'),SAGA=grab('SAGA');
+const fails=[],warns=[];const fail=m=>fails.push(m),warn=m=>warns.push(m);
+const done=G.filter(g=>g.s),todo=G.filter(g=>!g.s);
+const W=done.filter(g=>g.s[0]>g.s[1]).length,L=done.length-W,REC=`${W}-${L}`;
+// 1. Box rows add up to the final score, and no impossible rows.
+for(const g of done){
+  if(!g.lsu){ if(!g.note) fail(`${g.o}: score but no box rows and no note`); continue; }
+  const pts=r=>2*r[0]+r[2]+r[4];
+  if(pts(g.lsu)!==g.s[0]||pts(g.opp)!==g.s[1]) fail(`${g.o}: box ${pts(g.lsu)}-${pts(g.opp)} vs score ${g.s}`);
+  for(const r of [g.lsu,g.opp]) if(r[0]>r[1]||r[2]>r[3]||r[4]>r[5]||r[2]>r[0]||r[6]>r[7]) fail(`${g.o}: impossible box row ${r}`);
+}
+// 2. TEAM points match the games.
+const ppg=done.reduce((a,g)=>a+g.s[0],0)/done.length, opg=done.reduce((a,g)=>a+g.s[1],0)/done.length;
+if(Math.abs(ppg-TEAM.lsu.pts)>0.05) fail(`TEAM.lsu.pts ${TEAM.lsu.pts} vs games ${ppg.toFixed(1)}`);
+if(Math.abs(opg-TEAM.opp.pts)>0.05) fail(`TEAM.opp.pts ${TEAM.opp.pts} vs games ${opg.toFixed(1)}`);
+// 3. Win chance agrees with the projected score.
+for(const g of todo) if(g.wp!=null&&g.pj&&g.pj[0]!==g.pj[1]&&(g.wp>50)!==(g.pj[0]>g.pj[1])) fail(`${g.o}: wp ${g.wp} but pj ${g.pj}`);
+// 4. Every game this week has a scouting report.
+for(const g of todo.filter(g=>{const t=g.t||g.day;return t&&new Date(t)<new Date(EDITION.weekEnd)})){
+  const o=g.o.replace(/^(at|vs\.?) /,'').replace(/^No\. \d+ /,''); if(!SCOUT.find(s=>s.o===o)) fail(`no SCOUT for this week's game ${g.o}`);
+}
+// 5. This season's record is derived, never typed: the Legend uses {REC} and {ALL}.
+const ret=ERAS.home.find(e=>e[0]==='The return'),all=ERAS.home.find(e=>e[0]==='All at LSU');
+const row=SAGA.flatMap(b=>b.r||[]).find(r=>r[0]==='2026-27');
+if(!ret||ret[1]!=='{REC}'||!all||all[1]!=='{ALL}'||!row||row[2]!=='{REC}') fail('Legend record typed by hand; use {REC} and {ALL}');
+// 6. NEWS newest first.
+const md=s=>{const m={Nov:10,Dec:11,Jan:0,Feb:1,Mar:2}[s.slice(0,3)];return (m<6?100:0)+m*31+parseInt(s.replace(/\D+/g,' ').trim())};
+for(let i=1;i<NEWS.length;i++) if(md(NEWS[i][0])>md(NEWS[i-1][0])) fail(`NEWS out of order at ${i}: ${NEWS[i-1][0]} then ${NEWS[i][0]}`);
+// 7. Content rules.
+if(/the Pear/i.test(js)) fail('"the Pear" appears; write "tPear"');
+if(RUMORS.length>6) fail(`RUMORS has ${RUMORS.length}; max 6`);
+for(const r of RUMORS) if(!/^https:\/\//.test(r.u)) fail(`rumor without link: ${r.t}`);
+console.log(`record ${REC}, ${done.length} played, ${todo.length} left`);
+warns.forEach(w=>console.log('WARN',w)); fails.forEach(f=>console.log('FAIL',f));
+console.log(fails.length?`${fails.length} failed`:'all checks pass'); process.exit(fails.length?1:0);

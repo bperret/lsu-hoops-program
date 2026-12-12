@@ -3,8 +3,8 @@
 A living gameday program for the 2026-27 LSU men's basketball season. Built as one self-contained page (`index.html`) and published as a Claude artifact. A new edition every Monday afternoon, after the AP and Coaches polls come out.
 
 - **Cadence:** weekly, Mondays
-- **Current version:** 3.0
-- **Data as of:** Dec. 7, 2026 (10-0, AP No. 14, Coaches No. 16, next game vs No. 1 Houston on Dec. 13). Polls as of Dec. 7. KenPom, Torvik, win chances and player averages as of Nov. 26 to 30 (not refreshed Dec. 7; see 2.7).
+- **Current version:** 3.0.1
+- **Data as of:** Dec. 7, 2026 edition (10-0, AP No. 14, Coaches No. 16). Polls Dec. 7; NET Dec. 6; Torvik ratings and win chances Dec. 7; player averages through Dec. 5. Tournament odds (`MAKE`, `PROJ`, `TITLE`) are older and carry their own dates.
 
 ## At A Glance
 
@@ -96,6 +96,9 @@ Sports-Reference, ESPN, LSU Athletics, NCAA NET, Bart Torvik (ratings file), Tea
 A scheduled task runs every morning at 6:47 a.m. Central, except Mondays. If a game has finished and has no score yet, it adds the result, the record, scoring averages, confirmed shooting, one news line and any standout highlight, then pushes to main. Polls, ratings, odds, scouting and rumors wait for the Monday edition. Both scheduled tasks (daily result patch and Monday edition) push to GitHub, which deploys to Vercel, and then republish the Claude artifact (slug fea96e7f-7452-45a0-91d6-48a795b5189e). Benton approved automatic republishing on Dec. 2, 2026. If a run has no artifact tools, its report says the Claude link still needs a republish.
 
 ## Changelog
+
+### 3.0.1 (Dec. 12, 2026)
+- Legend records computed from `G` (`{REC}`, `{ALL}` tokens); ULM copy shows both reports; NEWS in date order; link-preview meta tags; `tools/check.js` (run `node tools/check.js` before every push).
 
 ### 3.0 (Dec. 8, 2026)
 - KenPom dropped. The stats page's first ratings table is now the NCAA NET (rank, quadrant records, Wins Above Bubble); `KP` holds it. Every KenPom line in the copy now cites NET or Torvik.
