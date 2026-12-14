@@ -905,7 +905,7 @@ drawPickSum();
 
 /* Road to Nashville: every game in one grid */
 {const AB={"LSU New Orleans":"UNO","Texas Southern":"TSU","Louisiana Tech":"La. Tech","No. 14 Gonzaga":"Gonzaga","UL Monroe":"ULM","Arizona State":"ASU","Wake Forest":"Wake","High Point":"High Pt.","Louisiana":"UL","Washington State":"WSU","South Carolina":"S. Car.","Alabama":"Bama","Tennessee":"Tenn.","Kentucky":"UK","Texas A&M":"A&M","Arkansas":"Ark.","Vanderbilt":"Vandy","Oklahoma":"OU","Mississippi State":"Miss. St.","Missouri":"Mizzou","SEC Tournament":"SEC"};
- const ab=o=>{const k=short(o);return AB[k]||k;};
+ const ab=o=>{const k=short(o).replace(/^No\. \d+ /,"");return AB[k]||k;};
  const sd=g=>g.d.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\. /,"");
  $("road").innerHTML=G.map((g,i)=>{if(g.s){const w=g.s[0]>g.s[1];return`<button class="rg ${w?"w":"l"}${g.sec?" sec":""}" data-i="${i}" aria-label="${esc(g.d)}, ${esc(g.o)}, ${w?"won":"lost"} ${g.s[0]} to ${g.s[1]}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${w?"W":"L"}</em></button>`;}
   const p=g.wp==null?null:g.wp;const bg=p==null?"var(--panel)":`color-mix(in srgb,var(--pur) ${Math.round(10+p*0.6)}%,var(--panel))`;const fg=p!=null&&p>=55?"#fff":"var(--ink)";

@@ -2,8 +2,8 @@
 
 A living gameday program for the 2026-27 LSU men's basketball season, built to send to someone getting into the team. One new edition every Monday.
 
-- **Current version:** 4.0
-- **Data as of:** Dec. 7, 2026 edition (10-0, AP No. 14). Polls Dec. 7; NET Dec. 6; Torvik ratings and win chances Dec. 7; player stats through Dec. 5. Tournament odds carry their own dates on the page.
+- **Current version:** 4.1
+- **Data as of:** Dec. 14, 2026 edition (11-0, AP No. 14 as of Dec. 7). Torvik ratings and win chances Dec. 14; NET Dec. 6; player averages through Dec. 5 (10 games). Tournament odds carry their own dates on the page.
 
 ## At A Glance
 
@@ -53,11 +53,15 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 
 ## Tools
 
+- `tools/features.py <repo folder>`: opens every page in Chrome and checks the features Benton asked for (22 checks).
 - `tools/check.js`: data checks that must always pass (box scores add up, averages match, odds agree, this week is scouted, records are computed, NEWS in order, content rules).
 - `tools/team_avg.js --write`: team averages from the box rows into `data.js`.
 - `tools/torvik_odds.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 4.1 (Dec. 14, 2026)
+- Edition: week of Dec. 14. Houston result (W 76-63) with full box score; Torvik ratings and win chances; High Point scouting from season stats; new cover, storylines, Rumor Mill, news, insights. Season grid strips rankings from opponent names. New `tools/features.py`. Not refreshed: AP poll (not out yet), NET, player averages (no source had the Houston game).
 
 ### 4.0 (Dec. 12, 2026)
 - Split into `index.html` (page) and `data.js` (all weekly content). A Monday edition no longer touches the page.
