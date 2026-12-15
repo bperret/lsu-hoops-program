@@ -2,8 +2,8 @@
 
 A living gameday program for the 2026-27 LSU men's basketball season, built to send to someone getting into the team. One new edition every Monday.
 
-- **Current version:** 4.1
-- **Data as of:** Dec. 14, 2026 edition (11-0, AP No. 14 as of Dec. 7). Torvik ratings and win chances Dec. 14; NET Dec. 6; player averages through Dec. 5 (10 games). Tournament odds carry their own dates on the page.
+- **Current version:** 4.1.1
+- **Data as of:** Dec. 14, 2026 edition (11-0, AP No. 5, Coaches No. 8). Torvik ratings and win chances Dec. 14; NET Dec. 13; player averages through Dec. 5 (10 games). Tournament odds carry their own dates on the page.
 
 ## At A Glance
 
@@ -59,6 +59,9 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 4.1.1 (Dec. 14, 2026)
+- Poll update: AP No. 5 (best since 2006-07), Coaches No. 8. NET No. 9 through Dec. 13 (3-0 in Quad 1).
 
 ### 4.1 (Dec. 14, 2026)
 - Edition: week of Dec. 14. Houston result (W 76-63) with full box score; Torvik ratings and win chances; High Point scouting from season stats; new cover, storylines, Rumor Mill, news, insights. Season grid strips rankings from opponent names. New `tools/features.py`. Not refreshed: AP poll (not out yet), NET, player averages (no source had the Houston game).
