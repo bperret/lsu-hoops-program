@@ -2,8 +2,8 @@
 
 A living gameday program for the 2026-27 LSU men's basketball season, built to send to someone getting into the team. One new edition every Monday.
 
-- **Current version:** 4.1.1
-- **Data as of:** Dec. 14, 2026 edition (11-0, AP No. 5, Coaches No. 8). Torvik ratings and win chances Dec. 14; NET Dec. 13; player averages through Dec. 5 (10 games). Tournament odds carry their own dates on the page.
+- **Current version:** 4.1.2
+- **Data as of:** Dec. 14, 2026 edition (11-0, AP No. 5, Coaches No. 8). Torvik ratings and win chances Dec. 14; NET Dec. 13; player averages through Dec. 5 (10 games). News refreshed Dec. 16 for the Skyy Clark ruling; all ratings predate it. Tournament odds carry their own dates on the page.
 
 ## At A Glance
 
@@ -59,6 +59,9 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 4.1.2 (Dec. 16, 2026)
+- Midweek news update: Skyy Clark ruled ineligible Dec. 15. Cover, lead storyline, timeline, news, Rumor Mill, insights, roster notes, High Point keys, glossary and the Legend's Now chapter. One line in `index.html` (How We Play). Ratings, win chances and player averages not refreshed.
 
 ### 4.1.1 (Dec. 14, 2026)
 - Poll update: AP No. 5 (best since 2006-07), Coaches No. 8. NET No. 9 through Dec. 13 (3-0 in Quad 1).
