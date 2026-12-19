@@ -26,6 +26,15 @@ A living gameday program for the 2026-27 LSU men's basketball season, built to s
 - `EDITION.statsThru` and `EDITION.netThru` feed every "through" date on the Stats page and player sheets. Update them with the data.
 - Before every push: `node tools/check.js` (data checks), then the Playwright check at 390 and 1280 wide.
 
+### App Checks
+
+How to work on any app is in the App Roster's [Working Rules](https://claude.ai/artifact/MoJ2Mh1nVe2FQgY1GtHzTu#sheet-sht_8mncjj2z5r.0). Unique to this app:
+
+- **Run:** `node tools/check.js` and `python3 tools/features.py .`
+- **Test as:** a first-time visitor on a phone, then at 1280 wide. There are no logins.
+- **Broke before:** a Monday refresh changed the numbers but left the old writing (Dec 7). Records typed by hand went stale. Player sheets stayed on "through Nov. 26" for weeks (fixed in 4.2).
+- **Not checked:** `check.js` passes when a finished game has no score, and when the cover, storylines or rumors match last week's. Compare the schedule and the last edition by hand.
+
 ## Pages
 
 | Page | What it holds |
@@ -61,6 +70,9 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### Docs (Dec. 19, 2026)
+- README: App Checks added under Making Changes. No page or data change.
 
 ### 4.2 (Dec. 19, 2026)
 - Edition: week of Dec. 21, two days early. High Point result (W 113-74) with full box score; Skyy Clark's reinstatement; ULM win vacated; Louisiana scouting; new cover, storylines, Rumor Mill, news, insights and Legend Now chapter.
