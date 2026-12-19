@@ -18,9 +18,9 @@ A Monday edition is a new week's program, not a data patch. Everything that chan
 |---|---|
 | Polls | ESPN rankings JSON: `site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/rankings` |
 | Box scores | ESPN summary JSON `.../summary?event=ID` (IDs from `.../teams/99/schedule`); backup Sports-Reference game log |
-| Player stats | Sports-Reference `/cbb/schools/louisiana-state/men/2027.html` |
+| Player stats | ESPN `espn.com/mens-college-basketball/team/stats/_/id/99` in the cloud browser; backup Sports-Reference `/cbb/schools/louisiana-state/men/2027.html` |
 | Ratings | Torvik CSV `barttorvik.com/2027_team_results.csv` (adjoe col 5, adjde col 7, adjt last) |
-| NET | ncaa.com NET rankings page |
+| NET | ncaa.com NET rankings page (often empty); backup Grantley CBB team sheet, `grantleycbb.github.io/cbb-rankings` |
 | Bracketology | Web search: Lunardi, TeamRankings |
 | News, scouting | lsusports.net, AP, opponent athletics site, Sports-Reference |
 | Fan talk | TigerDroppings LSU basketball board |
@@ -29,6 +29,7 @@ Use whatever source is easiest to read. KenPom is not used.
 
 ## Steps
 
+0. **Dates.** Set every field in `EDITION`, including `statsThru` and `netThru`. Then read the How We Play and March sections of `index.html` for stale lines; they are the one exception to "data.js only."
 1. **Results.** For each game since last edition: `s`, `lsu`, `opp` box rows, `top`, `rec`. Delete `wp`, `pj`, `note`. Then `node tools/team_avg.js --write`.
 2. **Data.** `EDITION`, `RANK`, a `POLLS` row, `KP` (NET), `TR` (Torvik), `P[].st`, `MAKE`/`PROJ`/`ODDS`/`TITLE` with dates.
 3. **Win chances.** Refresh ratings in `tools/torvik_odds.py`, run it, paste `wp` and `pj` into `G`.

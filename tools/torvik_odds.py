@@ -15,13 +15,13 @@ Usage: python3 tools/torvik_odds.py  -> prints one line per remaining game.
 import math
 AVG_O, AVG_T, HCA, SD = 107.11, 68.32, 3.2, 11.0  # Division I averages from the Dec. 7 file (363 of 365 teams); they move by hundredths a week
 ME = "LSU"
-R={ # team: (AdjOE, AdjDE, adjt) from the Torvik file, retrieved Dec. 14, 2026 (includes Dec. 13 games)
-"LSU":(120.28,97.78,70.08),"High Point":(113.93,98.66,69.72),"Louisiana":(97.73,107.08,64.72),"Washington State":(109.19,107.75,65.95),
-"South Carolina":(111.21,99.48,66.81),"Alabama":(121.05,101.17,73.71),"Tennessee":(116.85,97.00,67.20),"Kentucky":(117.74,101.50,65.92),
-"Texas A&M":(117.36,96.50,77.58),"Texas":(119.76,94.99,70.33),"Auburn":(118.18,97.15,67.66),"Arkansas":(119.42,100.53,67.38),
-"Georgia":(116.90,100.72,69.02),"Vanderbilt":(120.69,93.12,69.25),"Ole Miss":(115.14,93.04,69.38),"Oklahoma":(111.19,100.52,66.44),
-"Florida":(124.43,97.42,65.92),"Mississippi State":(114.32,100.49,67.54),"Missouri":(117.26,100.04,67.86)}
-GAMES = [("High Point", "H"), ("Louisiana", "H"), ("Washington State", "H"), ("South Carolina", "H"), ("Alabama", "A"), ("Tennessee", "H"), ("Kentucky", "A"), ("Texas A&M", "A"), ("Texas", "H"), ("Auburn", "H"), ("Arkansas", "A"), ("Georgia", "A"), ("Vanderbilt", "H"), ("Ole Miss", "H"), ("Oklahoma", "A"), ("Florida", "H"), ("Mississippi State", "A"), ("Auburn", "A"), ("Texas A&M", "H"), ("Arkansas", "H"), ("Missouri", "A")]  # (opponent, "H"/"A"/"N") for every game not yet played, in order
+R={ # team: (AdjOE, AdjDE, adjt) from the Torvik file, retrieved Dec. 19, 2026 (includes Dec. 18 games)
+"LSU":(122.63,98.31,70.68),"Louisiana":(97.24,106.67,63.85),"Washington State":(109.81,108.67,65.93),
+"South Carolina":(110.29,99.66,66.90),"Alabama":(122.39,102.27,73.80),"Tennessee":(117.64,97.22,66.53),"Kentucky":(118.52,102.10,66.07),
+"Texas A&M":(118.25,98.80,76.18),"Texas":(120.23,95.81,70.27),"Auburn":(119.42,97.55,67.99),"Arkansas":(120.15,101.16,67.30),
+"Georgia":(117.47,101.88,68.61),"Vanderbilt":(121.41,94.10,69.18),"Ole Miss":(116.55,94.26,68.93),"Oklahoma":(112.97,101.29,66.22),
+"Florida":(125.73,99.34,66.05),"Mississippi State":(115.18,100.78,67.07),"Missouri":(116.50,101.52,67.66)}
+GAMES = [("Louisiana", "H"), ("Washington State", "H"), ("South Carolina", "H"), ("Alabama", "A"), ("Tennessee", "H"), ("Kentucky", "A"), ("Texas A&M", "A"), ("Texas", "H"), ("Auburn", "H"), ("Arkansas", "A"), ("Georgia", "A"), ("Vanderbilt", "H"), ("Ole Miss", "H"), ("Oklahoma", "A"), ("Florida", "H"), ("Mississippi State", "A"), ("Auburn", "A"), ("Texas A&M", "H"), ("Arkansas", "H"), ("Missouri", "A")]  # (opponent, "H"/"A"/"N") for every game not yet played, in order
 def phi(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 def game(opp, loc):
     a, b = R[ME], R[opp]

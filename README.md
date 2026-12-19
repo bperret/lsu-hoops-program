@@ -2,8 +2,8 @@
 
 A living gameday program for the 2026-27 LSU men's basketball season, built to send to someone getting into the team. One new edition every Monday.
 
-- **Current version:** 4.1.2
-- **Data as of:** Dec. 14, 2026 edition (11-0, AP No. 5, Coaches No. 8). Torvik ratings and win chances Dec. 14; NET Dec. 13; player averages through Dec. 5 (10 games). News refreshed Dec. 16 for the Skyy Clark ruling; all ratings predate it. Tournament odds carry their own dates on the page.
+- **Current version:** 4.2
+- **Data as of:** Dec. 19, 2026, the Dec. 21 edition published two days early (12-0 on the court, 11-0 official; AP No. 5 and Coaches No. 8 from Dec. 14). Torvik ratings and win chances Dec. 19; NET, box scores and player averages through Dec. 18. The Dec. 21 polls need a patch. Torvik four factors are still Nov. 29.
 
 ## At A Glance
 
@@ -22,6 +22,8 @@ A living gameday program for the 2026-27 LSU men's basketball season, built to s
 
 - A new edition edits `data.js` only. Design or feature changes edit `index.html`.
 - Never type a record that can be computed: write `{REC}` (this season) or `{ALL}` (Wade's LSU total) in text.
+- `{REC}` counts games as played. LSU vacated the Nov. 18 ULM win on Dec. 15, so the official record is one win lower. Say so wherever it matters.
+- `EDITION.statsThru` and `EDITION.netThru` feed every "through" date on the Stats page and player sheets. Update them with the data.
 - Before every push: `node tools/check.js` (data checks), then the Playwright check at 390 and 1280 wide.
 
 ## Pages
@@ -59,6 +61,11 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 4.2 (Dec. 19, 2026)
+- Edition: week of Dec. 21, two days early. High Point result (W 113-74) with full box score; Skyy Clark's reinstatement; ULM win vacated; Louisiana scouting; new cover, storylines, Rumor Mill, news, insights and Legend Now chapter.
+- Data: player averages (ESPN, 12 games), NET No. 4, Torvik ratings and win chances, title odds, projections (Grantley CBB and CFB Root replace the Nov. 29 models).
+- `index.html`: stale How We Play and March lines rewritten. "Through" dates now come from `EDITION`. Player sheets had been stuck on "through Nov. 26".
 
 ### 4.1.2 (Dec. 16, 2026)
 - Midweek news update: Skyy Clark ruled ineligible Dec. 15. Cover, lead storyline, timeline, news, Rumor Mill, insights, roster notes, High Point keys, glossary and the Legend's Now chapter. One line in `index.html` (How We Play). Ratings, win chances and player averages not refreshed.
