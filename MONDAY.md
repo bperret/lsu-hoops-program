@@ -34,5 +34,5 @@ Use whatever source is easiest to read. KenPom is not used.
 2. **Data.** `EDITION`, `RANK`, a `POLLS` row, `KP` (NET), `TR` (Torvik), `P[].st`, `MAKE`/`PROJ`/`ODDS`/`TITLE` with dates.
 3. **Win chances.** Refresh ratings in `tools/torvik_odds.py`, run it, paste `wp` and `pj` into `G`.
 4. **Writing.** `COPY.cover` (title, deck, three cards), `COPY.story`, `COPY.timeline` (add a line only for a notable win or any loss), `COPY.rumorLede`, `RUMORS` (6 max), `NEWS` (6 max, newest first), `SCOUT` for every game before `EDITION.weekEnd`, `P[].hl` for standout games, `COPY.statsLede`, `INSIGHTS`, the Legend `SAGA` "Now" chapter.
-5. **Check.** `node tools/check.js` and `python3 tools/features.py .` must both pass. Then look at the phone cover once: no errors, no sideways scroll.
+5. **Check.** `npm install` once, then `node tools/check.js --save` and `python3 tools/features.py .` must both pass. The `--save` stores this edition's copy fingerprint, so next week's check can spot repeated writing. Vercel runs `check.js` too and will not deploy a failure. Then look at the phone cover once: no errors, no sideways scroll.
 6. **Ship.** Bump `VERSION`, add one README changelog line, commit "Edition: week of DATE", push. Vercel deploys.

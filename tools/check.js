@@ -1,6 +1,7 @@
-// Lie-detector checks for index.html. Run: node tools/check.js [path]. Exit 1 on any failure.
+// Lie-detector checks. Run: node tools/check.js (add --save once per new edition). Exit 1 on any failure.
+// Vercel runs this before every deploy. A failure stops the deploy and the old version stays live.
 // Each check is something that must be 100% true if the data is right.
-const {grab,js}=require('./load.js');
+const {grab,js}=require('./load.js'),{repeats,unscored}=require('./repeat.js'),smoke=require('./smoke.js');
 const G=grab('G'),TEAM=grab('TEAM'),P=grab('P'),SCOUT=grab('SCOUT'),EDITION=grab('EDITION'),NEWS=grab('NEWS'),RUMORS=grab('RUMORS'),ERAS=grab('ERAS'),SAGA=grab('SAGA');
 const fails=[],warns=[];const fail=m=>fails.push(m),warn=m=>warns.push(m);
 const done=G.filter(g=>g.s),todo=G.filter(g=>!g.s);
@@ -33,6 +34,14 @@ for(let i=1;i<NEWS.length;i++) if(md(NEWS[i][0])>md(NEWS[i-1][0])) fail(`NEWS ou
 if(/the Pear/i.test(js)) fail('"the Pear" appears; write "tPear"');
 if(RUMORS.length>6) fail(`RUMORS has ${RUMORS.length}; max 6`);
 for(const r of RUMORS) if(!/^https:\/\//.test(r.u)) fail(`rumor without link: ${r.t}`);
+// 8. Finished games have scores.
+const u=unscored(G,EDITION); u.fails.forEach(fail); u.warns.forEach(warn);
+// 9. The writing is new, not only the numbers.
+const C=grab('COPY'),first=h=>(h.match(/<h3[^>]*>[\s\S]*?<\/p>/)||[''])[0];
+repeats(EDITION,{headline:C.cover.title,deck:C.cover.deck,'card 1':C.cover.cards[0].p,'card 2':C.cover.cards[1].p,'card 3':C.cover.cards[2].p,'lead story':first(C.story)},RUMORS.map(r=>r.t),process.argv.includes('--save')).forEach(fail);
+// 10. Every page opens without an error.
+smoke(require('path').join(__dirname,'..'),['cover','schedule','roster','stats','story','legend','history']).then(b=>{ b.forEach(fail);
 console.log(`record ${REC}, ${done.length} played, ${todo.length} left`);
 warns.forEach(w=>console.log('WARN',w)); fails.forEach(f=>console.log('FAIL',f));
 console.log(fails.length?`${fails.length} failed`:'all checks pass'); process.exit(fails.length?1:0);
+});

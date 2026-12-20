@@ -30,10 +30,11 @@ A living gameday program for the 2026-27 LSU men's basketball season, built to s
 
 How to work on any app is in the App Roster's [Working Rules](https://claude.ai/artifact/MoJ2Mh1nVe2FQgY1GtHzTu#sheet-sht_8mncjj2z5r.0). Unique to this app:
 
-- **Run:** `node tools/check.js` and `python3 tools/features.py .`
+- **Run:** `npm install` once, then `node tools/check.js` and `python3 tools/features.py .`. Vercel runs `check.js` before every deploy; a failure stops the deploy and the old version stays live.
 - **Test as:** a first-time visitor on a phone, then at 1280 wide. There are no logins.
 - **Broke before:** a Monday refresh changed the numbers but left the old writing (Dec 7). Records typed by hand went stale. Player sheets stayed on "through Nov. 26" for weeks (fixed in 4.2).
-- **Not checked:** `check.js` passes when a finished game has no score, and when the cover, storylines or rumors match last week's. Compare the schedule and the last edition by hand.
+- **Checked since Dec 20:** a finished game with no score, copy repeated from the last edition (`tools/editions.json`; save it with `--save` once per edition), and that all 7 pages open without an error.
+- **Not checked:** layout on Vercel (`features.py` covers some of it by hand), player averages, and whether a rank, quote or rating is right or current. A game finished after the edition date only warns.
 
 ## Pages
 
@@ -70,6 +71,9 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### Docs and checks (Dec. 20, 2026)
+- `tools/check.js` now catches missing scores, copy repeated from the last edition, and pages that crash. Vercel runs it before every deploy (`vercel.json`). The page did not change.
 
 ### Docs (Dec. 19, 2026)
 - README: App Checks added under Making Changes. No page or data change.
