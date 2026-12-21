@@ -1,14 +1,28 @@
-import sys
+"""Opens every page of both teams in Chrome at phone width and checks the features Benton asked for.
+Usage: node tools/build.js && python3 tools/features.py .        (add men or women for one side)"""
+import sys,os
 from playwright.sync_api import sync_playwright
-d=sys.argv[1]; U=lambda h:f"file://{d}/index.html#{h}"
+d=os.path.join(os.path.abspath(sys.argv[1]),"public")
+T={"men":dict(file="index.html",games=33,coach="legend",coaches=6,support="Greg Goldin",total=(105,51),box="#lgRec",rafters=5,recruits=3,dome="Deaf Dome",clock="2026-12-12T15:00:00-06:00"),
+ "women":dict(file="women.html",games=32,coach="court",coaches=6,support="Joe Schwartz",total=(151,26),box="#ctTot",rafters=2,recruits=1,dome="2023 Title Run",clock="2026-12-21T15:00:00-06:00")}
+sides=[a for a in sys.argv[2:] if a in T] or ["men","women"]
+if len(sides)>1:
+    import subprocess; sys.exit(sum(subprocess.call([sys.executable,__file__,sys.argv[1],x]) for x in sides))
+side=sides[0]; X=T[side]; print("==",side)
+U=lambda h:f"file://{d}/{X['file']}#{h}"
 ok=[]
 def t(name,cond): ok.append((name,bool(cond)))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
     pg=b.new_page(viewport={"width":390,"height":844},has_touch=True); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
-    pg.clock.install(time="2026-12-12T15:00:00-06:00")
+    pg.clock.install(time=X["clock"])
     pg.goto(U("cover")); pg.wait_for_timeout(300)
-    t("Road to Nashville shows every game", pg.locator(".rg").count()==33)
+    t("Season grid shows every game", pg.locator(".rg").count()==X["games"])
+    sq=pg.locator(".sq"); t("Men square left, Women square right, right one lit", [x.strip() for x in sq.all_inner_texts()]==["Men","Women"] and sq.nth(0).bounding_box()["x"]<40 and sq.nth(1).bounding_box()["x"]>300 and pg.inner_text(".sq[aria-current=true]").lower()==side)
+    other={"men":"women","women":"men"}[side]
+    pg.goto(U("stats")); pg.wait_for_timeout(200); pg.locator(f".sq[data-side={other}]").click(); pg.wait_for_timeout(400)
+    t("Switch opens the same page on the other side", T[other]["file"] in pg.url and pg.evaluate("document.querySelector('.page.on').id")=="p-stats" and pg.inner_text(".sq[aria-current=true]").lower()==other)
+    pg.goto(U("cover")); pg.wait_for_timeout(300)
     t("Strip shows Last 5", "Last 5" in pg.inner_text("#strip"))
     t("Title Case on headings", all(w[0].isupper() or w in ("of","the","a","and","to","in","on","at","vs","for") for w in pg.inner_text("#h-cover").split() if w[0].isalpha()))
     REC=pg.evaluate("(()=>{const t=[...document.querySelectorAll('.rg.w,.rg.l')];return t.filter(x=>x.classList.contains('w')).length+'-'+t.filter(x=>x.classList.contains('l')).length})()")
@@ -23,19 +37,25 @@ with sync_playwright() as p:
     t("Box score has four factors", "Four Factors" in pg.inner_text("#dBody"))
     pg.keyboard.press("Escape")
     pg.goto(U("roster")); pg.wait_for_timeout(200)
-    t("Coach cards: 6, Wade links to Legend", pg.locator(".cc").count()==6 and pg.locator("a.cc.wade[href='#legend']").count()==1)
-    t("Support staff line", "Greg Goldin" in pg.inner_text("#staffMore"))
+    t("Coach cards, head coach links to his or her page", pg.locator(".cc").count()==X["coaches"] and pg.locator(f"a.cc.wade[href='#{X['coach']}']").count()==1)
+    t("Support staff line", X["support"] in pg.inner_text("#staffMore"))
     pg.locator(".pc").first.click(); pg.wait_for_timeout(200)
     t("Player name links to LSU roster", pg.locator("#dName a[href*='lsusports.net']").count()==1)
     pg.keyboard.press("Escape")
-    pg.goto(U("legend")); pg.wait_for_timeout(200)
-    w,l=map(int,REC.split("-")); t("Legend records computed", f"{105+w}-{51+l}" in pg.inner_text("#lgRec") and "{" not in pg.inner_text("#lgRec"))
+    pg.goto(U(X["coach"])); pg.wait_for_timeout(200)
+    w,l=map(int,REC.split("-")); A,B=X["total"]; t("Coach page records computed", f"{A+w}-{B+l}" in pg.inner_text(X["box"]) and "{" not in pg.inner_text(X["box"]))
+    if side=="women":
+        seen=set()
+        for i in range(5):
+            pg.locator("#rack button").nth(i).click(); pg.wait_for_timeout(100); seen.add(pg.inner_text("#ctPanel h3"))
+        t("Five jackets open five chapters", len(seen)==5)
+        t("Women's page never mentions the men's coach", "tpear" not in pg.evaluate("document.body.textContent").lower() and "will wade" not in pg.evaluate("document.body.textContent").lower())
     t("Never 'the Pear'", "the pear" not in pg.inner_text("body").lower())
     pg.goto(U("story")); pg.wait_for_timeout(200)
     t("Rumor Mill 6 cards", pg.locator(".rm").count()==6)
     t("Weekly dose 6 items", pg.locator("#dose>div").count()==6)
     pg.goto(U("history")); pg.wait_for_timeout(200)
-    t("Lore has rafters, Deaf Dome, recruits, glossary", pg.locator(".raf").count()==5 and "Deaf Dome" in pg.inner_text("#p-history") and pg.locator("#recruits .card").count()==3 and pg.locator("#terms>div").count()>5)
+    t("Lore has rafters, history, recruits, glossary", pg.locator(".raf").count()==X["rafters"] and X["dome"] in pg.inner_text("#p-history") and pg.locator("#recruits .card").count()==X["recruits"] and pg.locator("#terms>div").count()>5)
     pg.goto(U("tourney")); pg.wait_for_timeout(200)
     t("Old #tourney link opens Stats", pg.evaluate("document.querySelector('.page.on').id")=="p-stats")
     t("March odds on Stats", pg.locator("#oddsCards .card").count()>=2)
@@ -47,4 +67,4 @@ with sync_playwright() as p:
     t("No page errors", not errs)
     b.close()
 for n,v in ok: print("PASS" if v else "FAIL", n)
-print(sum(v for n,v in ok),"/",len(ok))
+print(sum(v for n,v in ok),"/",len(ok)); sys.exit(0 if all(v for n,v in ok) else 1)

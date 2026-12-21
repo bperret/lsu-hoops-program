@@ -1,11 +1,12 @@
 // Checks that a new edition has new writing, and that finished games have scores.
-// tools/editions.json keeps a fingerprint of each edition's copy. Save it once per edition: node tools/check.js --save
+// tools/editions.json (women: editions-women.json) keeps a fingerprint of each edition's copy. Save it once per edition: node tools/check.js --save
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
-const file=path.join(__dirname,'editions.json');
+const fileOf=team=>path.join(__dirname,team==='women'?'editions-women.json':'editions.json');
 const fp=s=>crypto.createHash('sha1').update(String(s).replace(/<[^>]+>/g,' ').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()).digest('hex').slice(0,10);
 module.exports={
   // copy = {headline, deck, "card 1".., "lead story"}; rumors = titles
-  repeats(edition,copy,rumors,save){
+  repeats(edition,copy,rumors,save,team){
+    const file=fileOf(team);
     const all=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{},out=[];
     const now={copy:Object.fromEntries(Object.entries(copy).map(([k,v])=>[k,fp(v)])),rumors:rumors.map(fp)};
     for(const [k,v] of Object.entries(copy)) if(!v||!String(v).trim()) out.push(`could not find the ${k}`);

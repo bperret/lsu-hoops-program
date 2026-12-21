@@ -1,10 +1,10 @@
-// Opens index.html in jsdom (no real browser), visits every page and returns a list of problems.
+// Opens one built page (index.html or women.html) in jsdom (no real browser), visits every page and returns a list of problems.
 // It catches crashes and bad text. It cannot see layout: use a real browser for that.
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {JSDOM,VirtualConsole}=require('jsdom');
-module.exports=async function smoke(dir,pages){
+module.exports=async function smoke(dir,pages,file='index.html'){
   const bad=[];
-  let html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  let html=fs.readFileSync(path.join(dir,file),'utf8');
   // Syntax first, so a typo gives a clear message.
   const js=/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g;
   for(const m of html.matchAll(js)) try{new vm.Script(m[1])}catch(e){bad.push('script will not run: '+e.message)}
@@ -22,7 +22,7 @@ module.exports=async function smoke(dir,pages){
     if(!el){bad.push(`page "${p}" is missing`);continue;}
     if(!el.classList.contains('on')) bad.push(`page "${p}" did not open`);
     const t=el.textContent; if(t.trim().length<80) bad.push(`page "${p}" is nearly empty`);
-    const j=t.match(/.{0,30}(undefined|\bNaN\b|\[object Object\]|\{REC\}|\{ALL\}).{0,20}/); if(j) bad.push(`page "${p}" shows bad text: ${j[0].trim()}`);
+    const j=t.match(/.{0,30}(undefined|\bNaN\b|\[object Object\]|\{[A-Z]+\}).{0,20}/); if(j) bad.push(`page "${p}" shows bad text: ${j[0].trim()}`);
   }
   w.close(); return bad;
 };

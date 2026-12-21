@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--head-->
 <title>LSU Hoops Gameday Program</title>
 <meta name="description" content="The 2026-27 LSU men's basketball gameday program: record, next game, roster and the week's storylines. New edition every Monday.">
 <meta property="og:title" content="LSU Hoops Gameday Program">
 <meta property="og:description" content="Record, next game, roster and the week's storylines. New edition every Monday.">
 <meta property="og:image" content="https://lsu-hoops-program.vercel.app/icon-512.png">
+<!--/head-->
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -50,7 +52,12 @@ header{position:sticky;top:0;z-index:20}
 .topnav a.t{flex:none;white-space:nowrap;color:#fff;text-decoration:none;font:700 16px "Barlow Condensed",sans-serif;padding:13px 10px;min-height:48px;border-bottom:3px solid transparent;margin-bottom:-3px}
 .topnav a.t[aria-current=page]{color:var(--gold);border-bottom-color:var(--gold)}
 .strip{background:var(--gold);color:#1b1025;font:700 15px Barlow;padding:6px max(5vw,16px)}
-.strip .wrap{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
+.strip{display:flex;align-items:center;gap:10px}
+.sq{flex:none;display:grid;place-items:center;width:54px;height:54px;border:2px solid var(--purd);color:var(--purd);background:transparent;font:800 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;text-decoration:none!important;transition:height .2s ease}
+.sq:hover{background:rgb(44 16 82 / .12)}
+.sq[aria-current=true]{background:var(--purd);color:var(--gold)}
+.sq:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.strip .wrap{flex:1;display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
 .strip .wrap>span:nth-child(1),.strip .wrap>span:nth-child(2),.strip .wrap>span:nth-child(4){margin-right:10px}
 .strip a{font-weight:800}
 .form{display:inline-flex;gap:3px}
@@ -286,7 +293,7 @@ th[aria-sort=ascending] button::after{content:" ▴"}
 .lg-road b{color:#cdbfe6}
 .legend .src{color:#a899c4}
 .legend a{color:#fdd023}
-@media(max-width:620px){.saga::before{display:none}.bk{padding:34px 16px 16px}.lg-rec .home{grid-template-columns:1fr 1fr 1fr;gap:8px}.lg-rec .home span{font-size:11px}.lg-lore dl{grid-template-columns:1fr}.legend .szn th,.legend .szn td{padding:6px 3px}.bk p{text-align:left}}
+@media(max-width:620px){.saga::before{display:none}.bk{padding:34px 16px 16px}.lg-rec .home{grid-template-columns:1fr 1fr 1fr;gap:8px}.lg-rec .home span{font-size:11px}.lg-rec .home b{font-size:23px;white-space:nowrap}.lg-lore dl{grid-template-columns:1fr}.legend .szn th,.legend .szn td{padding:6px 3px}.bk p{text-align:left}}
 .lg-sub{font-size:19px;max-width:60ch;margin:14px auto 0;color:#e2d6f5}
 .ff{display:grid;gap:4px;margin-top:6px}
 .ffr{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 5.5em;gap:8px;align-items:center;padding:6px 8px;background:var(--panel)}
@@ -362,6 +369,9 @@ th[aria-sort=ascending] button::after{content:" ▴"}
 @media(max-width:900px){
  .strip,.bottom a,.bottom button,.bottom svg,.more{transition:padding .2s ease,min-height .2s ease,font-size .2s ease,bottom .2s ease}
  header.compact .strip{padding-block:4px;font-size:13px}
+ header.compact .sq{height:44px;width:50px}
+ header.compact .s-rec{flex:none}
+ header.compact .s-tv{display:none}
  header.compact .strip .wrap{flex-wrap:nowrap;justify-content:center;overflow:hidden;white-space:nowrap}
  header.compact .s-co,header.compact .s-ed,header.compact .s-l5,header.compact .form{display:none}
  header.compact .s-nx{overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -369,7 +379,7 @@ th[aria-sort=ascending] button::after{content:" ▴"}
  .bottom.compact .lbl{display:none}
  .bottom.compact~.more,.more.low{bottom:calc(47px + env(safe-area-inset-bottom,0px))}
 }
-@media(prefers-reduced-motion:reduce){.strip,.bottom a,.bottom button,.more{transition:none}}
+@media(prefers-reduced-motion:reduce){.strip,.sq,.bottom a,.bottom button,.more{transition:none}}
 .hwp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:stretch}
 .hwp .press{display:flex;flex-direction:column;justify-content:center}
 .hwp .cap{color:#ece4f7;font-size:14px;text-align:center;margin:8px 0 0}
@@ -397,7 +407,7 @@ details.sec>summary:focus-visible{outline:3px solid var(--gold)}
 .kpitr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media(max-width:820px){.kpitr{grid-template-columns:minmax(0,1fr)}}
 /* centered view */
-@media(max-width:600px){.hero .art{display:none}}
+@media(max-width:600px){.hero .art{display:none}.s-tv{display:none}}
 @media(min-width:901px) and (max-width:1340px){.topnav a.t{font-size:15px;padding:13px 6px}.brand{font-size:16px;padding-right:6px}}
 .page h2,.lede,.page .wrap>h3,.page .wrap>.src,.cols>div>h2{text-align:center;margin-left:auto;margin-right:auto}
 .lede{max-width:62ch}
@@ -457,7 +467,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 @media(max-width:820px){.hero .wrap,.cols,.next{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.art{max-width:420px}}
 @media(max-width:900px){
  .topnav{display:none}
- .strip{padding-block:8px}
+ .strip{padding:8px max(10px,env(safe-area-inset-left,0px))}
  .bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--purd);border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px)}
  .bottom a,.bottom button{display:grid;place-items:center;gap:2px;min-height:58px;color:#fff;text-decoration:none;font:700 13px Barlow;background:none;border:0;cursor:pointer;padding:6px 0}
  .bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
@@ -480,10 +490,10 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <nav class="topnav" aria-label="Program pages"><div class="wrap">
-  <a class="brand" href="#cover">Tiger Hoops</a>
-  <a class="t" href="#cover">Home</a><a class="t" href="#schedule">Games</a><a class="t" href="#roster">Roster</a><a class="t" href="#stats">Stats</a><a class="t" href="#story">Storylines</a><a class="t" href="#legend">Legend of tPear</a><a class="t" href="#history">Lore</a>
+  <a class="brand" href="#cover" data-slot="brand">Tiger Hoops</a>
+  <a class="t" href="#cover">Home</a><a class="t" href="#schedule">Games</a><a class="t" href="#roster">Roster</a><a class="t" href="#stats">Stats</a><a class="t" href="#story">Storylines</a><a class="t" data-coach></a><a class="t" href="#history">Lore</a>
  <button type="button" class="thm" data-thm>Auto</button></div></nav>
- <div class="strip" aria-label="Season status"><div class="wrap" id="strip"></div></div>
+ <div class="strip"><a class="sq" data-side="men">Men</a><div class="wrap" id="strip" aria-label="Season status"></div><a class="sq" data-side="women">Women</a></div>
  <div class="stale" id="stale" hidden></div>
 </header>
 
@@ -491,7 +501,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 <section class="page" id="p-cover" aria-labelledby="h-cover">
  <div class="hero band"><div class="wrap">
   <div>
-   <div class="kicker">Official gameday program · 2026-27 season</div>
+   <div class="kicker" data-slot="kicker"></div>
    <h2 id="h-cover" tabindex="-1"></h2>
    <p id="cvD"></p>
    <div class="score" id="score"></div>
@@ -534,7 +544,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
  <div class="band"><div class="wrap grid3" id="cvCards">
  </div>
  <div class="wrap road">
-  <h3><i class="emo" aria-hidden="true">🛣️</i>Road to Nashville</h3>
+  <h3><i class="emo" aria-hidden="true">🛣️</i><span data-slot="road"></span></h3>
   <p class="src" id="roadSum"></p>
   <div class="roadg" id="road"></div>
   <p class="roadkey"><span><i class="rk w"></i>Win</span><span><i class="rk l"></i>Loss</span><span><i class="rk u"></i>Upcoming: darker means more likely to win</span><span><i class="rk sec"></i>SEC game</span></p>
@@ -556,107 +566,37 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 
 <section class="page" id="p-roster" aria-labelledby="h-roster"><div class="band"><div class="wrap">
  <h2 id="h-roster" tabindex="-1"><i class="emo" aria-hidden="true">🐯</i>Meet the Tigers</h2>
- <p class="lede">Zero players back from last season. Tap a player for background, season stats, best games and highlight videos.</p>
+ <p class="lede" data-slot="rosterLede"></p>
  <div class="filters" role="group" aria-label="Filter by position">
   <button class="chip pf" data-f="all" aria-pressed="true">Everyone</button><button class="chip pf" data-f="rot" aria-pressed="false">Main rotation</button><button class="chip pf" data-f="G" aria-pressed="false">Guards</button><button class="chip pf" data-f="F" aria-pressed="false">Forwards</button><button class="chip pf" data-f="C" aria-pressed="false">Centers</button>
  </div>
  <div class="roster" id="rosterGrid"></div>
  <h3 style="margin-top:36px;text-align:center"><i class="emo" aria-hidden="true">📋</i>Coaching Staff</h3>
- <p class="src" style="text-align:center;margin:4px auto 0">Tap a coach for the full card. Tap Wade for his story.</p>
+ <p class="src" style="text-align:center;margin:4px auto 0" data-slot="staffLede"></p>
  <div class="staff" id="staff"></div>
  <p class="src" id="staffMore" style="text-align:center;margin:14px auto 0"></p>
 </div></div></section>
 
 <section class="page" id="p-stats" aria-labelledby="h-stats"><div class="band"><div class="wrap">
- <h2 id="h-stats" tabindex="-1"><i class="emo" aria-hidden="true">📊</i>A top-10 offense: the numbers agree</h2>
+ <h2 id="h-stats" tabindex="-1"><i class="emo" aria-hidden="true">📊</i><span data-slot="statsTitle"></span></h2>
  <p class="lede" id="stLede"></p>
  <div class="sumrow" id="statSum"></div>
- <details class="sec" open><summary><span><i class="emo" aria-hidden="true">🪜</i>Poll climb</span></summary><div class="secb"><p class="src">Where LSU has ranked each Monday this season.</p><div class="polls" id="polls"></div><p class="src">Unranked in the preseason. Source: AP and USA Today Coaches polls.</p></div></details>
+ <details class="sec" open><summary><span><i class="emo" aria-hidden="true">🪜</i>Poll climb</span></summary><div class="secb"><p class="src">Where LSU has ranked each Monday this season.</p><div class="polls" id="polls"></div><p class="src" data-slot="pollNote"></p></div></details>
  <div class="xc"><button class="chip" id="expAll">Expand All</button><button class="chip" id="colAll">Collapse All</button></div>
  <details class="sec" open><summary><span><i class="emo" aria-hidden="true">💡</i>What the numbers say</span></summary><div class="secb"><div class="grid3" style="margin-top:12px" id="insights"></div></div></details>
  <details class="sec" open><summary><span><i class="emo" aria-hidden="true">⚔️</i>LSU vs opponents, per game</span></summary><div class="secb" style="max-width:760px;margin:0 auto"><p class="src"><span style="color:var(--hi)">■</span> LSU &nbsp; <span style="opacity:.6">■</span> Opponents</p>
    <div class="vs" id="vsBars"></div>
-   <p class="src">All games through <span data-ed="statsThru"></span>, computed from the box scores (Sports-Reference, CBS Sports and ESPN).</p></div></details>
- <details class="sec"><summary><span><i class="emo" aria-hidden="true">🧮</i>Advanced ratings</span></summary><div class="secb"><p>Net rating: points scored minus points allowed per 100 possessions, adjusted for the opponent. It is the best single number for team strength. Ranks are out of 365 teams. Lower is better.</p>
+   <p class="src">All games through <span data-ed="statsThru"></span>, computed from the box scores (<span data-slot="boxSources"></span>).</p></div></details>
+ <details class="sec"><summary><span><i class="emo" aria-hidden="true">🧮</i>Advanced ratings</span></summary><div class="secb"><p>Net rating: points scored minus points allowed per 100 possessions, adjusted for the opponent. It is the best single number for team strength. Ranks are out of <span data-slot="teams"></span> teams. Lower is better.</p>
    <div class="kpitr"><div class="scroll"><table class="mt"><caption>NCAA NET (through <span data-ed="netThru"></span>)</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Rank</th></tr></thead><tbody id="kp"></tbody></table></div>
    <div class="scroll"><table class="mt"><caption>Bart Torvik T-Rank and four factors</caption><thead><tr><th scope="col">Metric</th><th scope="col">LSU</th><th scope="col">Rank</th></tr></thead><tbody id="tr"></tbody></table></div></div>
    <p class="src" id="advNote"></p></div></details>
  <details class="sec"><summary><span><svg class="ico" style="width:1em;height:1.1em;margin-right:.3em" viewBox="0 0 64 72" aria-hidden="true"><use href="#i-jersey"/></svg>Player stats</span></summary><div class="secb"><p class="src">Tap a column heading to sort. Per game, through <span data-ed="statsThru"></span>.</p>
  <div class="scroll"><table id="ptab"><caption class="sr">LSU player stats per game</caption><thead><tr id="phead"></tr></thead><tbody id="pbody"></tbody></table></div>
- <p class="src">Source: ESPN, through <span data-ed="statsThru"></span>. RJ Luis played one game and has left the team.</p></div></details>
-</div></div><div class="band"><div class="wrap">
- <h2 id="h-style" tabindex="-1"><i class="emo" aria-hidden="true">👟</i>How we play</h2>
- <p class="lede">Press for 94 feet. Turn steals into layups. Crash the offensive glass. Trust Dent at the end.</p>
- <div class="hwp">
-  <div class="press"><svg viewBox="0 0 400 230" role="img" aria-label="Diagram of a full-court press trapping the ball near the sideline">
-    <rect x="10" y="10" width="380" height="210" fill="#461d7c" stroke="#fdd023" stroke-width="3"/>
-    <line x1="200" y1="10" x2="200" y2="220" stroke="#fdd023" stroke-width="2"/><circle cx="200" cy="115" r="28" fill="none" stroke="#fdd023" stroke-width="2"/>
-    <path d="M10 45 h60 a70 70 0 0 1 0 140 h-60" fill="none" stroke="#fdd023" stroke-width="2"/>
-    <path d="M390 45 h-60 a70 70 0 0 0 0 140 h60" fill="none" stroke="#fdd023" stroke-width="2"/>
-    <g font-family="Barlow Condensed" font-weight="700" font-size="15" text-anchor="middle">
-     <circle cx="62" cy="40" r="13" fill="#fff"/><text x="62" y="45" fill="#461d7c">O</text>
-     <circle cx="96" cy="40" r="13" fill="#fdd023"/><text x="96" y="45" fill="#1b1025">7</text>
-     <circle cx="70" cy="70" r="13" fill="#fdd023"/><text x="70" y="75" fill="#1b1025">3</text>
-     <circle cx="150" cy="120" r="13" fill="#fdd023"/><text x="150" y="125" fill="#1b1025">10</text>
-     <circle cx="185" cy="60" r="13" fill="#fdd023"/><text x="185" y="65" fill="#1b1025">55</text>
-     <circle cx="260" cy="150" r="13" fill="#fdd023"/><text x="260" y="155" fill="#1b1025">13</text>
-    </g>
-   </svg><p class="cap">Niang (7) and Dent (3) trap the ball in the corner while the others jump the passing lanes.</p></div>
-  <div class="hwpt">
-   <div class="card"><h3><i class="emo" aria-hidden="true">🛡️</i>The press</h3><p>LSU picks you up full court and traps. Saliou Niang plays the point of the press, the first defender the inbounder sees. Wade says Niang "makes the press work." Dent averages 2.4 steals a game.</p><p style="margin:0">Against Arizona State: 20 points off turnovers to ASU's 6. Against High Point: 19 turnovers turned into 36 points. Opponents shoot 39.9%. The cost: fouls, and easy looks when the press breaks.</p></div>
-   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Paint first</h3><p>Dent drives, draws help and kicks to Abdi Bashir or Skyy Clark for three. LSU makes 60.7% of its twos.</p><p style="margin:0">Swing factor: the three. Bashir shoots 44%. When the threes miss, the offense stalls: 7 of 27 against ULM. When they fall, it looks like High Point: 10 of 16 and 113 points.</p></div>
-  </div>
- </div>
- <div class="hwp4">
-  <div class="card"><h3><i class="emo" aria-hidden="true">📏</i>Defensive glass</h3><p>Wade's target: 70% of opponents' misses.</p><div class="meter"><span><b>vs La. Tech</b><b>62%</b></span><div class="bar"><i style="width:62%"></i><em style="left:70%"></em></div></div><div class="meter"><span><b>Season (Torvik)</b><b>68.4%</b></span><div class="bar"><i style="width:68.4%"></i><em style="left:70%"></em></div></div><p class="src" style="margin:0">Gold line: Wade's 70% target.</p></div>
-  <div class="card"><h3><i class="emo" aria-hidden="true">💪</i>Offensive glass</h3><p style="margin:0">LSU won second-chance points 19 to 7 against ULM. At Gonzaga, Ruzic and Dioubate had 13 offensive rebounds between them.</p></div>
-  <div class="card"><h3><i class="emo" aria-hidden="true">🐢</i>Slow starts</h3><p style="margin:0">Down 13 at Gonzaga, 12 to Arizona State, 14 to SMU. LSU won all three. Lately it has flipped: LSU led High Point by 10 within five minutes. Wade on the early escapes: "the way we're winning right now is not real sustainable."</p></div>
-  <div class="card"><h3><i class="emo" aria-hidden="true">🧊</i>Toughness</h3><p style="margin:0">Wade's word for the identity is mental dominance: "We got to be stone cold." Two overtime wins in two days backed it up.</p></div>
- </div>
-</div></div><div class="band"><div class="wrap">
- <h2 id="h-tourney" tabindex="-1"><i class="emo" aria-hidden="true">🏆</i>On track for March: a 1 to 3 seed</h2>
- <p class="lede">The latest brackets have LSU between a No. 1 and a No. 3 seed. The SEC slate decides whether it stays there.</p>
- <div class="odds" id="oddsCards"></div>
- <div class="cols" style="margin-top:28px">
-  <div>
-   <h3>Projections</h3>
-   <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">Tournament projections</caption><thead><tr><th scope="col">Source</th><th scope="col">Projection</th><th scope="col">As of</th></tr></thead><tbody id="proj"></tbody></table></div>
-   <h3 style="margin-top:22px">Odds to win it all</h3>
-   <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">National title odds</caption><thead><tr><th scope="col">Book</th><th scope="col">Odds</th><th scope="col">Implied</th></tr></thead><tbody id="title"></tbody></table></div>
-   <p class="src">BetMGM opened LSU at +15000. It said LSU became its biggest liability. Implied chance: 100 divided by (odds + 100), including the book's margin. Information only, not betting advice.</p>
-  </div>
-  <div>
-   <h3>The 2027 field</h3>
-   <div class="timeline" style="margin-top:12px">
-    <div><b>76 teams, up from 68</b>The NCAA expanded the field starting in 2027. Every conference champion gets in, plus at-large teams chosen by the committee.</div>
-    <div><b>Opening Round: 12 games</b>The 12 lowest-seeded conference champions and the 12 lowest-seeded at-large teams play first. A top seed skips this round.</div>
-    <div><b>March 16</b>The men's tournament begins on the Tuesday after Selection Sunday. The Round of 64 is still Thursday and Friday.</div>
-    <div><b>NET rankings</b><span id="netLine"></span></div>
-   </div>
-   <div class="callout"><b>How fast it moved</b>ESPN's Joe Lunardi had LSU as a No. 11 seed on Nov. 10, a No. 7 on Nov. 24, a No. 6 on Dec. 8, a No. 3 on Dec. 15 and a No. 2 on Dec. 20.</div>
-  </div>
- </div>
-</div></div></section>
+ <p class="src">Source: ESPN, through <span data-ed="statsThru"></span>.<span data-slot="statsNote"></span></p></div></details>
+</div></div><div data-slot="style"></div><div data-slot="march"></div></section>
 
-<section class="page legend" id="p-legend" aria-labelledby="h-legend">
- <div class="lg-hero band"><div class="wrap">
-  <svg class="pear" viewBox="0 0 120 150" aria-hidden="true"><path d="M44 28l8-14 8 9 8-9 8 14-16 5z" fill="#fdd023"/><path d="M60 34c-8 0-12 10-12 22 0 8-20 20-20 48 0 22 15 40 32 40s32-18 32-40c0-28-20-40-20-48 0-12-4-22-12-22z" fill="#c9b52a"/><path d="M60 34c-8 0-12 10-12 22 0 8-20 20-20 48 0 22 15 40 32 40 0 0-14-14-14-42 0-26 14-46 14-68z" fill="#e2cf3a"/><path d="M60 34c2-8 6-12 12-14" stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M72 22c8-6 18-4 22 2-8 4-16 4-22-2z" fill="#3e8e3e"/><g fill="#461d7c"><path d="M34 92q8 2 12 8q-6 0-12-2z"/><path d="M86 92q-8 2-12 8q6 0 12-2z"/><path d="M40 118q6 0 10 6q-6 0-10-2z"/><path d="M80 118q-6 0-10 6q6 0 10-2z"/></g></svg>
-  <div class="kicker">Will Wade, 2013 to Now</div>
-  <h2 id="h-legend" tabindex="-1">The Legend of tPear</h2>
-  <p class="lg-sub">Wiretapped. Suspended. Fired. Sanctioned. Then paying players became legal, the AD who fired him lost his job, and LSU hired tPear back.</p>
-  <div class="lg-rec" id="lgRec"></div>
-  <nav class="lg-icons" id="lgNav" aria-label="Jump to a chapter"></nav>
- </div></div>
- <div class="band"><div class="wrap">
-  <div class="saga" id="saga"></div>
-  <div class="lg-lore">
-   <h3>🍐 tPear Lore 🐯</h3>
-   <dl id="lore"></dl>
-   <p class="lg-road" id="roadLore"></p>
-  </div>
-  <p class="src" style="text-align:center">Every date, record and quote here comes from news reports: Yahoo Sports, ESPN, CBS Sports, Sports Illustrated, AP, CNN, NPR, Bleacher Report, Saturday Down South, LSU Athletics and TigerDroppings. The narration is ours.</p>
- </div></div>
-</section>
+<section class="page" id="p-coach" data-slot="coachHtml"></section>
 <section class="page" id="p-story" aria-labelledby="h-story"><div class="band"><div class="wrap cols">
  <div>
   <h2 id="h-story" tabindex="-1"><i class="emo" aria-hidden="true">📰</i>Storylines</h2>
@@ -674,68 +614,11 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 </div></div>
 </section>
 
-<section class="page" id="p-history" aria-labelledby="h-history"><div class="band"><div class="wrap">
- <h2 id="h-history" tabindex="-1"><i class="emo" aria-hidden="true">🏛️</i>Lore</h2>
- <p class="lede">Football gets the headlines. The PMAC has its own legends.</p>
- <div class="grid3" style="margin-top:18px">
-  <div class="card"><h3>Pistol Pete</h3><p>Pete Maravich scored 3,667 points in three varsity seasons, 44.2 a game. Both are still NCAA records, set before the three-point line existed. The arena carries his name.</p></div>
-  <div class="card"><h3>Shaq</h3><p>Shaquille O'Neal played at LSU from 1989 to 1992 for Dale Brown, then went first overall in the NBA Draft.</p></div>
-  <div class="card"><h3>Four Final Fours</h3><p>1953 with Bob Pettit, 1981 and 1986 under Dale Brown, and 2006 with Glen "Big Baby" Davis and Tyrus Thomas.</p></div>
-  <div class="card"><h3>Dale Brown</h3><p>Coached from 1972 to 1997 and built the program. The 1986 team reached the Final Four as a No. 11 seed.</p></div>
-  <div class="card"><h3>Wade, round one</h3><p>2017 to 2022. Won the 2019 SEC regular-season title and reached the Sweet 16. Fired in March 2022 over NCAA recruiting violations.</p></div>
-  <div class="card"><h3>Wade, between stints</h3><p>Took McNeese to the NCAA Tournament, then coached one season at NC State before LSU brought him back.</p></div>
- </div>
-</div></div><div class="band" style="background:var(--purd);color:#fff"><div class="wrap">
- <h2 style="color:var(--gold)"><svg class="ico" style="width:1.1em;height:1.2em;margin-right:.3em;vertical-align:-.2em" viewBox="0 0 64 72" aria-hidden="true"><use href="#i-jersey"/></svg>Up in the rafters</h2>
- <p class="lede" style="color:#ece4f7">Five men's basketball numbers hang in the PMAC. No Tiger will ever wear them again.</p>
- <div class="rafters" id="rafters"></div>
- <p class="src" style="color:#d9ccef;text-align:center">Source: LSU Athletics Hall of Fame and LSU men's basketball record book.</p>
-</div></div>
-<div class="band"><div class="wrap">
- <h2><i class="emo" aria-hidden="true">📣</i>The Deaf Dome</h2>
- <p class="lede">The PMAC opened in 1972 across the street from Tiger Stadium. Its nickname comes from the noise.</p>
- <div class="facts2">
-  <div><b>Jan. 3, 1972</b><span>Opened as the LSU Assembly Center. Renamed for Pete Maravich in 1988.</span></div>
-  <div><b>13,215</b><span>Basketball capacity</span></div>
-  <div><b>Cow Palace</b><span>LSU's home before the PMAC: the Agricultural Coliseum, for four decades</span></div>
-  <div><b>69</b><span>Maravich's school record for points in a game, vs Alabama in February 1970</span></div>
- </div>
- <div class="cols" style="margin-top:24px">
-  <div><h3>How it got the name</h3><p>Credit usually goes to Dick Vitale. Some accounts give it to Dale Brown. It took hold in the early 1980s. A rowdy student group, the Front Row Lunatics, led the noise, and students camped out for seats.</p><p>Old-timers on TigerDroppings still list the pieces of a classic PMAC night: the pep band playing Tiger Rag, the "Deaf Dome meter," Mike the Tiger dropping from the rafters, students on the sideline, and Dale Brown going nuts.</p></div>
-  <div><h3>The night the dome shook</h3><p>Dec. 8, 1990: No. 2 Arizona came to Baton Rouge. Sophomore Shaquille O'Neal put up 29 points, 14 rebounds and 6 blocks in front of a packed PMAC. Dick Vitale called the game.</p><p>This season is the best chance in years to bring that noise back.</p></div>
- </div>
-</div></div>
-<div class="band"><div class="wrap">
- <h2 id="h-future" tabindex="-1"><i class="emo" aria-hidden="true">⭐</i>Already signed: the No. 1 class in the country</h2>
- <p class="lede">Wade signed three five-star prospects on Nov. 11. 247Sports, On3 and ESPN all rank LSU's 2027 class first nationally. They arrive for the 2027-28 season.</p>
- <div class="roster" id="recruits" style="margin-top:18px"></div>
- <p class="src">Sources: LSU Athletics, Tiger Rag, Tiger Bait, Saturday Down South, 247Sports. Checked Nov. 30.</p>
-</div></div><div class="band"><div class="wrap">
- <h2 id="h-guide" tabindex="-1"><i class="emo" aria-hidden="true">🎟️</i>Fan guide</h2>
- <div class="cols" style="margin-top:16px">
-  <div>
-   <h3>The season</h3>
-   <div class="timeline" style="margin-top:12px">
-    <div><b>November and December</b>Non-conference games. Good wins here, like Gonzaga, count on Selection Sunday.</div>
-    <div><b>Jan. 2 to March 6</b>18 SEC games. The SEC is usually the deepest league in the country. Most nights are hard.</div>
-    <div><b>March 10 to 14</b>SEC Tournament in Nashville.</div>
-    <div><b>Selection Sunday, then March 16</b>76 teams make the NCAA Tournament this year. Play begins March 16.</div>
-   </div>
-  </div>
-  <div>
-   <h3>How to watch</h3>
-   <p>Most games: SEC Network. SECN+ games: ESPN+. Big games: ESPN, ESPN2 or ESPNU. Radio: LSU Sports Radio Network. Every game on the Schedule page has an add-to-calendar link.</p>
-   <h3 style="margin-top:20px">Follow along</h3>
-   <p><a href="https://lsusports.net/sports/mb">LSUsports.net</a>, <a href="https://www.andthevalleyshook.com/lsu-mens-basketball">And The Valley Shook</a>, <a href="https://www.tigerdroppings.com/lsu-basketball/">TigerDroppings</a>, <a href="https://www.tigerrag.com/">Tiger Rag</a>, <a href="https://barttorvik.com/team.php?team=LSU&amp;year=2027">Bart Torvik</a>.</p>
-  </div>
- </div>
- <h3 style="margin-top:28px">Words you will hear</h3>
- <div class="terms" style="margin-top:12px" id="terms"></div>
-</div></div></section>
+<section class="page" id="p-history" aria-labelledby="h-history" data-slot="history"></section>
 
 </main>
 
-<div class="more" id="moreMenu" aria-label="More pages"><button type="button" class="thm thm-m" data-thm>Auto</button><a href="#story">Storylines</a><a href="#legend">Legend of tPear</a><a href="#history">Lore</a></div>
+<div class="more" id="moreMenu" aria-label="More pages"><button type="button" class="thm thm-m" data-thm>Auto</button><a href="#story">Storylines</a><a data-coach></a><a href="#history">Lore</a></div>
 <nav class="bottom" aria-label="Main">
  <a href="#cover" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/></svg><span class="lbl">Home</span></a>
  <a href="#schedule" aria-label="Games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lbl">Games</span></a>
@@ -750,16 +633,18 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
 <footer class="band" style="text-align:center"><div class="trail" aria-hidden="true" id="trail2" style="margin:0 0 18px"></div><div class="wrap" id="foot"></div></footer>
 
 <script src="data.js"></script>
+<script src="page-men.js"></script>
 <script>
 {
 const done=G.filter(g=>g.s),todo=G.filter(g=>!g.s);
 const W=done.filter(g=>g.s[0]>g.s[1]).length,L=done.length-W;
-/* Records are derived, never typed: {REC} this season, {ALL} Wade at LSU (first stint 105-51). */
-{const fill=v=>typeof v==="string"?v.replace(/\{REC\}/g,`${W}-${L}`).replace(/\{ALL\}/g,`${105+W}-${51+L}`):Array.isArray(v)?v.map(fill):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fill(x)])):v;
- for(const [o,k] of [[ERAS,"home"]])o[k]=fill(o[k]);
- SAGA.forEach((b,i)=>SAGA[i]=fill(b));
- COPY.cover=fill(COPY.cover);COPY.story=fill(COPY.story);}
-
+/* Records are derived, never typed: {REC} is this season. PAGE.tokens adds totals such as {ALL}: earlier wins and losses plus this season. */
+{const T={REC:[0,0],...PAGE.tokens};const fill=v=>typeof v==="string"?v.replace(/\{([A-Z]+)\}/g,(m,k)=>T[k]?`${T[k][0]+W}-${T[k][1]+L}`:m):Array.isArray(v)?v.map(fill):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fill(x)])):v;
+ PAGE.filled.forEach(o=>Object.assign(o,fill(o)));}
+document.querySelectorAll("[data-slot]").forEach(e=>{e.innerHTML=PAGE[e.dataset.slot]||"";});
+if(PAGE.css){const c=document.createElement("style");c.textContent=PAGE.css;document.head.append(c);}
+const CO=PAGE.coach;{const c=document.getElementById("p-coach");c.id="p-"+CO.id;c.className="page "+CO.cls;c.setAttribute("aria-labelledby","h-"+CO.id);}
+document.querySelectorAll("[data-coach]").forEach(a=>{a.href="#"+CO.id;a.textContent=CO.name;});
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -772,14 +657,14 @@ const pct=v=>v==null?"–":(v>=1?"100.0":(v*100).toFixed(1));
 const nextG=()=>{const now=Date.now();return todo.find(g=>g.t&&new Date(g.t).getTime()>now-3*3600e3)||todo[0];};
 const NX=nextG();
 const short=s=>s.replace(/^(at |vs )/,"");
-let PK={};try{PK=JSON.parse(localStorage.getItem("lsuPicks")||"{}")}catch(e){PK={}}
+let PK={};try{PK=JSON.parse(localStorage.getItem(PAGE.picksKey)||"{}")}catch(e){PK={}}
 
 
 /* header strip, cover */
-$("strip").innerHTML=`<span class="s-rec"><b>${W}-${L}</b> · AP ${esc(RANK.ap)}<span class="s-co"> · Coaches ${esc(RANK.coach)}</span></span><span class="s-ed">${esc(EDITION.label)} edition</span><span class="s-l5">Last 5</span><span class="form" aria-label="Last five games: ${done.slice(-5).map(g=>g.s[0]>g.s[1]?"win":"loss").join(", ")}">${done.slice(-5).map(g=>`<i>${g.s[0]>g.s[1]?"W":"L"}</i>`).join("")}</span><span class="s-nx">Next: <a href="#schedule" style="margin-left:6px">${esc(NX.o)}, ${esc(NX.d)}${NX.tv?", "+esc(NX.tv):""}</a></span>`;
+$("strip").innerHTML=`<span class="s-rec"><b>${W}-${L}</b> · AP ${esc(RANK.ap)}<span class="s-co"> · Coaches ${esc(RANK.coach)}</span></span><span class="s-ed">${esc(EDITION.label)} edition</span><span class="s-l5">Last 5</span><span class="form" aria-label="Last five games: ${done.slice(-5).map(g=>g.s[0]>g.s[1]?"win":"loss").join(", ")}">${done.slice(-5).map(g=>`<i>${g.s[0]>g.s[1]?"W":"L"}</i>`).join("")}</span><span class="s-nx">Next: <a href="#schedule" style="margin-left:6px">${esc(NX.o)}, ${esc(NX.d)}${NX.tv?`<span class="s-tv">, ${esc(NX.tv)}</span>`:""}</a></span>`;
 const EXP=todo.reduce((a,g)=>a+(g.wp||0)/100,0),NWP=todo.filter(g=>g.wp!=null).length;
-const MK=Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length);
-$("score").innerHTML=`<div><b>${Math.round(W+EXP)}-${Math.round(L+NWP-EXP)}</b><span>Projected finish</span></div><div><b>${MK}%</b><span>Make March (${esc(MAKE[0][3])})</span></div><div><b>${esc(KP[0][1])}</b><span>NCAA NET</span></div>`;
+const MK=MAKE.length?Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length)+"%":"";
+$("score").innerHTML=`<div><b>${Math.round(W+EXP)}-${Math.round(L+NWP-EXP)}</b><span>Projected finish</span></div><div>${MK?`<b>${MK}</b><span>Make March (${esc(MAKE[0][3])})</span>`:`<b>${esc(SEED.f)}</b><span>Projected seed (${esc(SEED.d)})</span>`}</div><div><b>${esc(KP[0][1])}</b><span>NCAA NET</span></div>`;
 $("h-cover").textContent=COPY.cover.title;$("cvD").textContent=COPY.cover.deck;
 $("cvCards").innerHTML=COPY.cover.cards.map(c=>`<div class="card"><h3><i class="emo" aria-hidden="true">${c.e}</i>${esc(c.t)}</h3><p>${esc(c.p)}</p><a href="${esc(c.href)}">${esc(c.link)}</a></div>`).join("");
 $("stMain").innerHTML=COPY.story;$("stLine").innerHTML=COPY.timeline.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join("");
@@ -787,11 +672,11 @@ $("rmLede").innerHTML=COPY.rumorLede;$("stLede").textContent=COPY.statsLede;
 $("netLine").textContent=`The committee's main sorting tool. LSU is ${KP[0][1]} (${KP.slice(1,5).map(q=>q[0]+": "+q[1]).join(", ")}).`;
 $("tkO").textContent=short(NX.o).toUpperCase();$("tkD").textContent=NX.d+(NX.tv?" · "+NX.tv:"");$("tkV").textContent=NX.l==="H"?"PMAC":NX.l==="A"?"AWAY":"NEUTRAL";
 {const fitV=()=>{const t=$("tkV");t.setAttribute("font-size","24");const w=t.getComputedTextLength();if(w>58)t.setAttribute("font-size",(24*58/w).toFixed(1));};fitV();if(document.fonts)document.fonts.ready.then(fitV);}
-$("foot").textContent=`${EDITION.label} edition (version ${VERSION}). New editions every Monday. Next: ${EDITION.nextLabel}. Built for personal use from LSU Athletics, Sports-Reference, ESPN, NCAA, Bart Torvik, TeamRankings, AP, CBS, On3, Tiger Rag, And The Valley Shook and TigerDroppings reporting.`;
+$("foot").textContent=`${EDITION.label} edition (version ${VERSION}). New editions every Monday. Next: ${EDITION.nextLabel}. Built for personal use from ${PAGE.sources} reporting.`;
 
 {const nx=new Date(EDITION.next+"T23:59:00-06:00").getTime();if(Date.now()>nx+2*864e5){const el=$("stale");el.hidden=false;el.textContent=`This is the ${EDITION.label} edition. Scores, stats and polls since then are not in yet. Editions come out on Mondays.`;}}
 /* calendar link */
-const gcal=g=>{if(!g.t)return"";const a=new Date(g.t),b=new Date(a.getTime()+2*3600e3);const f=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");return`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("LSU basketball: "+g.o)}&dates=${f(a)}/${f(b)}&details=${encodeURIComponent((g.tv?"TV: "+g.tv+". ":"")+(g.n||""))}`;};
+const gcal=g=>{if(!g.t)return"";const a=new Date(g.t),b=new Date(a.getTime()+2*3600e3);const f=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");return`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(PAGE.calName+": "+g.o)}&dates=${f(a)}/${f(b)}&details=${encodeURIComponent((g.tv?"TV: "+g.tv+". ":"")+(g.n||""))}`;};
 
 /* next game card + countdown */
 const drawNext=()=>{
@@ -805,7 +690,7 @@ drawNext();setInterval(drawNext,60000);
 const exp=todo.filter(g=>g.wp!=null).reduce((a,g)=>a+g.wp/100,0);
 const secExp=todo.filter(g=>g.sec).reduce((a,g)=>a+g.wp/100,0);
 const toss=todo.filter(g=>g.wp!=null&&g.wp>=40&&g.wp<=60).length;
-$("schedSum").innerHTML=`<div><b>${W}-${L}</b><span>Record so far</span></div><div><b>${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}</b><span>Projected finish, from game odds</span></div><div><b>${Math.round(secExp)}-${18-Math.round(secExp)}</b><span>Projected SEC record</span></div><div><b>${toss}</b><span>Toss-up games (40-60%)</span></div>`;
+$("schedSum").innerHTML=`<div><b>${W}-${L}</b><span>Record so far</span></div><div><b>${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}</b><span>Projected finish, from game odds</span></div><div><b>${Math.round(secExp)}-${PAGE.secGames-Math.round(secExp)}</b><span>Projected SEC record</span></div><div><b>${toss}</b><span>Toss-up games (40-60%)</span></div>`;
 
 let view="U",sf="all";
 const FU=[["all","All"],["H","Home"],["A","Away and neutral"],["sec","SEC"],["toss","Toss-ups"],["big","Must-watch"]];
@@ -854,16 +739,11 @@ $("scout").addEventListener("click",e=>{const b=e.target.closest(".pl");if(!b)re
 $("rumors").innerHTML=RUMORS.slice().sort((a,b)=>b.h-a.h).slice(0,6).map(r=>`<article class="rm"><div class="heat" aria-label="Heat ${r.h} of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=r.h?"on":""}"></i>`).join("")}<span style="margin-left:6px">Heat ${r.h}/5</span></div><h3>${esc(r.t)}</h3><p style="margin:0">${esc(r.c)}</p><p class="real"><b>Reality check:</b> ${esc(r.r)}</p><p class="src"><a href="${esc(r.u)}">${esc(r.src)}</a></p></article>`).join("");
 
 $("rafters").innerHTML=RAFTERS.map(r=>`<div class="raf"><svg viewBox="0 0 64 72" aria-hidden="true"><use href="#i-jersey"/><text x="32" y="50" text-anchor="middle" font-family="Graduate,serif" font-size="22" fill="#fdd023">${esc(r[0])}</text></svg><b>${esc(r[1])}</b><small>No. ${esc(r[0])} · ${esc(r[2])}</small><small style="margin-top:6px">${esc(r[3])}</small></div>`).join("");
-$("lgRec").innerHTML=`<div class="home">${ERAS.home.map(e=>`<div><b>${esc(e[1])}</b><span>${esc(e[0])}</span></div>`).join("")}</div><div class="road"><span>Away from LSU:</span>${ERAS.road.map(e=>`<span>${esc(e[0])} <b>${esc(e[1])}</b></span>`).join("")}</div>`;
-$("lgNav").innerHTML=SAGA.map((b,i)=>`<button type="button" data-k="${i}"${b.away?' class="away"':""}><span class="e" aria-hidden="true">${b.ic}</span><span class="l">${esc(b.sh)}</span><span class="sr">: ${esc(b.t)}</span></button>`).join("");
-$("lgNav").onclick=e=>{const k=e.target.closest("button")?.dataset.k;if(k!=null){const el=$("bk"+k);el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});el.focus({preventScroll:true})}};
-$("saga").innerHTML=SAGA.map((b,i)=>`<article class="bk${b.cls?" "+b.cls:""}${b.away?" away":""}" id="bk${i}" tabindex="-1"><div class="ic" aria-hidden="true">${b.ic}</div><span class="tag ${b.away?"road":"home"}">${b.away?"Away from LSU":"🐯 LSU"}</span><div class="era">${esc(b.era)}</div><h3>${esc(b.t)}</h3><div class="when">${esc(b.w)}</div>${b.p.map(x=>`<p>${esc(x)}</p>`).join("")}${b.r?`<table class="szn"><caption class="sr">Season records</caption><tbody>${b.r.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td class="rc">${esc(r[2])}</td><td class="nt">${esc(r[3])}</td></tr>`).join("")}</tbody></table>`:""}${b.q?`<blockquote>💬 "${esc(b.q[0])}"<small>${esc(b.q[1])}</small></blockquote>`:""}${b.x?`<div class="wacky"><b>👀 Side note: </b>${esc(b.x)}</div>`:""}</article>`).join("");
-$("lore").innerHTML=LORE.map(l=>`<div><dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd></div>`).join("");
-$("roadLore").innerHTML="Away from LSU: "+ROADLORE.map(l=>`<b>${esc(l[0])}</b>, ${esc(l[1])}`).join(" · ");
+PAGE.drawCoach({$,esc,W,L});
 $("trail1").innerHTML=trail(7);$("trail2").innerHTML=trail(7);
 
 /* fan picks, kept in this browser only */
-const savePK=()=>{try{localStorage.setItem("lsuPicks",JSON.stringify(PK))}catch(e){}};
+const savePK=()=>{try{localStorage.setItem(PAGE.picksKey,JSON.stringify(PK))}catch(e){}};
 const drawPickSum=()=>{const v=Object.values(PK);const w=v.filter(x=>x==="W").length,l=v.filter(x=>x==="L").length;
  $("pickSum").textContent=v.length?`Your picks: LSU goes ${W+w}-${L+l} if you're right (${w} ${w===1?"win":"wins"} and ${l} ${l===1?"loss":"losses"} picked). Homer meter: ${Math.round(w/v.length*100)}%. Torvik-based projection: ${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}.`:"Make your own picks: tap any upcoming game. Picks stay on this device.";};
 
@@ -891,7 +771,7 @@ const openGame=i=>{
  if(g.s){h+=`<div class="facts"><div><span>LSU</span><b class="num" style="font-size:30px">${g.s[0]}</b></div><div><span>${esc(short(g.o))}</span><b class="num" style="font-size:30px">${g.s[1]}</b></div><div><span>Margin</span><b>+${g.s[0]-g.s[1]}${g.ot?" ("+g.ot+")":""}</b></div><div><span>Record after</span><b>${(()=>{const k=done.slice(0,done.indexOf(g)+1);const w=k.filter(x=>x.s[0]>x.s[1]).length;return w+"-"+(k.length-w);})()}</b></div></div>`
   +`<p>${esc(g.rec)}</p><h4>Top performers</h4>${li(g.top)}`
   +(g.lsu?`<h4>Team box score</h4><div class="scroll"><table><caption class="sr">Team box score</caption><thead><tr><th scope="col">Stat</th><th scope="col">LSU</th><th scope="col">${esc(short(g.o))}</th></tr></thead><tbody>${boxRows(g)}</tbody></table></div>`+fourF(g):`<h4>Team stats</h4><p>${esc(g.note||"Box score arrives in the next edition.")}</p>`)
-  +`<p class="src">${g.lsu?"Team box score from Sports-Reference.":"Stats from LSU Athletics and ESPN."} <a href="https://www.sports-reference.com/cbb/schools/louisiana-state/men/2027-gamelogs.html">Full game log</a> · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent("LSU vs "+short(g.o)+" basketball highlights 2026")}">Highlights</a></p>`;}
+  +`<p class="src">${g.lsu?"Team box score from "+PAGE.boxFrom+".":"Stats from LSU Athletics and ESPN."} <a href="${PAGE.gamelog}">Full game log</a> · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent("LSU vs "+short(g.o)+" "+PAGE.ytWord+" highlights 2026")}">Highlights</a></p>`;}
  else{h+=`<div class="facts"><div><span>When</span><b>${g.t?new Date(g.t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"})+" CT":"TBA"}</b></div><div><span>Where</span><b>${locName[g.l]}</b></div><div><span>TV</span><b>${esc(g.tv||"TBA")}</b></div>${g.wp!=null?`<div><span>Win chance</span><b>${g.wp}%</b></div>`:""}</div>`
   +(g.n?`<p>${esc(g.n)}</p>`:"")
   +(g.wp!=null?`<h4>Projection</h4><p>Bart Torvik projects LSU ${g.pj[0]}, ${esc(short(g.o))} ${g.pj[1]}. ${g.wp>=70?"LSU should win this one.":g.wp>=40?"A true toss-up.":"LSU is the underdog."}</p>`:"")
@@ -904,8 +784,8 @@ $("schedList").addEventListener("click",e=>{const b=e.target.closest(".gm");if(b
 
 drawPickSum();
 
-/* Road to Nashville: every game in one grid */
-{const AB={"LSU New Orleans":"UNO","Texas Southern":"TSU","Louisiana Tech":"La. Tech","No. 14 Gonzaga":"Gonzaga","UL Monroe":"ULM","Arizona State":"ASU","Wake Forest":"Wake","High Point":"High Pt.","Louisiana":"UL","Washington State":"WSU","South Carolina":"S. Car.","Alabama":"Bama","Tennessee":"Tenn.","Kentucky":"UK","Texas A&M":"A&M","Arkansas":"Ark.","Vanderbilt":"Vandy","Oklahoma":"OU","Mississippi State":"Miss. St.","Missouri":"Mizzou","SEC Tournament":"SEC"};
+/* Road grid: every game */
+{const AB=PAGE.AB;
  const ab=o=>{const k=short(o).replace(/^No\. \d+ /,"");return AB[k]||k;};
  const sd=g=>g.d.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\. /,"");
  $("road").innerHTML=G.map((g,i)=>{if(g.s){const w=g.s[0]>g.s[1];return`<button class="rg ${w?"w":"l"}${g.sec?" sec":""}" data-i="${i}" aria-label="${esc(g.d)}, ${esc(g.o)}, ${w?"won":"lost"} ${g.s[0]} to ${g.s[1]}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${w?"W":"L"}</em></button>`;}
@@ -923,8 +803,9 @@ const drawRoster=()=>{
  $("rosterGrid").innerHTML=list.map(p=>`<button class="pc" data-n="${esc(p.n)}" aria-label="Number ${esc(p.n)}, ${esc(p.name)}, ${posName[p.pos]}, ${esc(sline(p))}">${jersey(p.n)}<span><b>${esc(p.name)}</b><small>${posName[p.pos]} · ${esc(p.ht)} · ${esc(p.cl)}</small><small>${esc(p.prev||p.from||"LSU")}</small><span class="line">${esc(sline(p))}</span><span class="role">${esc(p.role)}</span></span></button>`).join("");
 };
 drawRoster();
+document.querySelectorAll(".pf").forEach(b=>{if("GFC".includes(b.dataset.f)&&!P.some(p=>p.pos===b.dataset.f))b.hidden=true;});
 document.querySelectorAll(".pf").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".pf").forEach(c=>c.setAttribute("aria-pressed",c===b));drawRoster();}));
-const tile=c=>c.legend?`<a class="cc wade" href="#legend"><span class="cb" aria-hidden="true">${c.ini}</span><span class="ct"><small class="cr">${c.em} ${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>Read the Legend of tPear →</em></span></a>`:`<button type="button" class="cc ${c.grp}" data-c="${c.id}"><span class="cb" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span><span class="ct"><small class="cr">${c.grp==="coach"?c.em+" ":""}${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>Open card →</em></span></button>`;
+const tile=c=>c.legend?`<a class="cc wade" href="#${CO.id}"><span class="cb" aria-hidden="true">${c.ini}</span><span class="ct"><small class="cr">${c.em} ${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>${esc(CO.tile)} →</em></span></a>`:`<button type="button" class="cc ${c.grp}" data-c="${c.id}"><span class="cb" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span><span class="ct"><small class="cr">${c.grp==="coach"?c.em+" ":""}${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>Open card →</em></span></button>`;
 $("staff").innerHTML=STAFF.filter(c=>c.grp==="coach").map(tile).join("");
 $("staffMore").textContent="Also on staff: "+SUPPORT.map(x=>x[0]+" ("+x[1]+")").join(", ")+".";
 const openC=id=>{const c=STAFF.find(x=>x.id===id);if(!c||c.legend)return;
@@ -938,20 +819,20 @@ const openC=id=>{const c=STAFF.find(x=>x.id===id);if(!c||c.legend)return;
  +(c.lsu?`<h4>🐯 LSU Connections</h4>${li(c.lsu)}`:"")
  +(c.q?`<blockquote class="cq">"${esc(c.q[0])}"<small>${esc(c.q[1])}</small></blockquote>`:"")
  +(c.dyk?`<div class="dyk"><b>Did You Know?</b> ${esc(c.dyk)}</div>`:"")
- +`<p class="src">Sources: LSU Athletics and LSU.edu releases and bios, ESPN, AP, Sports Illustrated, Saturday Down South, Tiger Rag, WBRZ, The Reveille.</p>`
+ +`<p class="src">Sources: ${PAGE.staffSources}.</p>`
  +`<p style="margin-top:12px"><a class="btn" href="${c.url}">${c.grp==="lead"?"Official Page":"Official LSU Bio"}</a></p>`;
  show();};
 ["staff"].forEach(k=>$(k).addEventListener("click",e=>{const b=e.target.closest("button.cc");if(b)openC(b.dataset.c);}));
 const openP=n=>{
  const p=P.find(x=>x.n===n);if(!p)return;
- $("dNum").innerHTML=jersey(p.n);$("dName").innerHTML=`<a class="plink" href="https://lsusports.net/sports/mb/roster" title="Official LSU photo and bio">${esc(p.name)}<span aria-hidden="true"> ↗</span><span class="sr"> (official LSU photo and bio, opens LSUsports.net)</span></a>`;$("dSub").textContent=posName[p.pos]+" · "+p.role;
+ $("dNum").innerHTML=jersey(p.n);$("dName").innerHTML=`<a class="plink" href="${PAGE.rosterUrl}" title="Official LSU photo and bio">${esc(p.name)}<span aria-hidden="true"> ↗</span><span class="sr"> (official LSU photo and bio, opens LSUsports.net)</span></a>`;$("dSub").textContent=posName[p.pos]+" · "+p.role;
  const s=p.st;
  $("dBody").innerHTML=`<div class="facts"><div><span>Height</span><b>${esc(p.ht)}</b></div><div><span>Class</span><b>${esc(p.cl)}</b></div>${p.from?`<div><span>From</span><b>${esc(p.from)}</b></div>`:""}${p.prev?`<div><span>Before LSU</span><b>${esc(p.prev)}</b></div>`:""}</div>`
  +(s?`<h4>2026-27 per game</h4><div class="facts"><div><span>Points</span><b>${s[2]}</b></div><div><span>Rebounds</span><b>${s[3]}</b></div><div><span>Assists</span><b>${s[4]}</b></div><div><span>Steals</span><b>${s[5]}</b></div><div><span>Blocks</span><b>${s[6]}</b></div><div><span>Minutes</span><b>${s[1]}</b></div><div><span>FG%</span><b>${pct(s[8])}</b></div><div><span>3P%</span><b>${pct(s[9])}</b></div><div><span>FT%</span><b>${pct(s[10])}</b></div></div><p class="src">${s[0]} ${s[0]===1?"game":"games"}, through ${EDITION.statsThru}.</p>`:"")
  +(p.bg.length?`<h4>Background</h4>${li(p.bg)}`:"")
  +(p.hl.length?`<h4>2026-27 highlights</h4>${li(p.hl)}`:"")
  +(p.watch?`<h4>Watch for</h4><p>${esc(p.watch)}</p>`:"")
- +`<p style="margin-top:16px"><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.name+" LSU basketball highlights")}">Watch highlights on YouTube</a></p>`;
+ +`<p style="margin-top:16px"><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.name+" LSU "+PAGE.ytWord+" highlights")}">Watch highlights on YouTube</a></p>`;
  show();
 };
 $("rosterGrid").addEventListener("click",e=>{const b=e.target.closest(".pc");if(b)openP(b.dataset.n);});
@@ -966,7 +847,7 @@ $("advNote").textContent=ADVNOTE;
 $("insights").innerHTML=INSIGHTS.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
 const PC=[["name","Player"],["g","G"],["min","Min"],["pts","Pts"],["reb","Reb"],["ast","Ast"],["stl","Stl"],["blk","Blk"],["tov","TO"],["fg","FG%"],["tp","3P%"],["ft","FT%"]];
 const rows=P.filter(p=>p.st).map(p=>({name:p.name,n:p.n,g:p.st[0],min:p.st[1],pts:p.st[2],reb:p.st[3],ast:p.st[4],stl:p.st[5],blk:p.st[6],tov:p.st[7],fg:p.st[8],tp:p.st[9],ft:p.st[10]}));
-rows.push({name:"RJ Luis Jr. (left team)",n:"12",g:1,min:15.0,pts:11.0,reb:9.0,ast:1.0,stl:0,blk:1.0,tov:1.0,fg:.333,tp:.25,ft:.8});
+rows.push(...PAGE.extraRows);
 let sk="pts",sd=-1;
 const drawP=()=>{
  $("phead").innerHTML=PC.map(([k,l])=>`<th scope="col"${k===sk?` aria-sort="${sd>0?"ascending":"descending"}"`:""}><button data-k="${k}">${l}</button></th>`).join("");
@@ -980,7 +861,7 @@ $("expAll").addEventListener("click",()=>document.querySelectorAll("details.sec"
 $("colAll").addEventListener("click",()=>document.querySelectorAll("details.sec").forEach(d=>d.open=false));
 
 /* tourney */
-$("oddsCards").innerHTML=`<div class="card make"><span style="font-size:15px;color:var(--soft)">Make the tournament</span><b class="bn">${Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length)}%</b><span style="font-size:14px;color:var(--soft)">Average of ${MAKE.length} models</span>${MAKE.map(m=>`<div class="mk"><span><b>${esc(m[0])}</b><b>${m[1]}%</b></span><div class="gauge" aria-hidden="true"><i style="width:${m[1]}%"></i></div><small>${esc(m[2])} (${esc(m[3])})</small></div>`).join("")}</div>`+ODDS.map(o=>`<div class="card"><span style="font-size:15px;color:var(--soft)">${esc(o.h)}</span><b class="bn">${esc(o.f)}</b>${o.v!=null&&o.v>10?`<div class="gauge" aria-hidden="true"><i style="width:${o.v}%"></i></div>`:""}<p class="src" style="margin:4px 0 0">${esc(o.s)}</p></div>`).join("");
+$("oddsCards").innerHTML=(MAKE.length?`<div class="card make"><span style="font-size:15px;color:var(--soft)">Make the tournament</span><b class="bn">${Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length)}%</b><span style="font-size:14px;color:var(--soft)">Average of ${MAKE.length} models</span>${MAKE.map(m=>`<div class="mk"><span><b>${esc(m[0])}</b><b>${m[1]}%</b></span><div class="gauge" aria-hidden="true"><i style="width:${m[1]}%"></i></div><small>${esc(m[2])} (${esc(m[3])})</small></div>`).join("")}</div>`:`<div class="card make"><span style="font-size:15px;color:var(--soft)">${esc(SEED.h)}</span><b class="bn">${esc(SEED.f)}</b><p class="src" style="margin:4px 0 0">${esc(SEED.s)}</p></div>`)+ODDS.map(o=>`<div class="card"><span style="font-size:15px;color:var(--soft)">${esc(o.h)}</span><b class="bn">${esc(o.f)}</b>${o.v!=null&&o.v>10?`<div class="gauge" aria-hidden="true"><i style="width:${o.v}%"></i></div>`:""}<p class="src" style="margin:4px 0 0">${esc(o.s)}</p></div>`).join("");
 $("proj").innerHTML=PROJ.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
 $("title").innerHTML=TITLE.map(r=>{const o=+r[1].replace("+","");return`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${(100/(o+100)*100).toFixed(1)}%</td></tr>`;}).join("");
 
@@ -995,8 +876,8 @@ var tcAll=root=>{root.querySelectorAll(TSEL).forEach(el=>{const w=document.creat
 tcAll(document);
 
 /* routing */
-const pages=["cover","schedule","roster","stats","story","legend","history"];
-const names={cover:"Home",schedule:"Games",roster:"Roster",stats:"Stats",story:"Storylines",legend:"Legend of tPear",history:"Lore"};
+const pages=["cover","schedule","roster","stats","story",CO.id,"history"];
+const names={cover:"Home",schedule:"Games",roster:"Roster",stats:"Stats",story:"Storylines",[CO.id]:CO.name,history:"Lore"};
 const more=$("moreMenu"),mb=$("moreBtn");
 const setMore=o=>{more.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);if(o)document.querySelector(".bottom").classList.remove("compact");};
 mb.addEventListener("click",()=>setMore(!more.classList.contains("open")));
@@ -1015,12 +896,14 @@ mb.addEventListener("click",()=>setMore(!more.classList.contains("open")));
 let first=true;
 const route=()=>{
  tcAll(document);
- const OLD={tourney:"stats",style:"stats",future:"history",guide:"history"};let h=location.hash.slice(1);h=OLD[h]||h;if(!pages.includes(h))h="cover";
+ const OLD={tourney:"stats",style:"stats",future:"history",guide:"history",legend:CO.id,court:CO.id};let h=location.hash.slice(1);h=OLD[h]||h;if(!pages.includes(h))h="cover";
  pages.forEach(p=>$("p-"+p).classList.toggle("on",p===h));
  document.querySelectorAll(".topnav a.t,.bottom a").forEach(a=>a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- const inMore=["story","legend","history"].includes(h);
+ const inMore=["story",CO.id,"history"].includes(h);
  inMore?mb.setAttribute("aria-current","page"):mb.removeAttribute("aria-current");
  setMore(false);
+ /* Men / Women: each square opens the same page on the other side */
+ document.querySelectorAll(".sq").forEach(a=>{const w=a.dataset.side==="women",file=location.protocol==="file:";a.href=(w?(file?"women.html":"women"):(file?"index.html":"./"))+(h==="cover"?"":"#"+h);a.dataset.side===PAGE.side?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");a.setAttribute("aria-label",(w?"Women's":"Men's")+" team"+(a.dataset.side===PAGE.side?", showing now":""));});
  const cur=document.querySelector(".topnav a[aria-current]");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
  window.scrollTo(0,0);
  if(!first){const t=$("h-"+h);if(t)t.focus({preventScroll:true});$("announce").textContent=names[h]+" page";}

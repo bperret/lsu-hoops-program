@@ -1,17 +1,10 @@
-// Load the data constants from index.html without running the page.
-const fs=require('fs');
-const dir=require('path').join(__dirname,'..');
-const s=fs.readFileSync(dir+'/index.html','utf8');
-const js=fs.readFileSync(dir+'/data.js','utf8')+'\n'+s.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g,'');
-function grab(name){
-  const re=new RegExp('^const '+name+'\\s*=\\s*','m'); const m=re.exec(js); if(!m) return undefined;
-  let i=m.index+m[0].length, open=js[i], close={'[':']','{':'}','"':'"'}[open];
-  if(open==='"'){const e=js.indexOf('"',i+1);return JSON.parse(js.slice(i,e+1));}
-  let d=0,str=null;
-  for(let j=i;j<js.length;j++){const c=js[j];
-    if(str){ if(c==='\\'){j++;continue;} if(c===str)str=null; continue;}
-    if(c==='"'||c==="'"||c==='`'){str=c;continue;}
-    if(c===open)d++; else if(c===close){d--; if(d===0){return eval('('+js.slice(i,j+1)+')');}}
-  }
-}
-module.exports={grab,js,s};
+// Load one team's data constants without running the page. Usage: require('./load.js')('men' or 'women')
+const fs=require('fs'),dir=require('path').join(__dirname,'..');
+module.exports=function load(team){
+  const sfx=team==='women'?'-women':'';
+  const s=fs.readFileSync(`${dir}/index.html`,'utf8');
+  const data=fs.readFileSync(`${dir}/data${sfx}.js`,'utf8'),page=fs.readFileSync(`${dir}/page-${team}.js`,'utf8');
+  const js=data+'\n'+page+'\n'+s.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g,'');
+  const all=new Function(data+'\n'+page+'\nreturn n=>{try{return eval(n)}catch(e){if(e instanceof ReferenceError)return undefined;throw e}}')();
+  return {grab:all,js,s,file:`${dir}/data${sfx}.js`};
+};
