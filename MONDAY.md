@@ -20,7 +20,8 @@ A Monday edition is a new week's program, not a data patch. Everything that chan
 | Box scores | ESPN summary JSON `.../summary?event=ID` (IDs from `.../teams/99/schedule`); backup Sports-Reference game log |
 | Player stats | ESPN `espn.com/mens-college-basketball/team/stats/_/id/99` in the cloud browser; backup Sports-Reference `/cbb/schools/louisiana-state/men/2027.html` |
 | Ratings | Torvik CSV `barttorvik.com/2027_team_results.csv` (adjoe col 5, adjde col 7, adjt last) |
-| NET | ncaa.com NET rankings page (often empty); backup Grantley CBB team sheet, `grantleycbb.github.io/cbb-rankings` |
+| Four factors | Torvik `barttorvik.com/2027_fffinal.csv` (value, then rank, for each stat) |
+| NET, WAB | ncaa.com NET and WAB ranking pages in the cloud browser (WebFetch returns them empty); backup Grantley CBB team sheet, `grantleycbb.github.io/cbb-rankings` |
 | Bracketology | Web search: Lunardi, TeamRankings |
 | News, scouting | lsusports.net, AP, opponent athletics site, Sports-Reference |
 | Fan talk | TigerDroppings LSU basketball board |

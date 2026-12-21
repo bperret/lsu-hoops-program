@@ -2,8 +2,8 @@
 
 A living gameday program for the 2026-27 LSU men's basketball season, built to send to someone getting into the team. One new edition every Monday.
 
-- **Current version:** 4.2
-- **Data as of:** Dec. 19, 2026, the Dec. 21 edition published two days early (12-0 on the court, 11-0 official; AP No. 5 and Coaches No. 8 from Dec. 14). Torvik ratings and win chances Dec. 19; NET, box scores and player averages through Dec. 18. The Dec. 21 polls need a patch. Torvik four factors are still Nov. 29.
+- **Current version:** 4.2.1
+- **Data as of:** Dec. 21, 2026 (12-0 on the court, 11-0 official; AP No. 4, Coaches No. 6). NET and Wins Above Bubble through Dec. 20. Torvik ratings, four factors and win chances Dec. 21. LSU box scores and player averages through Dec. 18, the last game. DraftKings title odds are still Dec. 14.
 
 ## At A Glance
 
@@ -71,6 +71,10 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 4.2.1 (Dec. 21, 2026)
+- Data refresh, no new copy: AP No. 4, Coaches No. 6, NET No. 4 and quadrant records from the NCAA (Quad 4 now 4-0 without ULM), Wins Above Bubble, Torvik ratings, win chances and title odds, Lunardi No. 2 seed, Louisiana's record and stats after the Marshall win.
+- Torvik four factors updated for the first time since Nov. 29, from `2027_fffinal.csv`. Season defensive rebounding is 68.4%, under Wade's 70% target.
 
 ### Docs and checks (Dec. 20, 2026)
 - `tools/check.js` now catches missing scores, copy repeated from the last edition, and pages that crash. Vercel runs it before every deploy (`vercel.json`). The page did not change.
