@@ -2,7 +2,7 @@
 
 Benton types "Monday" in a chat with this repo attached. That is the whole trigger. There are no scheduled tasks.
 
-A Monday edition is a new week's program, not a data patch. Everything that changes lives in `data.js`. Do not edit `index.html` for an edition.
+A Monday edition is a new week's program, not a data patch. There are two: men (`data.js`) and women (`data-women.js`). Do both, with the same steps. Do not edit `index.html` for an edition.
 
 ## Rules
 
@@ -26,14 +26,25 @@ A Monday edition is a new week's program, not a data patch. Everything that chan
 | News, scouting | lsusports.net, AP, opponent athletics site, Sports-Reference |
 | Fan talk | TigerDroppings LSU basketball board |
 
+Women's sources:
+
+| Need | Source |
+|---|---|
+| Polls | ESPN rankings JSON with `womens-college-basketball`; AP on Monday, Coaches on Tuesday |
+| Box scores, player stats, season totals | ESPN summary JSON with `womens-college-basketball`, team 99. Fetch one game at a time. Copy the season totals into `TOTALS` |
+| Ratings, four factors | Torvik `barttorvik.com/ncaaw/2027_team_results.csv` and `ncaaw/2027_fffinal.csv` |
+| NET | ncaa.com women's NET page in the cloud browser |
+| Bracketology, title odds | Her Hoop Stats, ESPN (Creme), ESPN futures page |
+| News, fan talk | lsusports.net, Tiger Rag, Yahoo, TigerDroppings women's board |
+
 Use whatever source is easiest to read. KenPom is not used.
 
 ## Steps
 
-0. **Dates.** Set every field in `EDITION`, including `statsThru` and `netThru`. Then read the How We Play and March sections of `index.html` for stale lines; they are the one exception to "data.js only."
-1. **Results.** For each game since last edition: `s`, `lsu`, `opp` box rows, `top`, `rec`. Delete `wp`, `pj`, `note`. Then `node tools/team_avg.js --write`.
+0. **Dates.** Set every field in `EDITION`, including `statsThru` and `netThru`. Then read `style` and `march` in `page-men.js` and `page-women.js` for stale lines; they are the one exception to "data files only."
+1. **Results.** For each game since last edition: `s`, `lsu`, `opp` box rows, `top`, `rec`. Delete `wp`, `pj`, `note`. Then `node tools/team_avg.js --write` (and `node tools/team_avg.js women --write`).
 2. **Data.** `EDITION`, `RANK`, a `POLLS` row, `KP` (NET), `TR` (Torvik), `P[].st`, `MAKE`/`PROJ`/`ODDS`/`TITLE` with dates.
-3. **Win chances.** Refresh ratings in `tools/torvik_odds.py`, run it, paste `wp` and `pj` into `G`.
-4. **Writing.** `COPY.cover` (title, deck, three cards), `COPY.story`, `COPY.timeline` (add a line only for a notable win or any loss), `COPY.rumorLede`, `RUMORS` (6 max), `NEWS` (6 max, newest first), `SCOUT` for every game before `EDITION.weekEnd`, `P[].hl` for standout games, `COPY.statsLede`, `INSIGHTS`, the Legend `SAGA` "Now" chapter.
-5. **Check.** `npm install` once, then `node tools/check.js --save` and `python3 tools/features.py .` must both pass. The `--save` stores this edition's copy fingerprint, so next week's check can spot repeated writing. Vercel runs `check.js` too and will not deploy a failure. Then look at the phone cover once: no errors, no sideways scroll.
-6. **Ship.** Bump `VERSION`, add one README changelog line, commit "Edition: week of DATE", push. Vercel deploys.
+3. **Win chances.** Refresh ratings in `tools/torvik_odds.py` and `tools/torvik_odds_women.py`, run them, paste `wp` and `pj` into `G`.
+4. **Writing.** `COPY.cover` (title, deck, three cards), `COPY.story`, `COPY.timeline` (add a line only for a notable win or any loss), `COPY.rumorLede`, `RUMORS` (6 max), `NEWS` (6 max, newest first), `SCOUT` for every game before `EDITION.weekEnd`, `P[].hl` for standout games, `COPY.statsLede`, `INSIGHTS`, the Legend `SAGA` "Now" chapter (men). Her Court needs no weekly change.
+5. **Check.** `npm install` once, then `node tools/check.js --save` and `python3 tools/features.py .` must both pass. The `--save` stores this edition's copy fingerprint, so next week's check can spot repeated writing. Vercel runs `check.js` too and will not deploy a failure. Run `node tools/build.js` before `features.py`. Then look at both phone covers once: no errors, no sideways scroll.
+6. **Ship.** Bump `VERSION` in both data files, add one README changelog line, commit "Edition: week of DATE", push. Vercel deploys.

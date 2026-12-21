@@ -53,7 +53,7 @@ header{position:sticky;top:0;z-index:20}
 .topnav a.t[aria-current=page]{color:var(--gold);border-bottom-color:var(--gold)}
 .strip{background:var(--gold);color:#1b1025;font:700 15px Barlow;padding:6px max(5vw,16px)}
 .strip{display:flex;align-items:center;gap:10px}
-.sq{flex:none;display:grid;place-items:center;width:54px;height:54px;border:2px solid var(--purd);color:var(--purd);background:transparent;font:800 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;text-decoration:none!important;transition:height .2s ease}
+.sq{flex:none;display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--purd);color:var(--purd);background:transparent;font:800 15px/1 "Barlow Condensed",sans-serif;text-decoration:none!important;transition:height .2s ease}
 .sq:hover{background:rgb(44 16 82 / .12)}
 .sq[aria-current=true]{background:var(--purd);color:var(--gold)}
 .sq:focus-visible{outline:3px solid #fff;outline-offset:1px}
@@ -369,9 +369,10 @@ th[aria-sort=ascending] button::after{content:" ▴"}
 @media(max-width:900px){
  .strip,.bottom a,.bottom button,.bottom svg,.more{transition:padding .2s ease,min-height .2s ease,font-size .2s ease,bottom .2s ease}
  header.compact .strip{padding-block:4px;font-size:13px}
+ .sq{width:52px;height:52px;font-size:16px}
  header.compact .sq{height:44px;width:50px}
  header.compact .s-rec{flex:none}
- header.compact .s-tv{display:none}
+ header.compact .s-tv,header.compact .s-dt{display:none}
  header.compact .strip .wrap{flex-wrap:nowrap;justify-content:center;overflow:hidden;white-space:nowrap}
  header.compact .s-co,header.compact .s-ed,header.compact .s-l5,header.compact .form{display:none}
  header.compact .s-nx{overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -406,6 +407,7 @@ details.sec>summary:focus-visible{outline:3px solid var(--gold)}
 .secb .grid3{margin-top:0}
 .kpitr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media(max-width:820px){.kpitr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.polls{gap:4px}.polls span{font-size:10px}.strip{font-size:13px;gap:6px}header.compact .s-nl{display:none}}
 /* centered view */
 @media(max-width:600px){.hero .art{display:none}.s-tv{display:none}}
 @media(min-width:901px) and (max-width:1340px){.topnav a.t{font-size:15px;padding:13px 6px}.brand{font-size:16px;padding-right:6px}}
@@ -661,7 +663,7 @@ let PK={};try{PK=JSON.parse(localStorage.getItem(PAGE.picksKey)||"{}")}catch(e){
 
 
 /* header strip, cover */
-$("strip").innerHTML=`<span class="s-rec"><b>${W}-${L}</b> · AP ${esc(RANK.ap)}<span class="s-co"> · Coaches ${esc(RANK.coach)}</span></span><span class="s-ed">${esc(EDITION.label)} edition</span><span class="s-l5">Last 5</span><span class="form" aria-label="Last five games: ${done.slice(-5).map(g=>g.s[0]>g.s[1]?"win":"loss").join(", ")}">${done.slice(-5).map(g=>`<i>${g.s[0]>g.s[1]?"W":"L"}</i>`).join("")}</span><span class="s-nx">Next: <a href="#schedule" style="margin-left:6px">${esc(NX.o)}, ${esc(NX.d)}${NX.tv?`<span class="s-tv">, ${esc(NX.tv)}</span>`:""}</a></span>`;
+$("strip").innerHTML=`<span class="s-rec"><b>${W}-${L}</b> · AP ${esc(RANK.ap)}<span class="s-co"> · Coaches ${esc(RANK.coach)}</span></span><span class="s-ed">${esc(EDITION.label)} edition</span><span class="s-l5">Last 5</span><span class="form" aria-label="Last five games: ${done.slice(-5).map(g=>g.s[0]>g.s[1]?"win":"loss").join(", ")}">${done.slice(-5).map(g=>`<i>${g.s[0]>g.s[1]?"W":"L"}</i>`).join("")}</span><span class="s-nx"><span class="s-nl">Next:</span> <a href="#schedule" style="margin-left:6px">${esc(NX.o)}<span class="s-dt">, ${esc(NX.d)}</span>${NX.tv?`<span class="s-tv">, ${esc(NX.tv)}</span>`:""}</a></span>`;
 const EXP=todo.reduce((a,g)=>a+(g.wp||0)/100,0),NWP=todo.filter(g=>g.wp!=null).length;
 const MK=MAKE.length?Math.round(MAKE.reduce((a,m)=>a+m[1],0)/MAKE.length)+"%":"";
 $("score").innerHTML=`<div><b>${Math.round(W+EXP)}-${Math.round(L+NWP-EXP)}</b><span>Projected finish</span></div><div>${MK?`<b>${MK}</b><span>Make March (${esc(MAKE[0][3])})</span>`:`<b>${esc(SEED.f)}</b><span>Projected seed (${esc(SEED.d)})</span>`}</div><div><b>${esc(KP[0][1])}</b><span>NCAA NET</span></div>`;
@@ -695,7 +697,7 @@ $("schedSum").innerHTML=`<div><b>${W}-${L}</b><span>Record so far</span></div><d
 let view="U",sf="all";
 const FU=[["all","All"],["H","Home"],["A","Away and neutral"],["sec","SEC"],["toss","Toss-ups"],["big","Must-watch"]];
 const FR=[["all","All"],["H","Home"],["A","Away and neutral"],["close","Close games"]];
-const drawFilters=()=>{const f=view==="U"?FU:FR;$("schedFilters").innerHTML=f.map(([k,l])=>`<button class="chip sf" data-k="${k}" aria-pressed="${k===sf}">${l}</button>`).join("");};
+const drawFilters=()=>{const f=view==="U"?FU:FR;$("schedFilters").innerHTML=f.filter(([k])=>k==="all"||(sfk=>{const o=sf;sf=sfk;const n=(view==="U"?todo:done).some(keep);sf=o;return n;})(k)).map(([k,l])=>`<button class="chip sf" data-k="${k}" aria-pressed="${k===sf}">${l}</button>`).join("");};
 const keep=g=>{if(sf==="all")return true;if(sf==="H")return g.l==="H";if(sf==="A")return g.l!=="H";if(sf==="sec")return g.sec;if(sf==="toss")return g.wp!=null&&g.wp>=40&&g.wp<=60;if(sf==="big")return g.big;if(sf==="close")return g.s&&(g.s[0]-g.s[1]<=5||g.ot);return true;};
 const mon=g=>g.t?new Date(g.t).toLocaleString("en-US",{month:"long",timeZone:"America/Chicago"}):(g.d.startsWith("Mar")?"March":"December");
 const drawSched=()=>{
@@ -789,7 +791,7 @@ drawPickSum();
  const ab=o=>{const k=short(o).replace(/^No\. \d+ /,"");return AB[k]||k;};
  const sd=g=>g.d.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\. /,"");
  $("road").innerHTML=G.map((g,i)=>{if(g.s){const w=g.s[0]>g.s[1];return`<button class="rg ${w?"w":"l"}${g.sec?" sec":""}" data-i="${i}" aria-label="${esc(g.d)}, ${esc(g.o)}, ${w?"won":"lost"} ${g.s[0]} to ${g.s[1]}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${w?"W":"L"}</em></button>`;}
-  const p=g.wp==null?null:g.wp;const bg=p==null?"var(--panel)":`color-mix(in srgb,var(--pur) ${Math.round(10+p*0.6)}%,var(--panel))`;const fg=p!=null&&p>=55?"#fff":"var(--ink)";
+  const p=g.wp==null?null:g.wp;const bg=p==null?"var(--panel)":`color-mix(in srgb,var(--pur) ${Math.round(p>=55?66+(p-55)*0.4:10+p*0.6)}%,var(--panel))`;const fg=p!=null&&p>=55?"#fff":"var(--ink)";
   return`<button class="rg${g.sec?" sec":""}${g===NX?" nx":""}" data-i="${i}" style="background:${bg};color:${fg}" aria-label="${esc(g.d)}, ${esc(g.o)}${p!=null?", "+p+" percent win chance":""}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${p!=null?p+"%":(g.o==="SEC Tournament"?"Tourney":"TBD")}</em></button>`;}).join("");
  const big=todo.filter(g=>g.wp!=null&&g.wp<50).length;
  $("roadSum").textContent=`${W}-${L} so far. Torvik projects ${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}. LSU is the underdog in ${big} of the ${todo.filter(g=>g.wp!=null).length} games left. Tap any game.`;
@@ -903,7 +905,7 @@ const route=()=>{
  inMore?mb.setAttribute("aria-current","page"):mb.removeAttribute("aria-current");
  setMore(false);
  /* Men / Women: each square opens the same page on the other side */
- document.querySelectorAll(".sq").forEach(a=>{const w=a.dataset.side==="women",file=location.protocol==="file:";a.href=(w?(file?"women.html":"women"):(file?"index.html":"./"))+(h==="cover"?"":"#"+h);a.dataset.side===PAGE.side?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");a.setAttribute("aria-label",(w?"Women's":"Men's")+" team"+(a.dataset.side===PAGE.side?", showing now":""));});
+ document.querySelectorAll(".sq").forEach(a=>{const w=a.dataset.side==="women",file=location.protocol==="file:";a.href=(w?(file?"women.html":"women"):(file?"index.html":"./"))+(h==="cover"?"":"#"+(h===CO.id?(w?"court":"legend"):h));a.dataset.side===PAGE.side?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");a.setAttribute("aria-label",(w?"Women's":"Men's")+" team"+(a.dataset.side===PAGE.side?", showing now":""));});
  const cur=document.querySelector(".topnav a[aria-current]");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
  window.scrollTo(0,0);
  if(!first){const t=$("h-"+h);if(t)t.focus({preventScroll:true});$("announce").textContent=names[h]+" page";}

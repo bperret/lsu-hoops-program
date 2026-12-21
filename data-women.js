@@ -12,7 +12,7 @@ const NEWS=[
 ["Dec. 21","LSU is No. 3 in the NET. It is 3-0 in Quad 1 games, all away from home: NC State, North Carolina and UConn."],
 ["Dec. 20","LSU 83, No. 11 UConn 73 in Nashville. The Tigers never trail. Mikaylah Williams plays all 40 minutes and scores 27. It is LSU's second win ever over UConn."],
 ["Dec. 15","LSU 79, Stonehill 30. ZaKiyah Johnson has 14 points and 11 rebounds."],
-["Dec. 15","LSU stays No. 6 in the Coaches poll. Kentucky passes the Tigers for No. 5 after winning at Louisville."],
+["Dec. 15","LSU stays No. 6 in the Coaches poll. Kentucky moves up to No. 5 after winning at Louisville."],
 ["Dec. 13","MiLaysia Fulwiley scores a career-high 36 on 13 of 17 shooting in a 94-49 win over Houston at the Toyota Center."]
 ];
 /* Rumor Mill: same rules as the men's side. All six come from one thread, so check the date before reusing any. */
@@ -34,7 +34,7 @@ const SCOUT=[
   {n:"24",name:"Jae'la Smith",pos:"G",cl:"Jr.",from:"5-9 · Vicksburg, Miss.",line:"10.8 pts",st:[["Rebounds","3.5"],["FG%","39.8"],["3P%","18.8"],["FT%","73.0"]],note:"The leading scorer. She does it inside the arc and at the line, not from three."},
   {n:"30",name:"Jada Morgan",pos:"G",cl:"Sr.",from:"5-8 · Macon",line:"9.2 pts",st:[["3P%","29.2"],["FT%","72.1"]],note:"The second scoring option."},
   {n:"2",name:"Dekyra Mitchell",pos:"G",cl:"Jr.",from:"5-6 · Durant, Miss.",line:"6.8 pts",st:[["Assists","1.8"],["Steals","1.8"]],note:"Active hands on defense."},
-  {n:"23",name:"Lauren Nelson",pos:"F",cl:"Sr.",from:"6-0 · El Dorado, Ark.",line:"6.1 pts",st:[["Rebounds","4.1"]],note:"Leads the team on the boards among the regulars listed here."},
+  {n:"23",name:"Lauren Nelson",pos:"F",cl:"Sr.",from:"6-0 · El Dorado, Ark.",line:"6.1 pts",st:[["Rebounds","4.1"]],note:"The top rebounder of these five."},
   {n:"14",name:"Arene Iyekekpolor",pos:"F",cl:"Sr.",from:"6-0 · Edmonton",line:"5.3 pts",st:[["Rebounds","3.4"]],note:"The other half of the front line."}
  ],
  bench:"No. 5 Jazlyn Johnson (G, 6-1): 42.1% from three. No. 1 Fatime Seck: 47.1% from three.",
@@ -80,15 +80,15 @@ const G=[
 const COPY={
 cover:{title:"UConn never led",deck:"{REC} and No. 6 in the country. LSU beat No. 11 UConn 83-73 on Sunday in Nashville behind 27 points from Mikaylah Williams. Alcorn State visits this Sunday, and SEC play starts on New Year's Eve.",
  cards:[
- {e:"🏀",t:"Who to watch",p:"Mikaylah Williams. She played all 40 minutes against UConn. She leads the team with 21.2 points a game and makes 48% of her threes.",href:"#roster",link:"Full roster"},
+ {e:"🏀",t:"Who to watch",p:"Mikaylah Williams. She played all 40 minutes against UConn. She leads the team with 21.2 points a game and makes 48.5% of her threes.",href:"#roster",link:"Full roster"},
  {e:"📈",t:"How good are we?",p:"Third in the NET and third in Torvik's ratings, with the No. 1 defense in the country. LSU wins by 51 points on average.",href:"#stats",link:"The numbers"},
- {e:"👑",t:"Meet the coach",p:"Six national titles, one shortstop's glove and a closet full of sequins. Pick a jacket and Kim Mulkey's story opens.",href:"#court",link:"Her Court"}]},
+ {e:"👑",t:"Meet the coach",p:"Six NCAA titles and a closet full of sequins. Pick a jacket and Kim Mulkey's story opens.",href:"#court",link:"Her Court"}]},
 story:`<h3 style="margin-top:20px">Second win ever over UConn</h3>
 <p>LSU led 29-22 after one quarter and 47-39 at the half. UConn got within 60-58 with 7:27 left. LSU scored 12 of the next 16 points. With 1:11 to go it was a four-point game again, and LSU closed 7-1.</p>
 <p>Williams had 27 and never sat down. Fulwiley had 24 points, 6 rebounds and 4 steals. Sarah Strong, UConn's star, had 17 points and 9 rebounds before she fouled out. "We had a lot of poise," Williams said.</p>
 <div class="callout"><b>The last time</b>LSU's only other win over UConn came in the 2007 Elite Eight. The acting head coach that night was Bob Starkey. He is Mulkey's associate head coach now.</div>
 <h3>From sixth woman to top billing</h3>
-<p>She was SEC Sixth Woman of the Year in 2025 at South Carolina and again in 2026 at LSU. This year she plays starter's minutes. She is averaging 18.1 points, 3.9 steals and 2.1 blocks. Against Houston she scored 36, a career high.</p>
+<p>MiLaysia Fulwiley was SEC Sixth Woman of the Year in 2025 at South Carolina and again in 2026 at LSU. This year she plays starter's minutes. She is averaging 18.1 points, 3.9 steals and 2.1 blocks. Against Houston she scored 36, a career high.</p>
 <h3>The soft part is over</h3>
 <p>Nine of the 14 wins grade as Quad 4 games, the easiest kind. LSU won its seven opening home games by an average of 69 points. The harder ones went well too: NC State by 22, North Carolina by 18 on the road, UConn by 10.</p>
 <h3>Circle February</h3>
@@ -100,7 +100,7 @@ timeline:[
 ["April 2026","The staff changes. Fitzroy Anthony comes from Miami on April 6, and Murriel Page follows on April 25."],
 ["April 2026","The portal opens. Laila Reynolds (Florida) signs April 11 and Chloe Larry (Tennessee Tech) on April 28. Jada Williams arrives from Iowa State and Noa Morro from pro ball in Spain."],
 ["June 2026","Williams and Fulwiley play for the USA women's 3x3 team."],
-["Aug. 14","Anna Minaeva, a 6-5 center from Russia, joins. LSU now has five returners and six newcomers."],
+["Aug. 14","Anna Minaeva, a 6-5 forward from Russia, joins. LSU now has five returners and six newcomers."],
 ["Nov. 2","The opener: LSU 129, Southeastern Louisiana 35."],
 ["Nov. 28","NC State falls 82-60 in Fort Myers. LSU is 9-0."],
 ["Dec. 2","The first ranked win: 84-66 at No. 24 North Carolina."],
@@ -158,7 +158,7 @@ const STAFF=[
  big:[["6","Final Fours with the LSU women"],["2023","National title"],["4-1","Record as acting head coach"],["30+","Years in the SEC"]],
  rec:[["LSU (acting)","2007","4-1","Took over before the NCAA Tournament and reached the Final Four. Beat No. 1 seed UConn in the Elite Eight."]],
  path:[["1984-87","West Virginia State, men's assistant"],["1988-89","Marshall, assistant"],["1990-96","LSU men, assistant under Dale Brown"],["1998-2011","LSU women, assistant, acting head coach, then associate head coach"],["2011-12","UCF, assistant"],["2012-21","Texas A&M, assistant"],["2021-22","Auburn, associate head coach"],["April 2022","LSU, associate head coach"]],
- bg:["Worked for three Hall of Fame coaches in the women's game: Sue Gunter, Van Chancellor and Gary Blair.","His Texas A&M teams won the 2013 SEC Tournament and the 2021 SEC regular-season title.","Known for his defensive work and scouting reports. In the 2023 title run, he coached the post players."],
+ bg:["Has worked for four Hall of Fame coaches in the women's game: Sue Gunter, Van Chancellor, Gary Blair and Mulkey.","His Texas A&M teams won the 2013 SEC Tournament and the 2021 SEC regular-season title.","Known for his defensive work and scouting reports. In the 2023 title run, he coached the post players."],
  lsu:["Has coached both LSU teams.","He and Mulkey's group won the program's first title in his first season back."],
  dyk:"Until Sunday, LSU had one win over UConn: the 2007 Elite Eight. Starkey was the acting head coach that night too.",url:"https://lsusports.net/sports/wbball/roster/coach/bob-starkey/"},
 {id:"augustus",grp:"coach",em:"📋",name:"Seimone Augustus",role:"Assistant Coach",ini:"SA",line:"LSU legend. No. 33 hangs in the rafters.",

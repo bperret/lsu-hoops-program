@@ -22,7 +22,7 @@ chapters:[
  q:["That's how I got talked into this sparkle stuff.","Kim Mulkey to TODAY, 2025"],
  x:"The first time she wore one of the sequined blazers, she ripped it. In January 2025 LSU held a Dress Like Kim Mulkey day. The winner went home with one of her jackets."},
 {jk:"heart",sh:"The Family Business",t:"The Next Shortstop",w:"2014 to now",
- p:["Her son, Kramer Robertson, got to finish what she started. He was LSU's shortstop from 2014 to 2017. As a senior he hit .307 with 85 runs, made All-America teams and led the Tigers to the College World Series finals.","The Cardinals drafted him in the fourth round, and he reached the majors on May 10, 2022. Since January 2025 he has worked for LSU as an athletics performance analyst. His sister, Makenzie, played for their mother at Baylor."],
+ p:["Her son, Kramer Robertson, got to finish what she started. He played for LSU from 2014 to 2017 and became its shortstop. As a senior he hit .307 with 85 runs, earned All-America honors and led the Tigers to the College World Series finals.","The Cardinals drafted him in the fourth round, and he reached the majors on May 10, 2022. Since January 2025 he has worked for LSU as an athletics performance analyst. His sister, Makenzie, played for their mother at Baylor."],
  q:["Nothing great was ever done without enthusiasm.","A line Kramer Robertson says he learned from his mother"],
  x:"When Kramer was a boy in Waco, his mother caught for him while sitting on an upturned bucket. In May 2019 he caught her ceremonial first pitch at a game in Frisco."}
 ],
@@ -83,7 +83,7 @@ drawCoach({$,esc}){
   pan.innerHTML=`<div class="lapel" aria-hidden="true"></div><div class="who">${esc(c.sh)}</div><h3>${esc(c.t)}</h3><div class="when">${esc(c.w)}</div>${c.p.map(x=>`<p>${esc(x)}</p>`).join("")}${c.r?`<div class="scroll"><table class="ctr"><caption class="sr">Records</caption><tbody>${c.r.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td class="rc">${esc(r[2])}</td><td class="nt">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>`:""}${c.q?`<blockquote>"${esc(c.q[0])}"<small>${esc(c.q[1])}</small></blockquote>`:""}${c.x?`<div class="stitch"><b>Stitched inside:</b> ${esc(c.x)}</div>`:""}<button type="button" class="btn nxj" data-k="${(i+1)%C.length}">${i===C.length-1?"Back to the first jacket":"Next jacket: "+esc(C[i+1].sh)}</button>`;
   if(go){pan.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});pan.focus({preventScroll:true});}};
  $("rack").addEventListener("click",e=>{const b=e.target.closest("button");if(b)open(+b.dataset.k,true);});
- $("rack").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(+e.target.closest("button").dataset.k+d+C.length)%C.length;open(i);$("ct"+i).focus();});
+ $("rack").addEventListener("keydown",e=>{const at=+e.target.closest("button").dataset.k,i={ArrowRight:(at+1)%C.length,ArrowLeft:(at+C.length-1)%C.length,Home:0,End:C.length-1}[e.key];if(i==null)return;e.preventDefault();open(i);$("ct"+i).focus();});
  $("ctPanel").addEventListener("click",e=>{const b=e.target.closest(".nxj");if(b)open(+b.dataset.k,true);});
  open(0);
  $("ctWords").innerHTML=COURT.words.map(l=>`<div><dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd></div>`).join("");
@@ -138,7 +138,7 @@ coachHtml:`
  <div class="ct-hero band"><div class="wrap">
   <div class="kicker">Kim Mulkey, Tickfaw to the title</div>
   <h2 id="h-court" tabindex="-1">Her Court</h2>
-  <p class="sub">Every queen has one. This one has a hardwood floor, six national titles and a very bright closet.</p>
+  <p class="sub">Every queen has one. This one has a hardwood floor, six NCAA titles and a very bright closet.</p>
   <div class="ct-tot" id="ctTot"></div>
   <p class="ct-hint">Pick a jacket. Each one is a chapter.</p>
   <div class="rack" id="rack" role="tablist" aria-label="Chapters"></div>
@@ -210,7 +210,7 @@ history:`<div class="band"><div class="wrap">
  <p class="lede">The first LSU basketball team to win an NCAA title was this one.</p>
  <div class="grid3" style="margin-top:18px">
   <div class="card"><h3>April 2, 2023</h3><p>LSU 102, Iowa 85 in Dallas. No team has scored more in a women's title game. It was LSU's first NCAA basketball title, men or women.</p></div>
-  <div class="card"><h3>Five straight Final Fours</h3><p>LSU went every year from 2004 to 2008. Only two programs have ever made five in a row. With 2023, LSU has six.</p></div>
+  <div class="card"><h3>Five straight Final Fours</h3><p>LSU went every year from 2004 to 2008. With 2023, LSU has six in all.</p></div>
   <div class="card"><h3>Seimone Augustus</h3><p>She grew up in Baton Rouge and stayed home. She was National Player of the Year twice and scored 2,702 points. She is on the bench today as an assistant coach.</p></div>
   <div class="card"><h3>Sylvia Fowles</h3><p>The center on four of those Final Four teams, then a WNBA MVP. In September 2026 LSU announced a statue of her.</p></div>
   <div class="card"><h3>Sue Gunter</h3><p>Coached LSU from 1982 to 2004 and won 442 games. She took 14 teams to the NCAA Tournament and is in the Naismith Hall of Fame.</p></div>
@@ -224,7 +224,7 @@ history:`<div class="band"><div class="wrap">
 </div></div>
 <div class="band"><div class="wrap">
  <h2><i class="emo" aria-hidden="true">🏆</i>The 2023 title run</h2>
- <p class="lede">Year two under Mulkey. Six games in 17 days, and one real scare, from Utah.</p>
+ <p class="lede">Year two under Mulkey. Six games in 17 days, and one three-point escape, against Utah.</p>
  <div class="facts2">
   <div><b>73-50</b><span>First round, Hawai'i</span></div>
   <div><b>66-42</b><span>Second round, Michigan</span></div>
@@ -257,7 +257,7 @@ history:`<div class="band"><div class="wrap">
   </div>
   <div>
    <h3>How to watch</h3>
-   <p>Most games are on SEC Network, or on SECN+ through ESPN+. Vanderbilt and South Carolina are on ABC. Every game on the Schedule page has an add-to-calendar link.</p>
+   <p>Most games are on SEC Network, or on SECN+ through ESPN+. Vanderbilt and South Carolina are on ABC. Every upcoming game with a set time has an add-to-calendar link.</p>
    <h3 style="margin-top:20px">Follow along</h3>
    <p><a href="https://lsusports.net/sports/wbball">LSUsports.net</a>, <a href="https://www.tigerdroppings.com/lsu-womens-basketball/">TigerDroppings</a>, <a href="https://www.tigerrag.com/">Tiger Rag</a>, <a href="https://herhoopstats.com/">Her Hoop Stats</a>, <a href="https://barttorvik.com/ncaaw/team.php?team=LSU&amp;year=2027">Bart Torvik</a>.</p>
   </div>

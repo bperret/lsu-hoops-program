@@ -3,5 +3,6 @@
   "framework": null,
   "buildCommand": "node tools/build.js && node tools/check.js",
   "outputDirectory": "public",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false
 }

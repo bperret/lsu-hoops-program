@@ -1,6 +1,6 @@
 /* LSU Hoops Gameday Program: everything that changes lives in this file. The page (index.html) never needs editing for a new edition.
    Monday: follow MONDAY.md. Records are derived from G; write {REC} where a record must appear in text. */
-const VERSION="4.2.1";
+const VERSION="5.0";
 const UPDATED="Dec. 21, 2026";
 /* Weekly cadence: one edition every Monday after the AP poll. */
 const EDITION={label:"Week of Dec. 21",date:"2026-12-21",next:"2026-12-28",nextLabel:"Mon. Dec. 28",thru:"Dec. 18",statsThru:"Dec. 18",netThru:"Dec. 20",weekEnd:"2026-12-28T00:00:00-06:00"};
