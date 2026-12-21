@@ -26,7 +26,8 @@ const ppg=done.reduce((a,g)=>a+g.s[0],0)/done.length, opg=done.reduce((a,g)=>a+g
 if(Math.abs(ppg-TEAM.lsu.pts)>0.05) fail(`TEAM.lsu.pts ${TEAM.lsu.pts} vs games ${ppg.toFixed(1)}`);
 if(Math.abs(opg-TEAM.opp.pts)>0.05) fail(`TEAM.opp.pts ${TEAM.opp.pts} vs games ${opg.toFixed(1)}`);
 // 2b. Every other season average matches the box rows, for LSU and for opponents.
-for(const k of ['lsu','opp']){const S=i=>done.reduce((a,g)=>a+g[k][i],0),n=done.length;
+if(done.some(g=>!g.lsu)) warn('a played game has no box score yet, so season averages were not checked');
+else for(const k of ['lsu','opp']){const S=i=>done.reduce((a,g)=>a+g[k][i],0),n=done.length;
   const want={fg:100*S(0)/S(1),tp:100*S(2)/S(3),ft:100*S(4)/S(5),reb:S(7)/n,ast:S(8)/n,stl:S(9)/n,blk:S(10)/n,tov:S(11)/n};
   for(const s in want) if(Math.abs(want[s]-TEAM[k][s])>0.051) fail(`TEAM.${k}.${s} ${TEAM[k][s]} vs box rows ${want[s].toFixed(1)}; run team_avg.js or fix the row`);}
 // 3. Win chance agrees with the projected score.

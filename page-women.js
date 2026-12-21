@@ -224,7 +224,7 @@ history:`<div class="band"><div class="wrap">
 </div></div>
 <div class="band"><div class="wrap">
  <h2><i class="emo" aria-hidden="true">🏆</i>The 2023 title run</h2>
- <p class="lede">Year two under Mulkey. Six games in 17 days, and one three-point escape, against Utah.</p>
+ <p class="lede">Year two under Mulkey. Six games in 17 days, and one close call, 66-63 over Utah.</p>
  <div class="facts2">
   <div><b>73-50</b><span>First round, Hawai'i</span></div>
   <div><b>66-42</b><span>Second round, Michigan</span></div>

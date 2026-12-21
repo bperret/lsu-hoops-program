@@ -83,7 +83,7 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - New: the women's side, with its own link (`/women`) and the same pages as the men: record, polls, schedule, 14 box scores, scouting, roster, staff, stats, March odds, storylines, Rumor Mill and Lore.
 - New: Men and Women squares in the yellow banner. Men is the default.
 - New: Her Court, Kim Mulkey's page. Five original jackets on a rack, five chapters.
-- Men's writing moved out of `index.html` into `page-men.js`. The text is unchanged. On phones the banner no longer shows the TV channel (it made room for the squares), and Legend records no longer break onto two lines. Season grid tiles are easier to read, and schedule filters with no games are hidden.
+- Men's writing moved out of `index.html` into `page-men.js`. The text is unchanged. On phones the banner no longer shows the TV channel (it made room for the squares), and Legend records no longer break onto two lines. Season grid tiles are easier to read, and schedule filters with no games are hidden. The phone banner no longer flickers when scrolling stops near the top.
 - `check.js`, `features.py` and Vercel's build now cover both sides.
 
 ### 4.2.1 (Dec. 21, 2026)
