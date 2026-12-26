@@ -175,7 +175,7 @@ style:`<div class="band"><div class="wrap">
   </div>
  </div>
  <div class="hwp4">
-  <div class="card"><h3><i class="emo" aria-hidden="true">💪</i>Own the glass</h3><p>Share of missed shots LSU rebounds.</p><div class="meter"><span><b>Its own misses</b><b>46.0%</b></span><div class="bar"><i style="width:46%"></i></div></div><div class="meter"><span><b>Opponent misses</b><b>76.5%</b></span><div class="bar"><i style="width:76.5%"></i></div></div><p class="src" style="margin:0">Torvik, Dec. 21. The first number ranks 3rd nationally.</p></div>
+  <div class="card"><h3><i class="emo" aria-hidden="true">💪</i>Own the glass</h3><p>Share of missed shots LSU rebounds.</p><div class="meter"><span><b>Its own misses</b><b>46.0%</b></span><div class="bar"><i style="width:46%"></i></div></div><div class="meter"><span><b>Opponent misses</b><b>76.5%</b></span><div class="bar"><i style="width:76.5%"></i></div></div><p class="src" style="margin:0">Torvik, Dec. 26. The first number ranks 3rd nationally.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">🎯</i>Two point guards</h3><p style="margin:0">Jada Williams (5.8) and Mikaylah Williams (4.8) lead the team in assists. That lets the star play off the ball.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">🌊</i>Waves</h3><p style="margin:0">Nine Tigers play at least 12 minutes a game. Against UConn, Mikaylah Williams played all 40. Close games will test how short the bench gets.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">📐</i>The question</h3><p style="margin:0">Size. Four guards is fast, and it is small. Kentucky, Texas and South Carolina all come in February. Minaeva, at 6-5, is part of the answer.</p></div>
@@ -183,7 +183,7 @@ style:`<div class="band"><div class="wrap">
 </div></div>`,
 march:`<div class="band"><div class="wrap">
  <h2 id="h-tourney" tabindex="-1"><i class="emo" aria-hidden="true">🏆</i>On track to host in March</h2>
- <p class="lede">The latest bracket we found has LSU as a No. 2 seed. The top 16 seeds open at home, so the road would start at the PMAC.</p>
+ <p class="lede">ESPN's Charlie Creme has LSU as the top No. 2 seed. The top 16 seeds open at home, so the road would start at the PMAC.</p>
  <div class="odds" id="oddsCards"></div>
  <div class="cols" style="margin-top:28px">
   <div>
@@ -201,7 +201,7 @@ march:`<div class="band"><div class="wrap">
     <div><b>April 4: the final</b>LSU has played in one NCAA title game, in 2023, and won it.</div>
     <div><b>NET rankings</b><span id="netLine"></span></div>
    </div>
-   <div class="callout"><b>Why the seed matters</b>LSU was a No. 3 seed when it won the title in 2023. A No. 1 seed would likely need a win over South Carolina, Texas or Kentucky.</div>
+   <div class="callout"><b>Why the seed matters</b>LSU was a No. 3 seed when it won the title in 2023 and has not been a No. 1 under Mulkey. Creme says this team can compete for one.</div>
   </div>
  </div>
 </div></div>`,
@@ -235,7 +235,7 @@ history:`<div class="band"><div class="wrap">
  </div>
  <div class="cols" style="margin-top:24px">
   <div><h3>The Deaf Dome, too</h3><p>The women share the Pete Maravich Assembly Center with the men. It opened in 1972 and holds 13,215 for basketball. Its nickname, the Deaf Dome, comes from the noise.</p></div>
-  <div><h3>The one before Sunday</h3><p>In the 2007 Elite Eight, LSU beat No. 1 seed UConn to reach its fourth straight Final Four. The Tigers did not beat the Huskies again until Dec. 20, 2026.</p></div>
+  <div><h3>The one before Nashville</h3><p>In the 2007 Elite Eight, LSU beat No. 1 seed UConn to reach its fourth straight Final Four. The Tigers did not beat the Huskies again until Dec. 20, 2026.</p></div>
  </div>
 </div></div>
 <div class="band"><div class="wrap">
@@ -250,7 +250,7 @@ history:`<div class="band"><div class="wrap">
    <h3>The season</h3>
    <div class="timeline" style="margin-top:12px">
     <div><b>November and December</b>Non-conference games. The wins over NC State, North Carolina and UConn will still count in March.</div>
-    <div><b>Dec. 31 to Feb. 28</b>16 SEC games. Six are against teams ranked today.</div>
+    <div><b>Dec. 31 to Feb. 28</b>16 SEC games. Six are against teams in the Dec. 21 AP poll.</div>
     <div><b>March 3 to 7</b>SEC Tournament in Greenville, S.C.</div>
     <div><b>March 17 to April 4</b>NCAA Tournament.</div>
    </div>

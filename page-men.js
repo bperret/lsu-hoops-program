@@ -51,20 +51,20 @@ style:`<div class="band"><div class="wrap">
     </g>
    </svg><p class="cap">Niang (7) and Dent (3) trap the ball in the corner while the others jump the passing lanes.</p></div>
   <div class="hwpt">
-   <div class="card"><h3><i class="emo" aria-hidden="true">🛡️</i>The press</h3><p>LSU picks you up full court and traps. Saliou Niang plays the point of the press, the first defender the inbounder sees. Wade says Niang "makes the press work." Dent averages 2.4 steals a game.</p><p style="margin:0">Against Arizona State: 20 points off turnovers to ASU's 6. Against High Point: 19 turnovers turned into 36 points. Opponents shoot 39.9%. The cost: fouls, and easy looks when the press breaks.</p></div>
-   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Paint first</h3><p>Dent drives, draws help and kicks to Abdi Bashir or Skyy Clark for three. LSU makes 60.7% of its twos.</p><p style="margin:0">Swing factor: the three. Bashir shoots 44%. When the threes miss, the offense stalls: 7 of 27 against ULM. When they fall, it looks like High Point: 10 of 16 and 113 points.</p></div>
+   <div class="card"><h3><i class="emo" aria-hidden="true">🛡️</i>The press</h3><p>LSU picks you up full court and traps. Saliou Niang plays the point of the press, the first defender the inbounder sees. Wade says Niang "makes the press work." Dent averages 2.2 steals a game.</p><p style="margin:0">Against Arizona State: 20 points off turnovers to ASU's 6. Against High Point: 19 turnovers turned into 36 points. Opponents shoot 39.9%. The cost: fouls, and open threes when the press breaks. Louisiana made 12.</p></div>
+   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Paint first</h3><p>Dent drives, draws help and kicks to Abdi Bashir or Skyy Clark for three. LSU makes 61.6% of its twos.</p><p style="margin:0">Swing factor: the three. Bashir shoots 45%. When the threes miss, the offense stalls: 7 of 27 against ULM. When they fall, it looks like High Point: 10 of 16 and 113 points.</p></div>
   </div>
  </div>
  <div class="hwp4">
-  <div class="card"><h3><i class="emo" aria-hidden="true">📏</i>Defensive glass</h3><p>Wade's target: 70% of opponents' misses.</p><div class="meter"><span><b>vs La. Tech</b><b>62%</b></span><div class="bar"><i style="width:62%"></i><em style="left:70%"></em></div></div><div class="meter"><span><b>Season (Torvik)</b><b>68.4%</b></span><div class="bar"><i style="width:68.4%"></i><em style="left:70%"></em></div></div><p class="src" style="margin:0">Gold line: Wade's 70% target.</p></div>
+  <div class="card"><h3><i class="emo" aria-hidden="true">📏</i>Defensive glass</h3><p>Wade's target: 70% of opponents' misses.</p><div class="meter"><span><b>vs La. Tech</b><b>62%</b></span><div class="bar"><i style="width:62%"></i><em style="left:70%"></em></div></div><div class="meter"><span><b>Season (Torvik)</b><b>69.0%</b></span><div class="bar"><i style="width:69%"></i><em style="left:70%"></em></div></div><p class="src" style="margin:0">Gold line: Wade's 70% target.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">💪</i>Offensive glass</h3><p style="margin:0">LSU won second-chance points 19 to 7 against ULM. At Gonzaga, Ruzic and Dioubate had 13 offensive rebounds between them.</p></div>
-  <div class="card"><h3><i class="emo" aria-hidden="true">🐢</i>Slow starts</h3><p style="margin:0">Down 13 at Gonzaga, 12 to Arizona State, 14 to SMU. LSU won all three. Lately it has flipped: LSU led High Point by 10 within five minutes. Wade on the early escapes: "the way we're winning right now is not real sustainable."</p></div>
+  <div class="card"><h3><i class="emo" aria-hidden="true">🐢</i>Slow starts</h3><p style="margin:0">Down 13 at Gonzaga, 12 to Arizona State, 14 to SMU, and 8 at home to Louisiana. LSU won all four. Wade on the early escapes: "the way we're winning right now is not real sustainable."</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">🧊</i>Toughness</h3><p style="margin:0">Wade's word for the identity is mental dominance: "We got to be stone cold." Two overtime wins in two days backed it up.</p></div>
  </div>
 </div></div>`,
 march:`<div class="band"><div class="wrap">
- <h2 id="h-tourney" tabindex="-1"><i class="emo" aria-hidden="true">🏆</i>On track for March: a 1 to 3 seed</h2>
- <p class="lede">The latest brackets have LSU between a No. 1 and a No. 3 seed. The SEC slate decides whether it stays there.</p>
+ <h2 id="h-tourney" tabindex="-1"><i class="emo" aria-hidden="true">🏆</i>On track for March: a 1 to 4 seed</h2>
+ <p class="lede">The latest brackets have LSU between a No. 1 and a No. 4 seed. ESPN says No. 2. The SEC slate decides whether it stays there.</p>
  <div class="odds" id="oddsCards"></div>
  <div class="cols" style="margin-top:28px">
   <div>

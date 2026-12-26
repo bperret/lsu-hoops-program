@@ -1,29 +1,28 @@
 /* LSU Women's Hoops: everything that changes each week. Same shape as data.js (men). The page is index.html; fixed writing is in page-women.js.
    Monday: follow MONDAY.md. Records are derived from G; write {REC} (this season), {ALL} (Mulkey at LSU) or {CAREER} in text. */
-const VERSION="5.0";
-const UPDATED="Dec. 21, 2026";
-const EDITION={label:"Week of Dec. 21",date:"2026-12-21",next:"2026-12-28",nextLabel:"Mon. Dec. 28",thru:"Dec. 20",statsThru:"Dec. 20",netThru:"Dec. 20",weekEnd:"2026-12-28T00:00:00-06:00"};
-/* Coaches poll: Dec. 15. The next one comes out Dec. 22. */
-const RANK={ap:"No. 6",coach:"No. 6",asof:"AP poll, Dec. 21; Coaches poll, Dec. 15"};
+const VERSION="5.1";
+const UPDATED="Dec. 26, 2026";
+const EDITION={label:"Week of Dec. 28",date:"2026-12-28",next:"2027-01-04",nextLabel:"Mon. Jan. 4",thru:"Dec. 20",statsThru:"Dec. 20",netThru:"Dec. 23",weekEnd:"2027-01-04T00:00:00-06:00"};
+const RANK={ap:"No. 6",coach:"No. 6",asof:"AP poll, Dec. 21; Coaches poll, Dec. 22"};
 /* week, AP, Coaches (null = not found) */
-const POLLS=[["Pre","9","8"],["Nov. 9","9",null],["Nov. 16","9","7"],["Nov. 23","9","7"],["Nov. 30","7","6"],["Dec. 7","7","6"],["Dec. 14","7","6"],["Dec. 21","6",null]];
+const POLLS=[["Pre","9","8"],["Nov. 9","9",null],["Nov. 16","9","7"],["Nov. 23","9","7"],["Nov. 30","7","6"],["Dec. 7","7","6"],["Dec. 14","7","6"],["Dec. 21","6","6"]];
 const NEWS=[
-["Dec. 21","LSU is up one spot to No. 6 in the AP poll with 652 points. South Carolina is No. 1, Texas No. 3 and Kentucky No. 5. LSU plays all three in February."],
-["Dec. 21","LSU is No. 3 in the NET. It is 3-0 in Quad 1 games, all away from home: NC State, North Carolina and UConn."],
-["Dec. 20","LSU 83, No. 11 UConn 73 in Nashville. The Tigers never trail. Mikaylah Williams plays all 40 minutes and scores 27. It is LSU's second win ever over UConn."],
-["Dec. 15","LSU 79, Stonehill 30. ZaKiyah Johnson has 14 points and 11 rebounds."],
-["Dec. 15","LSU stays No. 6 in the Coaches poll. Kentucky moves up to No. 5 after winning at Louisville."],
-["Dec. 13","MiLaysia Fulwiley scores a career-high 36 on 13 of 17 shooting in a 94-49 win over Houston at the Toyota Center."]
+["Dec. 25", "LSU is unbeaten at Christmas for the fourth time in Mulkey's six seasons. It is the first of those teams with a win over a top-15 opponent."],
+["Dec. 24", "ESPN's Charlie Creme tells Tiger Rag Radio that LSU can compete for a No. 1 seed. He has the Tigers fifth overall."],
+["Dec. 23", "LSU is still No. 3 in the NET, behind Michigan and South Carolina. The Quad 1 record is 3-0."],
+["Dec. 22", "The U.S. Basketball Writers Association names Mikaylah Williams a National Player of the Week. She averaged 20 points against Stonehill and UConn."],
+["Dec. 22", "LSU stays No. 6 in the Coaches poll. That matches its AP rank."],
+["Dec. 20", "LSU 83, No. 11 UConn 73 in Nashville. Williams scores 27 and Fulwiley 24. It is LSU's second win ever over UConn."]
 ];
-/* Rumor Mill: same rules as the men's side. All six come from one thread, so check the date before reusing any. */
+/* Rumor Mill: same rules as the men's side. All come from one thread, so find a new one next week. */
 const TDU="https://www.tigerdroppings.com/lsu-womens-basketball/no-7-lsu-defeats-no-11-uconn-83-73-to-remain-undefeated/126180064/",TDS="TigerDroppings, UConn game thread, Dec. 20";
 const RUMORS=[
-{h:5,t:"Now do Dawn",c:"The loudest wish on the board: \"I wish she would actually win a game against Dawn at LSU.\"",src:TDS,u:TDU,r:"Fair. Mulkey has not beaten South Carolina as LSU's coach, and LSU has lost 19 straight in the series. The last win was Jan. 12, 2012. The next chance is Feb. 21 in Columbia."},
-{h:5,t:"\"Thumping UConn always feels right\"",c:"The most upvoted reply of the night. Nobody argued.",src:TDS,u:TDU,r:"It does not happen often. This is LSU's second win over UConn. The first was in the 2007 Elite Eight."},
-{h:4,t:"The schedule is too soft",c:"One poster wrote of \"much concern regarding the teams strength of schedule.\" Beating UConn calmed some of it.",src:TDS,u:TDU,r:"Both sides have a point. Nine of the 14 wins are Quad 4 games. LSU is also 3-0 in Quad 1, and the NET has it third."},
-{h:4,t:"The real test is February",c:"A fan did the math: Vanderbilt is the only ranked SEC team in January. The other five come in February.",src:TDS,u:TDU,r:"True by today's poll: Ole Miss (21), at Kentucky (5), Texas (3), at South Carolina (1) and Oklahoma (22), all in 28 days."},
-{h:3,t:"Kim and Geno are even",c:"A fan points out that Mulkey is now 5-5 against Geno Auriemma, and calls it impressive.",src:TDS,u:TDU,r:"The count is right. It covers her years at Baylor and LSU."},
-{h:3,t:"Size is still the question",c:"On why South Carolina keeps winning: \"Dawn's teams have had a size advantage against LSU.\"",src:TDS,u:TDU,r:"LSU added height. Anna Minaeva is 6-5, and the Tigers average 49.1 rebounds a game. South Carolina will be the first real measure."}
+{h:5,t:"Now do Dawn",c:"Still the loudest wish on the board: \"I wish she would actually win a game against Dawn at LSU.\"",src:TDS,u:TDU,r:"LSU has lost 19 straight to South Carolina. The next try is Feb. 21 in Columbia, and our numbers give LSU a 32% chance."},
+{h:4,t:"The real test is February",c:"The fan who counted ranked opponents found only one in January: Vanderbilt.",src:TDS,u:TDU,r:"Still true in the Dec. 21 poll. Vanderbilt comes to the PMAC on Jan. 3. The other five ranked SEC games all fall in February."},
+{h:4,t:"Why was UConn ranked 11th?",c:"One fan could not follow the voters: \"Why was UConn ranked 11th at 9-4? Crazy.\" The reply was three words: strength of schedule.",src:TDS,u:TDU,r:"The NET agrees with the reply. UConn is 6th at 10-5 because it has played ten Quad 1 games. LSU has played three."},
+{h:4,t:"Credit to the role players",c:"A poster singled out Grace Knox and ZaKiyah Johnson, who \"play their roles for this team so well.\" The catch: Johnson has to stay out of foul trouble.",src:TDS,u:TDU,r:"Fair. Knox leads the team with 7.8 rebounds. Johnson is third in scoring at 14.8, and both had 11 points and 8 rebounds against UConn."},
+{h:3,t:"The doubters are coming around",c:"\"Coach looks like she has formed them into a good team,\" wrote a fan who had worried about the schedule.",src:TDS,u:TDU,r:"The numbers were there first. LSU leads the country in scoring, field goal percentage, steals and rebound margin."},
+{h:2,t:"Go easy on Geno",c:"Some fans took shots at UConn's coach. Another stepped in: \"Our coach has great respect for him.\"",src:TDS,u:TDU,r:"They know each other well by now. Mulkey and Auriemma are 5-5 against each other."}
 ];
 /* Weekly scouting. Only sourced numbers. */
 const SCOUT=[
@@ -38,8 +37,34 @@ const SCOUT=[
   {n:"14",name:"Arene Iyekekpolor",pos:"F",cl:"Sr.",from:"6-0 · Edmonton",line:"5.3 pts",st:[["Rebounds","3.4"]],note:"The other half of the front line."}
  ],
  bench:"No. 5 Jazlyn Johnson (G, 6-1): 42.1% from three. No. 1 Fatime Seck: 47.1% from three.",
- keys:["The last game before the SEC opener at Auburn on New Year's Eve.","Turnovers. Alcorn State gives the ball away 19.7 times a game. LSU forces 24.9.","A shared opponent: Ole Miss beat Alcorn State 80-38. LSU hosts Ole Miss on Feb. 1."],
- src:"ESPN stats, roster and schedule (10 games); Torvik ratings (Dec. 21)"}
+ keys:["LSU's first game in a week, and the last before the SEC.","Minutes for the bench. ESPN's Charlie Creme calls depth the thing to watch with this team.","Last season LSU won this game 112-49."],
+ src:"ESPN stats, roster and schedule (10 games); Torvik ratings (Dec. 21); Tiger Rag, Dec. 24"},
+{o:"Auburn",rec:"10-4",conf:"SEC",coach:"Larry Vickers",c1:"#0C2340",c2:"#E87722",
+ team:[["Points per game","66.9"],["Turnovers per game","17.7"],["Steals per game","9.4"],["Torvik rank","No. 64"],["Torvik-based projection","LSU 83-62"],["LSU win chance","96%"]],
+ lineupLabel:"Players to know",
+ players:[
+  {n:"2",name:"Ja'Mia Harris",pos:"G",cl:"Grad.",from:"5-11 · Dallas",line:"9.4 pts",st:[["Assists","2.6"],["Steals","2.0"],["3P%","26.4"],["FT%","80.0"]],note:"The leading scorer on a team that shares it. Nine Tigers average between 3.5 and 9.4 points."},
+  {n:"9",name:"Jessica Peterson",pos:"F",cl:"Grad.",from:"6-2 · Rancho Cucamonga, Calif.",line:"9.3 pts",st:[["Rebounds","8.4"],["FG%","47.7"],["FT%","65.1"]],note:"The top rebounder by a wide margin. Knox's matchup."},
+  {n:"4",name:"Kaitlyn Duhon",pos:"G",cl:"Grad.",from:"5-10 · Houston",line:"8.9 pts",st:[["Rebounds","2.9"],["Steals","1.8"],["FG%","48.2"]],note:"Has played 12 of 14 games. Scores inside the arc."},
+  {n:"7",name:"Danielle Osho",pos:"F",cl:"So.",from:"6-1 · Dacula, Ga.",line:"8.6 pts",st:[["Rebounds","4.7"],["3P%","39.3"],["FT%","81.0"]],note:"Transferred from Miami. The forward who can shoot."},
+  {n:"3",name:"Phoenix Stotijn",pos:"G",cl:"Jr.",from:"5-9 · Amsterdam",line:"6.9 pts",st:[["Assists","2.3"],["FG%","39.5"],["3P%","27.3"]],note:"Came from Indiana."}
+ ],
+ bench:"No. 10 Sania Richardson (G, 5-5): 3.1 assists, the most on the team, and 40.0% from three. No. 35 Quanirah Montague (F, 6-5): 4.8 rebounds and 1.8 steals.",
+ keys:["The SEC opener, on the road, on New Year's Eve.","Auburn is wobbling. It lost its last two, to South Florida by 10 and to Tulsa by 24.","It can still bite. Auburn beat Stanford 69-62 on Dec. 2 and forced 26 turnovers."],
+ src:"ESPN stats (14 games); Auburn Athletics roster and recap; Tulsa Athletics recap, Dec. 21; Torvik ratings (Dec. 26)"},
+{o:"Vanderbilt",rec:"12-2",conf:"SEC",coach:"Shea Ralph",c1:"#1C1C1C",c2:"#CFAE70",
+ team:[["Points per game","89.0"],["Steals per game","14.5"],["AP rank","No. 13"],["Torvik rank","No. 17"],["Torvik-based projection","LSU 87-71"],["LSU win chance","91%"]],
+ lineupLabel:"Players to know",
+ players:[
+  {n:"1",name:"Mikayla Blakes",pos:"G",cl:"Jr.",from:"5-8 · Somerset, N.J.",line:"21.4 pts",st:[["Rebounds","6.4"],["Assists","4.8"],["Steals","3.3"],["3P%","27.5"],["FT%","92.9"]],note:"One of the best scorers in the country. Had 35 against Tennessee State on Dec. 21."},
+  {n:"33",name:"Mia Woolfolk",pos:"F",cl:"Jr.",from:"6-3 · Midlothian, Va.",line:"18.9 pts",st:[["Rebounds","5.4"],["FG%","67.7"],["FT%","79.7"]],note:"Makes two of every three shots, all of them inside the arc."},
+  {n:"3",name:"Aubrey Galvan",pos:"G",cl:"So.",from:"5-6 · Deerfield, Ill.",line:"12.3 pts",st:[["Assists","6.4"],["Steals","2.1"],["3P%","39.4"]],note:"The passer, and their best three-point shooter among the regulars."},
+  {n:"0",name:"Olivia Jones",pos:"G",cl:"Fr.",from:"5-11 · Brookville, N.Y.",line:"9.8 pts",st:[["Steals","1.7"],["3P%","34.8"]],note:"Scored a career-high 24 against Belmont on Dec. 18."},
+  {n:"14",name:"Aiyana Mitchell",pos:"F",cl:"Sr.",from:"6-4 · Colorado Springs",line:"7.4 pts",st:[["Rebounds","6.6"],["Blocks","1.4"],["FG%","61.3"]],note:"The top rebounder and the size in the middle."}
+ ],
+ bench:"No. 5 Jhai Johnson (F, 6-4): 5.9 rebounds and 1.4 blocks. No. 15 Vernell Atamah (G, 6-0) came from Northwestern State.",
+ keys:["A noon game on ABC, and the only ranked SEC opponent before February.","Two teams that live on steals: LSU takes 16.0 a game and Vanderbilt 14.5.","Vanderbilt's two losses came against Iowa and Notre Dame. It has no Quad 1 win yet."],
+ src:"ESPN stats (14 games) and roster; Vanderbilt Hustler and Vanderbilt Athletics recaps; NCAA NET (Dec. 23); Torvik ratings (Dec. 26)"}
 ];
 /* Games. Box rows from ESPN: FG,FGA,3P,3PA,FT,FTA,ORB,TRB,AST,STL,BLK,TOV,PF. Upcoming: wp and pj from tools/torvik_odds_women.py. */
 const G=[
@@ -58,43 +83,45 @@ const G=[
 {d:"Tue. Dec. 15",o:"Stonehill",l:"H",tv:"SECN+",s:[79,30],lsu:[30,59,9,21,10,16,15,45,16,15,4,12,12],opp:[12,49,4,17,2,8,10,28,9,5,1,21,13],top:["ZaKiyah Johnson: 14 points, 11 rebounds","MiLaysia Fulwiley: 14 points, 4 of 6 from three, 5 steals","Mikaylah Williams: 13 points, 6 assists","Grace Knox: 11 points, 10 rebounds","Jada Williams: 10 points"],rec:"A Tuesday morning game five days before UConn. Five Tigers scored in double figures."},
 {d:"Sun. Dec. 20",o:"vs No. 11 UConn",l:"N",tv:"ABC",n:"Bridgestone Arena, Nashville",big:1,s:[83,73],lsu:[30,66,4,14,19,26,17,44,8,12,3,15,17],opp:[25,62,4,22,19,20,11,35,9,12,0,16,25],top:["Mikaylah Williams: 27 points, 4 rebounds, 4 assists in all 40 minutes","MiLaysia Fulwiley: 24 points, 6 rebounds, 4 steals","Grace Knox: 11 points, 8 rebounds","ZaKiyah Johnson: 11 points, 8 rebounds"],rec:"LSU led 29-22 after a quarter and 47-39 at the half, and never trailed. UConn got within two in the fourth. LSU answered with a 12-4 run, then closed on a 7-1 run after UConn cut it to four with 1:11 left. Sarah Strong had 17 points and 9 rebounds and fouled out. Mulkey: \"The great ones do great things, and Mikaylah is one of the great ones.\""},
 {d:"Sun. Dec. 27",t:"2026-12-27T14:00:00-06:00",o:"Alcorn State",l:"H",tv:"SECN+",wp:99,pj:[103,44]},
-{d:"Thu. Dec. 31",t:"2026-12-31T18:00:00-06:00",o:"at Auburn",l:"A",tv:"SECN+",sec:1,n:"SEC opener",wp:95,pj:[81,61]},
-{d:"Sun. Jan. 3",t:"2027-01-03T12:00:00-06:00",o:"Vanderbilt",l:"H",tv:"ABC",sec:1,big:1,wp:91,pj:[86,70]},
-{d:"Thu. Jan. 7",t:"2027-01-07T20:00:00-06:00",o:"Texas A&M",l:"H",tv:"SEC Network",sec:1,wp:99,pj:[87,55]},
-{d:"Sun. Jan. 10",t:"2027-01-10T13:00:00-06:00",o:"at Florida",l:"A",tv:"SEC Network",sec:1,wp:96,pj:[86,65]},
-{d:"Thu. Jan. 14",t:"2027-01-14T19:00:00-06:00",o:"Mississippi State",l:"H",tv:"SECN+",sec:1,wp:98,pj:[93,70]},
+{d:"Thu. Dec. 31",t:"2026-12-31T18:00:00-06:00",o:"at Auburn",l:"A",tv:"SECN+",sec:1,n:"SEC opener",wp:96,pj:[83,62]},
+{d:"Sun. Jan. 3",t:"2027-01-03T12:00:00-06:00",o:"Vanderbilt",l:"H",tv:"ABC",sec:1,big:1,wp:91,pj:[87,71]},
+{d:"Thu. Jan. 7",t:"2027-01-07T20:00:00-06:00",o:"Texas A&M",l:"H",tv:"SEC Network",sec:1,wp:99,pj:[88,56]},
+{d:"Sun. Jan. 10",t:"2027-01-10T13:00:00-06:00",o:"at Florida",l:"A",tv:"SEC Network",sec:1,wp:95,pj:[86,66]},
+{d:"Thu. Jan. 14",t:"2027-01-14T19:00:00-06:00",o:"Mississippi State",l:"H",tv:"SECN+",sec:1,wp:98,pj:[94,70]},
 {d:"Sun. Jan. 17",t:"2027-01-17T13:00:00-06:00",o:"at Arkansas",l:"A",tv:"SEC Network",sec:1,wp:99,pj:[103,72]},
-{d:"Thu. Jan. 21",t:"2027-01-21T18:00:00-06:00",o:"at Alabama",l:"A",tv:"SECN+",sec:1,wp:95,pj:[90,70]},
-{d:"Thu. Jan. 28",t:"2027-01-28T19:00:00-06:00",o:"Auburn",l:"H",tv:"SECN+",sec:1,wp:98,pj:[84,58]},
-{d:"Mon. Feb. 1",t:"2027-02-01T19:00:00-06:00",o:"Ole Miss",l:"H",tv:"ESPN2",sec:1,wp:97,pj:[85,63]},
-{d:"Thu. Feb. 4",t:"2027-02-04T19:00:00-06:00",o:"at Kentucky",l:"A",tv:"ESPN2",sec:1,big:1,wp:63,pj:[74,70]},
-{d:"Sun. Feb. 7",t:"2027-02-07T13:00:00-06:00",o:"at Missouri",l:"A",tv:"SEC Network",sec:1,wp:99,pj:[96,69]},
+{d:"Thu. Jan. 21",t:"2027-01-21T18:00:00-06:00",o:"at Alabama",l:"A",tv:"SECN+",sec:1,wp:95,pj:[90,71]},
+{d:"Thu. Jan. 28",t:"2027-01-28T19:00:00-06:00",o:"Auburn",l:"H",tv:"SECN+",sec:1,wp:99,pj:[86,58]},
+{d:"Mon. Feb. 1",t:"2027-02-01T19:00:00-06:00",o:"Ole Miss",l:"H",tv:"ESPN2",sec:1,wp:97,pj:[86,64]},
+{d:"Thu. Feb. 4",t:"2027-02-04T19:00:00-06:00",o:"at Kentucky",l:"A",tv:"ESPN2",sec:1,big:1,wp:63,pj:[75,71]},
+{d:"Sun. Feb. 7",t:"2027-02-07T13:00:00-06:00",o:"at Missouri",l:"A",tv:"SEC Network",sec:1,wp:99,pj:[97,70]},
 {d:"Thu. Feb. 11",t:"2027-02-11T18:00:00-06:00",o:"Texas",l:"H",tv:"ESPN",sec:1,big:1,wp:67,pj:[79,74]},
-{d:"Sun. Feb. 14",t:"2027-02-14T14:00:00-06:00",o:"Georgia",l:"H",tv:"SECN+",sec:1,wp:98,pj:[82,57]},
-{d:"Sun. Feb. 21",t:"2027-02-21T14:00:00-06:00",o:"at South Carolina",l:"A",tv:"ABC",sec:1,big:1,wp:32,pj:[77,83]},
-{d:"Thu. Feb. 25",t:"2027-02-25T17:00:00-06:00",o:"at Tennessee",l:"A",tv:"ESPN",sec:1,big:1,wp:86,pj:[96,83]},
-{d:"Sun. Feb. 28",t:"2027-02-28T13:00:00-06:00",o:"Oklahoma",l:"H",tv:"ESPN2",sec:1,n:"Regular-season finale",big:1,wp:94,pj:[93,75]},
+{d:"Sun. Feb. 14",t:"2027-02-14T14:00:00-06:00",o:"Georgia",l:"H",tv:"SECN+",sec:1,wp:98,pj:[83,58]},
+{d:"Sun. Feb. 21",t:"2027-02-21T14:00:00-06:00",o:"at South Carolina",l:"A",tv:"ABC",sec:1,big:1,wp:32,pj:[78,84]},
+{d:"Thu. Feb. 25",t:"2027-02-25T17:00:00-06:00",o:"at Tennessee",l:"A",tv:"ESPN",sec:1,big:1,wp:86,pj:[97,84]},
+{d:"Sun. Feb. 28",t:"2027-02-28T13:00:00-06:00",o:"Oklahoma",l:"H",tv:"ESPN2",sec:1,n:"Regular-season finale",big:1,wp:94,pj:[94,75]},
 {d:"Mar. 3-7",t:"",o:"SEC Tournament",l:"N",tv:"",n:"Bon Secours Wellness Arena, Greenville, S.C.",big:1}
 ];
 /* This week's writing. */
 const COPY={
-cover:{title:"UConn never led",deck:"{REC} and No. 6 in the country. LSU beat No. 11 UConn 83-73 on Sunday in Nashville behind 27 points from Mikaylah Williams. Alcorn State visits this Sunday, and SEC play starts on New Year's Eve.",
+cover:{title:"Perfect at Christmas",deck:"{REC} and No. 6 in both polls. Alcorn State visits on Dec. 27. Then the real season starts: at Auburn on New Year's Eve, and No. 13 Vanderbilt in Baton Rouge on Jan. 3.",
  cards:[
- {e:"🏀",t:"Who to watch",p:"Mikaylah Williams. She played all 40 minutes against UConn. She leads the team with 21.2 points a game and makes 48.5% of her threes.",href:"#roster",link:"Full roster"},
- {e:"📈",t:"How good are we?",p:"Third in the NET and third in Torvik's ratings, with the No. 1 defense in the country. LSU wins by 51 points on average.",href:"#stats",link:"The numbers"},
- {e:"👑",t:"Meet the coach",p:"Six NCAA titles and a closet full of sequins. Pick a jacket and Kim Mulkey's story opens.",href:"#court",link:"Her Court"}]},
-story:`<h3 style="margin-top:20px">Second win ever over UConn</h3>
-<p>LSU led 29-22 after one quarter and 47-39 at the half. UConn got within 60-58 with 7:27 left. LSU scored 12 of the next 16 points. With 1:11 to go it was a four-point game again, and LSU closed 7-1.</p>
-<p>Williams had 27 and never sat down. Fulwiley had 24 points, 6 rebounds and 4 steals. Sarah Strong, UConn's star, had 17 points and 9 rebounds before she fouled out. "We had a lot of poise," Williams said.</p>
-<div class="callout"><b>The last time</b>LSU's only other win over UConn came in the 2007 Elite Eight. The acting head coach that night was Bob Starkey. He is Mulkey's associate head coach now.</div>
-<h3>From sixth woman to top billing</h3>
-<p>MiLaysia Fulwiley was SEC Sixth Woman of the Year in 2025 at South Carolina and again in 2026 at LSU. This year she plays starter's minutes. She is averaging 18.1 points, 3.9 steals and 2.1 blocks. Against Houston she scored 36, a career high.</p>
-<h3>The soft part is over</h3>
-<p>Nine of the 14 wins grade as Quad 4 games, the easiest kind. LSU won its seven opening home games by an average of 69 points. The harder ones went well too: NC State by 22, North Carolina by 18 on the road, UConn by 10.</p>
-<h3>Circle February</h3>
-<p>By today's poll, five of LSU's six ranked SEC games come in February: Ole Miss, at Kentucky, Texas, at South Carolina and Oklahoma. South Carolina is the one game left where our numbers make LSU the underdog, at 32%. LSU has lost 19 straight to the Gamecocks.</p>
-<h3>Sharing the ball</h3>
-<p>Seven Tigers average more than 7 points. Mulkey's line after the UConn win: "We will share the wealth."</p>`,
+ {e:"🏀",t:"Who to watch",p:"MiLaysia Fulwiley. She leads the team in steals (3.9) and blocks (2.1), and she is 5-9. On Jan. 3 she shares the floor with Vanderbilt's Mikayla Blakes, who scores 21.4 a game.",href:"#roster",link:"Full roster"},
+ {e:"📈",t:"How good are we?",p:"First in the country in scoring and second in points allowed. ESPN's Charlie Creme ranks LSU fifth overall, one spot short of a No. 1 seed.",href:"#stats",link:"The numbers"},
+ {e:"🗓️",t:"What comes next",p:"Sixteen SEC games, six of them against ranked teams. Our numbers favor LSU in all but one: at South Carolina on Feb. 21.",href:"#schedule",link:"Full schedule"}]},
+story:`<h3 style="margin-top:20px">Unbeaten, and not satisfied</h3>
+<p>This is the fourth time in six seasons that Kim Mulkey's LSU team has reached Christmas without a loss. It is the first time one of them had already beaten a top-15 team. LSU beat two ranked teams before the holiday, North Carolina and UConn. That is a first under Mulkey too.</p>
+<p>She liked the UConn win for what it asked of her players. "You learn things in those moments when it's tough," she said. She also reminded everyone that "there are more important games on our schedule."</p>
+<div class="callout"><b>Eleven left</b>Only 11 unbeaten teams remained in Division I at Christmas. Four are in the SEC: LSU, South Carolina, Texas and Kentucky. LSU plays the other three in February.</div>
+<h3>A No. 1 seed is in reach</h3>
+<p>LSU has not been a No. 1 seed under Mulkey. It won the 2023 title as a No. 3. ESPN's Charlie Creme has the Tigers fifth overall and told Tiger Rag Radio they are "on equal ground" with Michigan, USC and Texas. He thinks LSU could lose at South Carolina and probably still get there.</p>
+<h3>Player of the Week</h3>
+<p>Mikaylah Williams earned the national honor from the basketball writers on Dec. 22, one of six players named. She has scored 20 or more in nine of 14 games, and she makes 57.5% of her shots.</p>
+<h3>New Year's Eve at Auburn</h3>
+<p>Auburn is 10-4 and just lost two straight in Cherokee, N.C., the second one by 24 to Tulsa. It also turns the ball over 17.7 times a game, which is a bad habit to bring to LSU. The two teams meet again in Baton Rouge on Jan. 28.</p>
+<h3>Then Vanderbilt</h3>
+<p>No. 13 Vanderbilt comes to the PMAC at noon on Jan. 3, on ABC. The Commodores score 89 a game behind Mikayla Blakes and Mia Woolfolk. They lost to the two best teams they have played, Iowa and Notre Dame.</p>
+<h3>The one worry: depth</h3>
+<p>Creme's concern is how many players Mulkey will trust. South Carolina and Texas can go deep. Against UConn, Williams played all 40 minutes.</p>`,
 timeline:[
 ["March 27","A Sweet 16 loss to Duke ends a 29-6 season. Fulwiley scores 28. LSU had led the nation at 95 points a game."],
 ["April 2026","The staff changes. Fitzroy Anthony comes from Miami on April 6, and Murriel Page follows on April 25."],
@@ -106,20 +133,20 @@ timeline:[
 ["Dec. 2","The first ranked win: 84-66 at No. 24 North Carolina."],
 ["Dec. 13","Fulwiley scores 36 at the Toyota Center."],
 ["Dec. 20","LSU beats No. 11 UConn 83-73 in Nashville."]],
-rumorLede:"What TigerDroppings was saying after the UConn win. <b>None of this is verified.</b> Ranked by heat, with a reality check under each. Chatter, not news.",
-statsLede:"LSU scores 98.8 points a game and allows 47.5. Torvik ranks the defense first in the country and the offense fourth."
+rumorLede:"The women's board went quiet for Christmas, so these are the last takes from the UConn thread. Two carry over from last week. <b>None of this is verified.</b> Ranked by heat, with a reality check under each. Chatter, not news.",
+statsLede:"LSU scores 98.8 points a game and allows 47.5. Torvik ranks the defense first in the country and the offense fifth."
 };
 const INSIGHTS=[
-["Nobody can score on them","Opponents make 31.4% of their two-point shots, the lowest rate in the country. They turn it over on 31.5% of possessions. LSU averages 16 steals and 5.9 blocks."],
-["Few threes, but good ones","LSU ranks 351st in how often it shoots threes and 2nd in how well it shoots them, at 41.2%. Five regulars are at 41% or better: Jada Williams, Knox, Lampley, Mikaylah Williams and Johnson."],
-["The one soft spot","Free throws. LSU makes 73.3%, 101st in the country. Against UConn it went 19 of 26. That matters more in a close SEC game than in a 60-point win."]];
-const ADVNOTE="NET and quadrant records are the NCAA's own, through Dec. 20. Torvik's numbers are from Dec. 21. Opponents rebound 23.5% of their misses, so LSU grabs about 76%.";
+["Winning every extra chance","LSU outrebounds teams by 19.9 a game, the best margin in the country, and takes 16 steals. Opponents turn it over on 31.5% of possessions."],
+["Nobody shoots it better","LSU makes 53.3% of its shots, first in Division I, and 41.2% of its threes, second. Opponents make 27.9%, the lowest rate in the country."],
+["Nothing in the middle","The NET sorts LSU's wins into three Quad 1, two Quad 3 and nine Quad 4 games. There is no Quad 2. The SEC will fill that gap."]];
+const ADVNOTE="NET and quadrant records are the NCAA's own, through Dec. 23. Torvik's numbers are from Dec. 26. Opponents rebound 23.5% of their misses, so LSU grabs about 76%.";
 
 /* Players: per-game stats from ESPN through Dec. 20 (g,min,pts,reb,ast,stl,blk,tov,fg,3p,ft) */
 const P=[
 {n:"12",name:"Mikaylah Williams",pos:"G",ht:"6-0",cl:"Senior",from:"Bossier City, La.",prev:"",role:"Star",rot:1,st:[14,31.1,21.2,5.1,4.8,2.8,.4,2.0,.575,.485,.811],
 bg:["Won the Morgan Wooten National Player of the Year award and a state title at Parkway High in 2023.","SEC Freshman of the Year in 2024. First Team All-SEC in 2025 and 2026.","Three-time MVP of the FIBA 3x3 Under-18 World Cup, 2021 to 2023.","Has more than 1,500 points at LSU."],
-hl:["Leads the team in scoring at 21.2 a game.","Vs No. 11 UConn: 27 points in all 40 minutes.","At No. 24 North Carolina: 30 points and 10 rebounds.","Vs NC State: 27 points on 11 of 14 shooting, 5 steals.","Vs Belmont: 20 points, 10 assists."],watch:"Her pull-up. She is making 57.5% of her shots and 48.5% of her threes."},
+hl:["USBWA National Player of the Week on Dec. 22.","Leads the team in scoring at 21.2 a game.","Vs No. 11 UConn: 27 points in all 40 minutes. Nine games of 20 or more.","At No. 24 North Carolina: 30 points and 10 rebounds.","Vs NC State: 27 points on 11 of 14 shooting, 5 steals.","Vs Belmont: 20 points, 10 assists."],watch:"Her pull-up. She is making 57.5% of her shots and 48.5% of her threes."},
 {n:"23",name:"MiLaysia Fulwiley",pos:"G",ht:"5-9",cl:"Senior",from:"Columbia, S.C.",prev:"South Carolina",role:"Showstopper",rot:1,st:[12,26.3,18.1,4.0,3.4,3.9,2.1,1.7,.533,.386,.868],
 bg:["Goes by Lay. Played two seasons at South Carolina and won the 2024 national title there.","SEC Sixth Woman of the Year in 2025 with the Gamecocks and in 2026 with LSU.","Led LSU with 511 points last season. Her 99 steals were the third most in an LSU season.","Once scored 47 points with 12 threes in a high school game."],
 hl:["Vs Houston: career-high 36 points on 13 of 17 shooting, 7 steals, 3 blocks.","Vs No. 11 UConn: 24 points, 6 rebounds, 4 steals.","Vs NC State: 15 points, 8 rebounds, 5 steals and 5 blocks.","Leads the team in steals (3.9) and blocks (2.1). She is 5-9."],watch:"Her hands on defense. Mulkey says she harasses the ball as well as any player she has coached."},
@@ -160,7 +187,7 @@ const STAFF=[
  path:[["1984-87","West Virginia State, men's assistant"],["1988-89","Marshall, assistant"],["1990-96","LSU men, assistant under Dale Brown"],["1998-2011","LSU women, assistant, acting head coach, then associate head coach"],["2011-12","UCF, assistant"],["2012-21","Texas A&M, assistant"],["2021-22","Auburn, associate head coach"],["April 2022","LSU, associate head coach"]],
  bg:["Has worked for four Hall of Fame coaches in the women's game: Sue Gunter, Van Chancellor, Gary Blair and Mulkey.","His Texas A&M teams won the 2013 SEC Tournament and the 2021 SEC regular-season title.","Known for his defensive work and scouting reports. In the 2023 title run, he coached the post players."],
  lsu:["Has coached both LSU teams.","He and Mulkey's group won the program's first title in his first season back."],
- dyk:"Until Sunday, LSU had one win over UConn: the 2007 Elite Eight. Starkey was the acting head coach that night too.",url:"https://lsusports.net/sports/wbball/roster/coach/bob-starkey/"},
+ dyk:"Until Dec. 20, 2026, LSU had one win over UConn: the 2007 Elite Eight. Starkey was the acting head coach that night too.",url:"https://lsusports.net/sports/wbball/roster/coach/bob-starkey/"},
 {id:"augustus",grp:"coach",em:"📋",name:"Seimone Augustus",role:"Assistant Coach",ini:"SA",line:"LSU legend. No. 33 hangs in the rafters.",
  facts:[["Hometown","Baton Rouge, La."],["Played","LSU, 2002-06"],["WNBA","No. 1 pick, 2006"],["Joined staff","May 2024"]],
  big:[["2,702","LSU points, second all-time"],["3","Olympic gold medals"],["4","WNBA titles with Minnesota"],["3","Straight Final Fours as a player"]],
@@ -191,12 +218,12 @@ const TEAM={lsu:{pts:98.8,fg:53.3,tp:41.2,ft:73.3,reb:49.1,ast:20.4,stl:16.0,blk
 /* ESPN season totals, a second source to check the box rows against: FG,FGA,3P,FT,FTA,ORB,TRB,AST,STL,BLK,TOV */
 const TOTALS=[523,981,96,241,329,228,687,286,224,83,198];
 const KP=[["NET rank","No. 3",""],["Quad 1","3-0",""],["Quad 2","0-0",""],["Quad 3","2-0",""],["Quad 4","9-0",""],["Home / road / neutral","8-0 / 2-0 / 4-0",""]];
-const TR=[["T-Rank","No. 3",""],["Adjusted offense","118.7","4"],["Adjusted defense","72.3","1"],["Effective FG%","58.2","3"],["Opponent eFG%","33.7","2"],["Turnover rate","17.9","19"],["Turnovers forced","31.5","11"],["Offensive rebound %","46.0","3"],["Opp. offensive rebound %","23.5","11"],["Free throw rate","33.5","69"],["2-point %","57.1","11"],["Opponent 2-point %","31.4","1"],["3-point %","41.2","2"],["Opponent 3-point %","24.1","10"],["Wins Above Bubble","+3.7","7"]];
+const TR=[["T-Rank","No. 3",""],["Adjusted offense","118.7","5"],["Adjusted defense","72.4","1"],["Effective FG%","58.2","3"],["Opponent eFG%","33.7","2"],["Turnover rate","17.9","19"],["Turnovers forced","31.5","10"],["Offensive rebound %","46.0","3"],["Opp. offensive rebound %","23.5","9"],["Free throw rate","33.5","69"],["2-point %","57.1","10"],["Opponent 2-point %","31.4","1"],["3-point %","41.2","2"],["Opponent 3-point %","24.1","10"],["Wins Above Bubble","+3.7","7"]];
 /* No public model gives a percentage for the women's field, so the page shows a projected seed. */
 const MAKE=[];
-const SEED={h:"Projected seed",f:"No. 2",d:"Dec. 11",s:"Her Hoop Stats bracket, Dec. 11, before the UConn win. Philadelphia 2 region."};
-const ODDS=[{h:"Projected record",v:null,f:"29-2",s:"Torvik, Dec. 21 (29.1 wins on average, 14-2 in the SEC)."},{h:"Win the title",v:7.7,f:"+1200",s:"DraftKings, on ESPN's futures page, seen Dec. 21. About a 7.7% implied chance."}];
-const PROJ=[["Her Hoop Stats","No. 2 seed","Dec. 11"],["Torvik","29-2, 14-2 SEC","Dec. 21"],["NCAA NET","No. 3 (Quad 1: 3-0)","Dec. 20"],["SEC media poll","3rd in the SEC","Preseason"]];
+const SEED={h:"Projected seed",f:"No. 2",d:"Dec. 24",s:"ESPN's Charlie Creme has LSU fifth overall, the top No. 2 seed. Her Hoop Stats also had LSU as a No. 2 on Dec. 11."};
+const ODDS=[{h:"Projected record",v:null,f:"29-2",s:"Torvik, Dec. 26 (29.1 wins on average, 14-2 in the SEC)."},{h:"Win the title",v:7.7,f:"+1200",s:"DraftKings, on ESPN's futures page, seen Dec. 21. About a 7.7% implied chance."}];
+const PROJ=[["ESPN, Charlie Creme","No. 2 seed, 5th overall","Dec. 24"],["Her Hoop Stats","No. 2 seed","Dec. 11"],["Torvik","29-2, 14-2 SEC","Dec. 26"],["NCAA NET","No. 3 (Quad 1: 3-0)","Dec. 23"],["SEC media poll","3rd in the SEC","Preseason"]];
 const TITLE=[["DraftKings","+1200","Dec. 21"],["Sportsbook Review","+2000","Dec. 16"],["BetMGM","+1900","Dec. 2"]];
 const SUPPORT=[["Joe Schwartz","Assistant Coach & Assistant Director of Operations"],["Jennifer Roberts","Director of Player Personnel & Influence"],["Emily Ward","Director of Operations"],["Chante' Powers","Assistant Director of Operations & Recruiting"],["Renee' Braud","Administrative Coordinator"],["Thomas Lené","Assistant Strength & Conditioning Coach"],["Amanda Barbee","Associate Athletic Trainer"],["Kirby Koch","Assistant Communications Director"]];
 const RAFTERS=[["33","Seimone Augustus","2002-06","Raised Jan. 24, 2010. National Player of the Year in 2005 and 2006. 2,702 points."],["34","Sylvia Fowles","2004-08","Raised Nov. 12, 2017. WNBA MVP that same year. LSU announced her statue in September 2026."]];

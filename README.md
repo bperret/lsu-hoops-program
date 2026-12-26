@@ -2,9 +2,9 @@
 
 A living gameday program for LSU basketball in 2026-27, built to send to someone getting into the team. It has two sides, men and women, with one design. One new edition of each every Monday.
 
-- **Current version:** 5.0
-- **Women's data as of:** Dec. 21, 2026 (14-0; AP No. 6, Coaches No. 6 from Dec. 15). NET and stats through Dec. 20. Torvik and win chances Dec. 21. Projected seed Dec. 11. Title odds carry their own dates.
-- **Men's data as of:** Dec. 21, 2026 (12-0 on the court, 11-0 official; AP No. 4, Coaches No. 6). NET and Wins Above Bubble through Dec. 20. Torvik ratings, four factors and win chances Dec. 21. LSU box scores and player averages through Dec. 18, the last game. DraftKings title odds are still Dec. 14.
+- **Current version:** 5.1
+- **Women's data as of:** Dec. 26, 2026 (14-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET through Dec. 23. Stats through Dec. 20, the last game. Torvik and win chances Dec. 26 (Alcorn State's rating is Dec. 21). Projected seed Dec. 24. Title odds carry their own dates.
+- **Men's data as of:** Dec. 26, 2026 (13-0 on the court, 12-0 official; AP No. 4 and Coaches No. 6 from Dec. 21). NET through Dec. 23. Torvik ratings, four factors and win chances Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Title odds and the Grantley CBB projection are from Dec. 21.
 
 ## At A Glance
 
@@ -78,6 +78,13 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py` and `tools/torvik_odds_women.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 5.1 (Dec. 26, 2026)
+- Edition: week of Dec. 28, two days early, both sides. New covers, storylines, Rumor Mills, news, insights, player notes and the Legend's Now chapter.
+- Men: Louisiana result (W 83-66) with full box score; Johnny Jones as acting coach; Skyy Clark's case after the NCAA memo and the Kentucky Supreme Court order; Washington State and South Carolina scouting. Legend notes that Jones coached the Dec. 22 win.
+- Women: Coaches poll, Creme's projected seed, Auburn and Vanderbilt scouting.
+- NET, Torvik ratings, four factors and win chances refreshed. The men's Wins Above Bubble now comes from Torvik, and the NCAA table shows home, road and neutral records instead.
+- Not refreshed: polls (next AP poll Dec. 28), women's title odds.
 
 ### 5.0 (Dec. 21, 2026)
 - New: the women's side, with its own link (`/women`) and the same pages as the men: record, polls, schedule, 14 box scores, scouting, roster, staff, stats, March odds, storylines, Rumor Mill and Lore.

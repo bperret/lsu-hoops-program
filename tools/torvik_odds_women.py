@@ -11,12 +11,12 @@ Usage: python3 tools/torvik_odds_women.py  -> prints one line per remaining game
 import math
 AVG_O, AVG_T, HCA, SD = 92.40, 70.60, 3.2, 12.0  # averages estimated Dec. 21 from about 130 teams spread evenly across the file
 ME = "LSU"
-R = {  # team: (AdjOE, AdjDE, adjt), retrieved Dec. 21, 2026
-"LSU":(118.69,72.30,78.48),"Alcorn State":(77.22,105.46,67.45),"Auburn":(98.26,82.59,69.79),"Vanderbilt":(111.99,80.47,73.59),
-"Texas A&M":(93.37,85.49,69.87),"Florida":(102.63,85.61,71.41),"Mississippi State":(110.53,86.67,74.25),"Arkansas":(98.14,89.31,82.01),
-"Alabama":(103.17,84.21,76.26),"Ole Miss":(101.47,79.86,73.45),"Kentucky":(113.69,76.40,69.40),"Missouri":(105.66,93.11,73.43),
-"Texas":(119.45,74.77,72.33),"Georgia":(95.27,79.26,71.21),"South Carolina":(123.84,73.11,75.67),"Tennessee":(112.45,81.87,83.68),
-"Oklahoma":(109.52,79.99,80.00)}
+R = {  # team: (AdjOE, AdjDE, adjt), retrieved Dec. 26, 2026. Alcorn State is from Dec. 21 (idle since)
+"LSU":(118.72,72.42,78.59),"Alcorn State":(77.22,105.46,67.45),"Auburn":(99.15,85.37,69.27),"Vanderbilt":(112.28,80.78,73.64),
+"Texas A&M":(93.88,85.83,70.37),"Florida":(102.92,85.63,71.58),"Mississippi State":(110.69,86.96,74.38),"Arkansas":(98.34,89.58,82.03),
+"Alabama":(103.52,83.90,76.29),"Ole Miss":(102.02,80.29,73.61),"Kentucky":(113.82,76.72,69.54),"Missouri":(105.89,93.39,73.56),
+"Texas":(119.78,75.12,72.49),"Georgia":(95.45,79.52,71.32),"South Carolina":(124.02,73.47,75.81),"Tennessee":(112.54,82.17,83.76),
+"Oklahoma":(109.89,80.36,80.03)}
 GAMES = [("Alcorn State","H"),("Auburn","A"),("Vanderbilt","H"),("Texas A&M","H"),("Florida","A"),("Mississippi State","H"),("Arkansas","A"),
 ("Alabama","A"),("Auburn","H"),("Ole Miss","H"),("Kentucky","A"),("Missouri","A"),("Texas","H"),("Georgia","H"),("South Carolina","A"),("Tennessee","A"),("Oklahoma","H")]
 def phi(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
