@@ -1,10 +1,10 @@
 /* LSU Hoops Gameday Program: everything that changes lives in this file. The page (index.html) never needs editing for a new edition.
    Monday: follow MONDAY.md. Records are derived from G; write {REC} where a record must appear in text. */
-const VERSION="5.2";
+const VERSION="5.2.1";
 const UPDATED="Dec. 28, 2026";
 /* Weekly cadence: one edition every Monday after the AP poll. */
 const EDITION={label:"Week of Dec. 28",date:"2026-12-28",next:"2027-01-04",nextLabel:"Mon. Jan. 4",thru:"Dec. 22",statsThru:"Dec. 22",netThru:"Dec. 26",weekEnd:"2027-01-04T00:00:00-06:00"};
-const RANK={ap:"No. 4",coach:"No. 6",asof:"AP poll, Dec. 21"};
+const RANK={ap:"No. 4",coach:"No. 6",asof:"AP poll, Dec. 21; Coaches poll, Dec. 28"};
 const POLLS=[["Pre","NR","NR"],["Nov. 9","NR","NR"],["Nov. 16","25","25"],["Nov. 23","20","23"],["Nov. 30","17","18"],["Dec. 7","14","16"],["Dec. 14","5","8"],["Dec. 21","4","6"]];
 const NEWS=[["Dec. 28", "Still No. 5 in the NET, through games of Dec. 26. LSU is 3-0 in Quad 1 and 3-0 in Quad 2."], ["Dec. 27", "The president could sign the Protect College Sports Act this week, reports say, maybe at a bowl game on New Year's Day. That would settle the fifth seasons of Clark and Dent."], ["Dec. 26", "Dent's 10 assists against Louisiana gave him seven games this season with 10 or more. Busting Brackets says that ties Randy Livingston's LSU record from 1994-95."], ["Dec. 23", "Kentucky's Supreme Court puts Skyy Clark's fifth season back in force while his appeal goes on. It covers more than 30 athletes."], ["Dec. 22", "LSU 83, Louisiana 66. Johnny Jones runs the bench while tPear serves the first game of his suspension. Dioubate has 15 points, 12 rebounds and 5 blocks."], ["Dec. 22", "The NCAA tells schools that players suing for a fifth season will be cleared once the Protect College Sports Act is signed. That covers Clark and Donovan Dent."]];
 /* Rumor Mill: real fan-board and social chatter, labeled unverified. Heat 1-5. Never crimes, sexual, drugs, health or family claims about real people; never invent. */

@@ -2,7 +2,7 @@
 
 A living gameday program for LSU basketball in 2026-27, built to send to someone getting into the team. It has two sides, men and women, with one design. One new edition of each every Monday.
 
-- **Current version:** 5.2
+- **Current version:** 5.2.1
 - **Women's data as of:** Dec. 28, 2026 (15-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET and stats through Dec. 27. Torvik, win chances and DraftKings odds Dec. 28. Projected seed Dec. 24. Other title odds carry their own dates.
 - **Men's data as of:** Dec. 28, 2026, before the Washington State game (13-0 on the court, 12-0 official; AP No. 4 and Coaches No. 6 from Dec. 21). NET through Dec. 26. Torvik ratings, win chances and DraftKings odds Dec. 28; four factors Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Other title odds and the Grantley CBB projection are from Dec. 21.
 
@@ -78,6 +78,9 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py` and `tools/torvik_odds_women.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 5.2.1 (Dec. 28, 2026)
+- Polls: men stay No. 6 in the Dec. 28 Coaches poll. The AP released no men's or women's poll on Dec. 28, so the Dec. 21 AP ranks stand and `POLLS` gets no new row. The poll chart note says so on both sides; take that line out with the next AP poll. The women's Coaches poll is still Dec. 22 (next one Tuesday).
 
 ### 5.2 (Dec. 28, 2026)
 - Road to Nashville: the vacated UL Monroe win is gray with a line through it, still marked W and still counted. The color key explains it. `check.js` fails if that win is ever removed.
