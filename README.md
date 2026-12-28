@@ -4,7 +4,7 @@ A living gameday program for LSU basketball in 2026-27, built to send to someone
 
 - **Current version:** 5.2.1
 - **Women's data as of:** Dec. 28, 2026 (15-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET and stats through Dec. 27. Torvik, win chances and DraftKings odds Dec. 28. Projected seed Dec. 24. Other title odds carry their own dates.
-- **Men's data as of:** Dec. 28, 2026, before the Washington State game (13-0 on the court, 12-0 official; AP No. 4 and Coaches No. 6 from Dec. 21). NET through Dec. 26. Torvik ratings, win chances and DraftKings odds Dec. 28; four factors Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Other title odds and the Grantley CBB projection are from Dec. 21.
+- **Men's data as of:** Dec. 28, 2026, before the Washington State game (13-0 on the court, 12-0 official; AP No. 4 from Dec. 21, Coaches No. 6 from Dec. 28). NET through Dec. 26. Torvik ratings, win chances and DraftKings odds Dec. 28; four factors Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Other title odds and the Grantley CBB projection are from Dec. 21.
 
 ## At A Glance
 
