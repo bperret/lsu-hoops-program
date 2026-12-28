@@ -15,7 +15,7 @@ Usage: python3 tools/torvik_odds.py  -> prints one line per remaining game.
 import math
 AVG_O, AVG_T, HCA, SD = 107.11, 68.32, 3.2, 11.0  # Division I averages from the Dec. 7 file (363 of 365 teams); they move by hundredths a week
 ME = "LSU"
-R={ # team: (AdjOE, AdjDE, adjt) from the Torvik file, retrieved Dec. 26, 2026 (includes Dec. 22 and 23 games)
+R={ # team: (AdjOE, AdjDE, adjt) from the Torvik file, retrieved Dec. 26, 2026 (includes Dec. 22 and 23 games); checked Dec. 28, no change
 "LSU":(123.51,100.25,70.53),"Washington State":(107.54,107.50,66.26),
 "South Carolina":(112.09,100.00,66.69),"Alabama":(121.83,102.47,74.06),"Tennessee":(117.52,96.72,66.16),"Kentucky":(119.91,102.13,67.00),
 "Texas A&M":(118.15,99.34,75.84),"Texas":(121.25,96.11,70.71),"Auburn":(118.08,98.16,68.18),"Arkansas":(119.39,100.36,67.48),

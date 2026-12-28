@@ -11,13 +11,12 @@ Usage: python3 tools/torvik_odds_women.py  -> prints one line per remaining game
 import math
 AVG_O, AVG_T, HCA, SD = 92.40, 70.60, 3.2, 12.0  # averages estimated Dec. 21 from about 130 teams spread evenly across the file
 ME = "LSU"
-R = {  # team: (AdjOE, AdjDE, adjt), retrieved Dec. 26, 2026. Alcorn State is from Dec. 21 (idle since)
-"LSU":(118.72,72.42,78.59),"Alcorn State":(77.22,105.46,67.45),"Auburn":(99.15,85.37,69.27),"Vanderbilt":(112.28,80.78,73.64),
-"Texas A&M":(93.88,85.83,70.37),"Florida":(102.92,85.63,71.58),"Mississippi State":(110.69,86.96,74.38),"Arkansas":(98.34,89.58,82.03),
-"Alabama":(103.52,83.90,76.29),"Ole Miss":(102.02,80.29,73.61),"Kentucky":(113.82,76.72,69.54),"Missouri":(105.89,93.39,73.56),
-"Texas":(119.78,75.12,72.49),"Georgia":(95.45,79.52,71.32),"South Carolina":(124.02,73.47,75.81),"Tennessee":(112.54,82.17,83.76),
-"Oklahoma":(109.89,80.36,80.03)}
-GAMES = [("Alcorn State","H"),("Auburn","A"),("Vanderbilt","H"),("Texas A&M","H"),("Florida","A"),("Mississippi State","H"),("Arkansas","A"),
+R = {  # team: (AdjOE, AdjDE, adjt), retrieved Dec. 28, 2026
+"LSU":(118.76,72.47,79.17),"Auburn":(99.19,85.44,69.32),"Vanderbilt":(112.33,80.83,73.69),"Texas A&M":(93.94,85.89,70.42),"Florida":(102.96,85.67,71.62),
+"Mississippi State":(110.77,87.04,74.43),"Arkansas":(98.39,89.60,82.08),"Alabama":(103.58,83.95,76.26),"Ole Miss":(102.04,80.46,73.26),"Kentucky":(113.83,76.77,69.59),
+"Missouri":(105.93,93.43,73.62),"Texas":(119.79,75.18,72.53),"Georgia":(95.48,79.58,71.37),"South Carolina":(124.03,73.53,75.86),"Tennessee":(112.56,82.22,83.82),
+"Oklahoma":(109.91,80.42,80.08)}
+GAMES = [("Auburn","A"),("Vanderbilt","H"),("Texas A&M","H"),("Florida","A"),("Mississippi State","H"),("Arkansas","A"),
 ("Alabama","A"),("Auburn","H"),("Ole Miss","H"),("Kentucky","A"),("Missouri","A"),("Texas","H"),("Georgia","H"),("South Carolina","A"),("Tennessee","A"),("Oklahoma","H")]
 def phi(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 def game(opp, loc):
@@ -31,6 +30,6 @@ def game(opp, loc):
 if __name__ == "__main__":
     tot = sec = 0
     for i, (opp, loc) in enumerate(GAMES):
-        p, wp, x, y = game(opp, loc); tot += p; sec += p if i else 0
+        p, wp, x, y = game(opp, loc); tot += p; sec += p
         print(f"{opp:18} {loc}  {wp}%  {x}-{y}")
-    print(f"Expected wins in remaining games: {tot:.2f} (SEC {sec:.2f} of {len(GAMES)-1})")
+    print(f"Expected wins in remaining games: {tot:.2f} (SEC {sec:.2f} of {len(GAMES)})")

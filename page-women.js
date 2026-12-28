@@ -170,13 +170,13 @@ style:`<div class="band"><div class="wrap">
     </g>
    </svg><p class="cap">How the break works: Fulwiley (23) gets the steal, Jada Williams (8) brings it up, Mikaylah Williams (12) and Johnson (11) run the sides. Knox (2) trails.</p></div>
   <div class="hwpt">
-   <div class="card"><h3><i class="emo" aria-hidden="true">🛡️</i>Take the ball</h3><p>LSU averages 16 steals and forces almost 25 turnovers a game. Opponents lose the ball on 31.5% of their possessions.</p><p style="margin:0">At Northwestern State it was 29 steals and 58 points off turnovers. Even UConn gave the ball away 16 times.</p></div>
-   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Live at the rim</h3><p>LSU makes 57.1% of its twos and rarely settles for a three. It scored 72 in the paint on opening night.</p><p style="margin:0">Leave a shooter open, though, and it hurts: LSU makes 41.2% of its threes, second in the country.</p></div>
+   <div class="card"><h3><i class="emo" aria-hidden="true">🛡️</i>Take the ball</h3><p>LSU averages almost 17 steals and forces 26 turnovers a game. Opponents lose the ball on 32.9% of their possessions.</p><p style="margin:0">Against Alcorn State it was 29 steals, 43 turnovers and 76 points off them. Even UConn gave the ball away 16 times.</p></div>
+   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Live at the rim</h3><p>LSU makes 57.6% of its twos and rarely settles for a three. It scored 72 in the paint on opening night.</p><p style="margin:0">Leave a shooter open, though, and it hurts: LSU makes 41.1% of its threes, second in the country.</p></div>
   </div>
  </div>
  <div class="hwp4">
-  <div class="card"><h3><i class="emo" aria-hidden="true">💪</i>Own the glass</h3><p>Share of missed shots LSU rebounds.</p><div class="meter"><span><b>Its own misses</b><b>46.0%</b></span><div class="bar"><i style="width:46%"></i></div></div><div class="meter"><span><b>Opponent misses</b><b>76.5%</b></span><div class="bar"><i style="width:76.5%"></i></div></div><p class="src" style="margin:0">Torvik, Dec. 26. The first number ranks 3rd nationally.</p></div>
-  <div class="card"><h3><i class="emo" aria-hidden="true">🎯</i>Two point guards</h3><p style="margin:0">Jada Williams (5.8) and Mikaylah Williams (4.8) lead the team in assists. That lets the star play off the ball.</p></div>
+  <div class="card"><h3><i class="emo" aria-hidden="true">💪</i>Own the glass</h3><p>Share of missed shots LSU rebounds.</p><div class="meter"><span><b>Its own misses</b><b>46.1%</b></span><div class="bar"><i style="width:46.1%"></i></div></div><div class="meter"><span><b>Opponent misses</b><b>76.8%</b></span><div class="bar"><i style="width:76.8%"></i></div></div><p class="src" style="margin:0">Torvik, Dec. 28. The first number ranks 3rd nationally.</p></div>
+  <div class="card"><h3><i class="emo" aria-hidden="true">🎯</i>Two point guards</h3><p style="margin:0">Jada Williams (5.9) and Mikaylah Williams (4.7) lead the team in assists. That lets the star play off the ball.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">🌊</i>Waves</h3><p style="margin:0">Nine Tigers play at least 12 minutes a game. Against UConn, Mikaylah Williams played all 40. Close games will test how short the bench gets.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">📐</i>The question</h3><p style="margin:0">Size. Four guards is fast, and it is small. Kentucky, Texas and South Carolina all come in February. Minaeva, at 6-5, is part of the answer.</p></div>
  </div>
@@ -191,7 +191,7 @@ march:`<div class="band"><div class="wrap">
    <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">Tournament projections</caption><thead><tr><th scope="col">Source</th><th scope="col">Projection</th><th scope="col">As of</th></tr></thead><tbody id="proj"></tbody></table></div>
    <h3 style="margin-top:22px">Odds to win it all</h3>
    <div class="scroll" style="margin-top:10px"><table class="mt"><caption class="sr">National title odds</caption><thead><tr><th scope="col">Book</th><th scope="col">Odds</th><th scope="col">Implied</th></tr></thead><tbody id="title"></tbody></table></div>
-   <p class="src">South Carolina is the favorite at +175 (DraftKings). The dates differ: DraftKings Dec. 21, Sportsbook Review Dec. 16, BetMGM Dec. 2. Implied chance: 100 divided by (odds + 100), including the book's margin. Information only, not betting advice.</p>
+   <p class="src">South Carolina is the favorite at +136 (DraftKings). The dates differ: DraftKings Dec. 28, Sportsbook Review Dec. 16, BetMGM Dec. 2. Implied chance: 100 divided by (odds + 100), including the book's margin. Information only, not betting advice.</p>
   </div>
   <div>
    <h3>The road to the title</h3>

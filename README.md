@@ -2,9 +2,9 @@
 
 A living gameday program for LSU basketball in 2026-27, built to send to someone getting into the team. It has two sides, men and women, with one design. One new edition of each every Monday.
 
-- **Current version:** 5.1
-- **Women's data as of:** Dec. 26, 2026 (14-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET through Dec. 23. Stats through Dec. 20, the last game. Torvik and win chances Dec. 26 (Alcorn State's rating is Dec. 21). Projected seed Dec. 24. Title odds carry their own dates.
-- **Men's data as of:** Dec. 26, 2026 (13-0 on the court, 12-0 official; AP No. 4 and Coaches No. 6 from Dec. 21). NET through Dec. 23. Torvik ratings, four factors and win chances Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Title odds and the Grantley CBB projection are from Dec. 21.
+- **Current version:** 5.1.1
+- **Women's data as of:** Dec. 28, 2026 (15-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET and stats through Dec. 27. Torvik, win chances and DraftKings odds Dec. 28. Projected seed Dec. 24. Other title odds carry their own dates.
+- **Men's data as of:** Dec. 28, 2026, before the Washington State game (13-0 on the court, 12-0 official; AP No. 4 and Coaches No. 6 from Dec. 21). NET through Dec. 26. Torvik ratings, win chances and DraftKings odds Dec. 28; four factors Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Other title odds and the Grantley CBB projection are from Dec. 21.
 
 ## At A Glance
 
@@ -78,6 +78,11 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py` and `tools/torvik_odds_women.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 5.1.1 (Dec. 28, 2026)
+- Women: Alcorn State result (W 125-37) with full box score, new cover, lead story, news and insights, player averages and notes, NET, Torvik ratings and four factors, win chances, DraftKings title odds. UConn box row corrected to 9 LSU assists after ESPN changed it.
+- Men: NET, ratings check, DraftKings odds and news before the Washington State game. Cover and stories stay as published Dec. 26.
+- Not refreshed: polls (the Dec. 28 polls were not out), Rumor Mills (no new basketball threads found).
 
 ### 5.1 (Dec. 26, 2026)
 - Edition: week of Dec. 28, two days early, both sides. New covers, storylines, Rumor Mills, news, insights, player notes and the Legend's Now chapter.
