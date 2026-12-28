@@ -315,6 +315,9 @@ th[aria-sort=ascending] button::after{content:" ▴"}
 .rg.w em{color:var(--gold)}
 .rg.l{background:#111;color:#fff}
 .rg.l em{color:#fff}
+.rg.w.vac{background:#625e69}
+.rg.vac b{text-decoration:line-through;text-decoration-thickness:2px}
+.rk.vac{background:linear-gradient(#fff,#fff) center/100% 2px no-repeat #625e69}
 .rg.sec{box-shadow:inset 0 -4px 0 var(--gold)}
 .rg.nx{outline:3px solid var(--gold);outline-offset:2px}
 .rg:hover{filter:brightness(1.08)}
@@ -551,7 +554,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
   <h3><i class="emo" aria-hidden="true">🛣️</i><span data-slot="road"></span></h3>
   <p class="src" id="roadSum"></p>
   <div class="roadg" id="road"></div>
-  <p class="roadkey"><span><i class="rk w"></i>Win</span><span><i class="rk l"></i>Loss</span><span><i class="rk u"></i>Upcoming: darker means more likely to win</span><span><i class="rk sec"></i>SEC game</span></p>
+  <p class="roadkey"><span><i class="rk w"></i>Win</span><span id="vacKey" hidden><i class="rk vac"></i>Vacated on paper. Still a win here.</span><span><i class="rk l"></i>Loss</span><span><i class="rk u"></i>Upcoming: darker means more likely to win</span><span><i class="rk sec"></i>SEC game</span></p>
  </div>
 </div>
 </section>
@@ -792,9 +795,10 @@ drawPickSum();
 {const AB=PAGE.AB;
  const ab=o=>{const k=short(o).replace(/^No\. \d+ /,"");return AB[k]||k;};
  const sd=g=>g.d.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\. /,"");
- $("road").innerHTML=G.map((g,i)=>{if(g.s){const w=g.s[0]>g.s[1];return`<button class="rg ${w?"w":"l"}${g.sec?" sec":""}" data-i="${i}" aria-label="${esc(g.d)}, ${esc(g.o)}, ${w?"won":"lost"} ${g.s[0]} to ${g.s[1]}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${w?"W":"L"}</em></button>`;}
+ $("road").innerHTML=G.map((g,i)=>{if(g.s){const w=g.s[0]>g.s[1];return`<button class="rg ${w?"w":"l"}${g.vac?" vac":""}${g.sec?" sec":""}" data-i="${i}" aria-label="${esc(g.d)}, ${esc(g.o)}, ${w?"won":"lost"} ${g.s[0]} to ${g.s[1]}${g.vac?", vacated on paper, still counts here":""}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${w?"W":"L"}</em></button>`;}
   const p=g.wp==null?null:g.wp;const bg=p==null?"var(--panel)":`color-mix(in srgb,var(--pur) ${Math.round(p>=55?66+(p-55)*0.4:10+p*0.6)}%,var(--panel))`;const fg=p!=null&&p>=55?"#fff":"var(--ink)";
   return`<button class="rg${g.sec?" sec":""}${g===NX?" nx":""}" data-i="${i}" style="background:${bg};color:${fg}" aria-label="${esc(g.d)}, ${esc(g.o)}${p!=null?", "+p+" percent win chance":""}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${p!=null?p+"%":(g.o==="SEC Tournament"?"Tourney":"TBD")}</em></button>`;}).join("");
+ $("vacKey").hidden=!G.some(g=>g.vac);
  const big=todo.filter(g=>g.wp!=null&&g.wp<50).length;
  $("roadSum").textContent=`${W}-${L} so far. Torvik projects ${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}. LSU is the underdog in ${big} of the ${todo.filter(g=>g.wp!=null).length} games left. Tap any game.`;
  $("road").addEventListener("click",e=>{const b=e.target.closest(".rg");if(b)openGame(+b.dataset.i);});}

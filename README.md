@@ -2,7 +2,7 @@
 
 A living gameday program for LSU basketball in 2026-27, built to send to someone getting into the team. It has two sides, men and women, with one design. One new edition of each every Monday.
 
-- **Current version:** 5.1.1
+- **Current version:** 5.2
 - **Women's data as of:** Dec. 28, 2026 (15-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET and stats through Dec. 27. Torvik, win chances and DraftKings odds Dec. 28. Projected seed Dec. 24. Other title odds carry their own dates.
 - **Men's data as of:** Dec. 28, 2026, before the Washington State game (13-0 on the court, 12-0 official; AP No. 4 and Coaches No. 6 from Dec. 21). NET through Dec. 26. Torvik ratings, win chances and DraftKings odds Dec. 28; four factors Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Other title odds and the Grantley CBB projection are from Dec. 21.
 
@@ -24,7 +24,7 @@ A living gameday program for LSU basketball in 2026-27, built to send to someone
 - A new edition edits `data.js` and `data-women.js` only. Design or feature changes edit `index.html` and reach both sides. Writing that belongs to one team goes in its `page-` file, never in `index.html`; `check.js` enforces that.
 - `women.html` is generated. Never edit or commit it.
 - Never type a record that can be computed: write `{REC}` (this season) or `{ALL}` (the coach's LSU total) in text. The women's side also has `{CAREER}` (Mulkey's career).
-- Men: `{REC}` counts games as played. LSU vacated the Nov. 18 ULM win on Dec. 15, so the official record is one win lower. Say so wherever it matters.
+- Men: `{REC}` counts games as played. The Nov. 18 ULM win counts as a win here, always, whatever the SEC or NCAA says (Benton, Dec. 28). `vac:1` on that game in `G` draws it gray with a line through it on Road to Nashville. LSU vacated it on Dec. 15, so the official record is one win lower. Say so wherever it matters.
 - `EDITION.statsThru` and `EDITION.netThru` feed every "through" date on the Stats page and player sheets. Update them with the data.
 - Before every push: `node tools/check.js` (data checks, both sides), then the Playwright check at 390 and 1280 wide.
 
@@ -72,12 +72,15 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 ## Tools
 
 - `tools/build.js`: writes `public/` with both sides. Vercel runs it, then `check.js`.
-- `tools/features.py <repo folder>`: opens every page in Chrome and checks the features Benton asked for (24 men, 26 women). Run `tools/build.js` first.
+- `tools/features.py <repo folder>`: opens every page in Chrome and checks the features Benton asked for (25 men, 27 women). Run `tools/build.js` first.
 - `tools/check.js`: data checks that must always pass (box scores add up, averages match, odds agree, this week is scouted, records are computed, NEWS in order, content rules).
 - `tools/team_avg.js --write` (add `women` for the women): team averages from the box rows into `data.js`.
 - `tools/torvik_odds.py` and `tools/torvik_odds_women.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 5.2 (Dec. 28, 2026)
+- Road to Nashville: the vacated UL Monroe win is gray with a line through it, still marked W and still counted. The color key explains it. `check.js` fails if that win is ever removed.
 
 ### 5.1.1 (Dec. 28, 2026)
 - Women: Alcorn State result (W 125-37) with full box score, new cover, lead story, news and insights, player averages and notes, NET, Torvik ratings and four factors, win chances, DraftKings title odds. UConn box row corrected to 9 LSU assists after ESPN changed it.

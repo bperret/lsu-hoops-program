@@ -1,6 +1,6 @@
 /* LSU Women's Hoops: everything that changes each week. Same shape as data.js (men). The page is index.html; fixed writing is in page-women.js.
    Monday: follow MONDAY.md. Records are derived from G; write {REC} (this season), {ALL} (Mulkey at LSU) or {CAREER} in text. */
-const VERSION="5.1.1";
+const VERSION="5.2";
 const UPDATED="Dec. 28, 2026";
 const EDITION={label:"Week of Dec. 28",date:"2026-12-28",next:"2027-01-04",nextLabel:"Mon. Jan. 4",thru:"Dec. 27",statsThru:"Dec. 27",netThru:"Dec. 27",weekEnd:"2027-01-04T00:00:00-06:00"};
 const RANK={ap:"No. 6",coach:"No. 6",asof:"AP poll, Dec. 21; Coaches poll, Dec. 22"};

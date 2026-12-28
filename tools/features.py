@@ -23,6 +23,7 @@ with sync_playwright() as p:
     pg.goto(U("stats")); pg.wait_for_timeout(200); pg.locator(f".sq[data-side={other}]").click(); pg.wait_for_timeout(400)
     t("Switch opens the same page on the other side", T[other]["file"] in pg.url and pg.evaluate("document.querySelector('.page.on').id")=="p-stats" and pg.inner_text(".sq[aria-current=true]").lower()==other)
     pg.goto(U("cover")); pg.wait_for_timeout(300)
+    t("Vacated win is gray, struck through and still a W", side=="women" and pg.locator(".rg.vac").count()==0 and not pg.locator("#vacKey").is_visible() or side=="men" and pg.locator(".rg.w.vac").count()==1 and "Monroe" in pg.locator(".rg.vac").get_attribute("aria-label") and "line-through" in pg.locator(".rg.vac b").evaluate("e=>getComputedStyle(e).textDecorationLine") and pg.inner_text(".rg.vac em")=="W" and pg.locator("#vacKey").is_visible())
     t("Strip shows Last 5", "Last 5" in pg.inner_text("#strip"))
     t("Title Case on headings", all(w[0].isupper() or w in ("of","the","a","and","to","in","on","at","vs","for") for w in pg.inner_text("#h-cover").split() if w[0].isalpha()))
     REC=pg.evaluate("(()=>{const t=[...document.querySelectorAll('.rg.w,.rg.l')];return t.filter(x=>x.classList.contains('w')).length+'-'+t.filter(x=>x.classList.contains('l')).length})()")

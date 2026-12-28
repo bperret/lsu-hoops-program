@@ -46,6 +46,8 @@ if(team==='men'){
   const row=grab('COURT').chapters.flatMap(b=>b.r||[]).find(r=>r[0]==='2026-27');
   if(!row||row[2]!=='{REC}') fail('Her Court record typed by hand; use {REC}');
 }
+// 5a. The vacated ULM win stays on the page as a win (Benton, Dec. 28).
+if(team==='men'){const u=G.find(g=>g.o==='UL Monroe');if(!u||!u.vac||!(u.s&&u.s[0]>u.s[1])) fail('the UL Monroe win must stay in G as a win with vac:1');}
 // 5b. Season totals from ESPN match the box rows added up (a second source for every game). TOTALS: FG,FGA,3P,FT,FTA,ORB,TRB,AST,STL,BLK,TOV
 const TOT=grab('TOTALS');
 if(TOT){const ix=[0,1,2,4,5,6,7,8,9,10,11],nm=['FG','FGA','3P','FT','FTA','ORB','TRB','AST','STL','BLK','TOV'];

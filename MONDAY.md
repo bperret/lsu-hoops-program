@@ -10,6 +10,7 @@ A Monday edition is a new week's program, not a data patch. There are two: men (
 - Every rumor has a real link and a reality check. Never claims of crimes, sexual misconduct, drug use, health or family about a real person.
 - Always "tPear," never "the Pear." Plain copy, no fantasy voice.
 - Reddit is blocked for web tools. Use r/LSUbasketball only if Benton pastes posts.
+- The vacated ULM win is a win here, always. Never remove it from `G` or lower `{REC}`.
 - Records are computed from `G`. In text, write `{REC}`, never the record itself.
 
 ## Sources (add `?v=YYYYMMDD` to beat stale cached copies)
