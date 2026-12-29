@@ -2,7 +2,7 @@
 
 A living gameday program for LSU basketball in 2026-27, built to send to someone getting into the team. It has two sides, men and women, with one design. One new edition of each every Monday.
 
-- **Current version:** 5.4
+- **Current version:** 5.4.1
 - **Women's data as of:** Dec. 28, 2026 (15-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET and stats through Dec. 27. Torvik, win chances and DraftKings odds Dec. 28. Projected seed Dec. 24. Other title odds carry their own dates.
 - **Men's data as of:** Dec. 29, 2026 (14-0 on the court, 13-0 official; AP No. 4 from Dec. 21, Coaches No. 6 from Dec. 28). Box scores and player averages through Dec. 28 (Washington State). Torvik ratings and four factors Dec. 29. NET through Dec. 26 (newest published). Win chances and Rumor Mill Dec. 29. DraftKings odds Dec. 28. Other title odds and the Grantley CBB projection are from Dec. 21.
 
@@ -62,7 +62,7 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 | Constant | Contents |
 |---|---|
 | `EDITION`, `VERSION`, `UPDATED`, `RANK`, `POLLS` | Edition dates, version, polls |
-| `COPY` | This week's writing: cover title, deck and cards; storylines; timeline; rumor lede; stats headline and lede |
+| `COPY` | This week's writing: cover title, deck and cards; storylines; timeline; stats headline and lede |
 | `G` | Every game. Played: `s`, `lsu`/`opp` box rows (FG, FGA, 3P, 3PA, FT, FTA, ORB, TRB, AST, STL, BLK, TOV, PF), `top`, `rec`. Upcoming: `t` or `day`, `tv`, `wp`, `pj` |
 | `P`, `STAFF`, `SUPPORT` | Players; cards for coaches (`coach`), support staff (`support`) and leadership (`lead`); names of staff without a card |
 | `TEAM`, `KP`, `TR`, `INSIGHTS`, `ADVNOTE` | Team averages (from `tools/team_avg.js`), NET, Torvik, insight cards |
@@ -80,6 +80,9 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 - `tools/torvik_odds.py` and `tools/torvik_odds_women.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 5.4.1 (Dec. 29, 2026)
+- Removed the intro line under The Rumor Mill and the date line under The Weekly Dose, both sides. Do not add them back: the cards and dates already say it.
 
 ### 5.4 (Dec. 29, 2026)
 - Women's roster: cards for all eight support staff, from their LSU bios. Eight cards sit four across on a wide screen.

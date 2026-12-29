@@ -216,6 +216,7 @@ th[aria-sort=ascending] button::after{content:" ▴"}
 .callout{background:var(--gold);color:#1b1025;padding:16px 18px;margin-top:16px}
 .callout b{font:800 20px "Barlow Condensed",sans-serif;display:block}
 #stMain .callout+h3{margin-top:24px}
+#dose{margin-top:14px}
 .timeline{border-left:4px solid var(--pur);padding-left:18px;display:grid;gap:14px}
 .timeline div b{font:800 18px "Barlow Condensed",sans-serif;display:block}
 .odds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
@@ -620,10 +621,9 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
   <h3>How this roster happened</h3>
   <div class="timeline" style="margin-top:12px" id="stLine"></div>
  </div>
-</div></div><div class="band"><div class="wrap"><h2><i class="emo" aria-hidden="true">☕</i>The weekly dose</h2><p class="src" id="doseWk"></p><div class="dose" id="dose"></div></div></div><div class="band rumor"><div class="wrap">
+</div></div><div class="band"><div class="wrap"><h2><i class="emo" aria-hidden="true">☕</i>The weekly dose</h2><div class="dose" id="dose"></div></div></div><div class="band rumor"><div class="wrap">
  <h2><i class="emo" aria-hidden="true">🔥</i>The Rumor Mill</h2>
- <p class="lede" id="rmLede"></p>
- <div class="rumors" id="rumors"></div>
+  <div class="rumors" id="rumors"></div>
  <p class="src">Rumors are fan opinion, quoted or paraphrased from the linked posts. The program does not repeat claims about crimes, personal conduct, health or family. Refreshed every Monday.</p>
 </div></div>
 </section>
@@ -682,7 +682,7 @@ $("score").innerHTML=`<div><b>${Math.round(W+EXP)}-${Math.round(L+NWP-EXP)}</b><
 $("h-cover").textContent=COPY.cover.title;$("cvD").textContent=COPY.cover.deck;
 $("cvCards").innerHTML=COPY.cover.cards.map(c=>`<div class="card"><h3><i class="emo" aria-hidden="true">${c.e}</i>${esc(c.t)}</h3><p>${esc(c.p)}</p><a href="${esc(c.href)}">${esc(c.link)}</a></div>`).join("");
 $("stMain").innerHTML=COPY.story;$("stLine").innerHTML=COPY.timeline.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join("");
-$("rmLede").innerHTML=COPY.rumorLede;$("stLede").textContent=COPY.statsLede;$("stTitle").textContent=COPY.statsTitle;
+$("stLede").textContent=COPY.statsLede;$("stTitle").textContent=COPY.statsTitle;
 $("netLine").textContent=`The committee's main sorting tool. LSU is ${KP[0][1]} (${KP.slice(1,5).map(q=>q[0]+": "+q[1]).join(", ")}).`;
 $("tkD").textContent=NX.d+(NX.tv?" · "+NX.tv:"");$("tkV").textContent=NX.l==="H"?"PMAC":NX.l==="A"?"AWAY":"NEUTRAL";
 /* Ticket text always fits: the stub starts at x=190 and text starts at x=16, so the name gets 164. Long names go on two lines, then shrink. */
@@ -741,7 +741,7 @@ drawFilters();drawSched();
 
 /* daily dose, polls, recruits, scout */
 document.querySelectorAll("[data-ed]").forEach(e=>{e.textContent=EDITION[e.dataset.ed]});
-$("doseWk").textContent=`${EDITION.label}. Results through ${EDITION.thru}. Next edition ${EDITION.nextLabel}.`;
+
 $("dose").innerHTML=NEWS.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("");
 $("polls").innerHTML=POLLS.map(p=>{const r=p[1]==="NR"?0:(26-+p[1])/25*100;return`<div><b>${p[1]==="NR"?"NR":esc(p[1])}</b><i style="height:${Math.max(r,3)}%"></i><span>${esc(p[0])}</span></div>`;}).join("");
 $("polls").setAttribute("aria-label","AP rank by week: "+POLLS.map(p=>p[0]+" "+(p[1]==="NR"?"unranked":"No. "+p[1])).join(", "));$("polls").setAttribute("role","img");

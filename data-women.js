@@ -1,6 +1,6 @@
 /* LSU Women's Hoops: everything that changes each week. Same shape as data.js (men). The page is index.html; fixed writing is in page-women.js.
    Monday: follow MONDAY.md. Records are derived from G; write {REC} (this season), {ALL} (Mulkey at LSU) or {CAREER} in text. */
-const VERSION="5.4";
+const VERSION="5.4.1";
 const UPDATED="Dec. 29, 2026";
 const EDITION={label:"Week of Dec. 28",date:"2026-12-28",next:"2027-01-04",nextLabel:"Mon. Jan. 4",thru:"Dec. 27",statsThru:"Dec. 27",netThru:"Dec. 27",weekEnd:"2027-01-04T00:00:00-06:00"};
 const RANK={ap:"No. 6",coach:"No. 6",asof:"AP poll, Dec. 21; Coaches poll, Dec. 22"};
@@ -123,7 +123,6 @@ timeline:[
 ["Dec. 13","Fulwiley scores 36 at the Toyota Center."],
 ["Dec. 20","LSU beats No. 11 UConn 83-73 in Nashville."],
 ["Dec. 27","A school-record 43 forced turnovers in a 125-37 win over Alcorn State. LSU finishes nonconference play unbeaten."]],
-rumorLede:"The women's board has been quiet since Christmas, so these are still the takes from the UConn thread. <b>None of this is verified.</b> Ranked by heat, with a reality check under each. Chatter, not news.",
 statsTitle:"The best defense in the country",
 statsLede:"LSU scores 100.5 points a game and allows 46.8. Torvik ranks the defense first in the country and the offense fifth."
 };
