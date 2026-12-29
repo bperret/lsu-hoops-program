@@ -4,7 +4,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 d=os.path.join(os.path.abspath(sys.argv[1]),"public")
 T={"men":dict(file="index.html",games=33,coach="legend",coaches=6,cards=17,support="Greg Goldin",total=(105,51),box="#lgRec",rafters=5,recruits=3,dome="Deaf Dome",clock="2026-12-12T15:00:00-06:00"),
- "women":dict(file="women.html",games=32,coach="court",coaches=6,cards=6,support="Joe Schwartz",total=(151,26),box="#ctTot",rafters=2,recruits=1,dome="2023 Title Run",clock="2026-12-21T15:00:00-06:00")}
+ "women":dict(file="women.html",games=32,coach="court",coaches=6,cards=14,support="Joe Schwartz",total=(151,26),box="#ctTot",rafters=2,recruits=1,dome="2023 Title Run",clock="2026-12-21T15:00:00-06:00")}
 sides=[a for a in sys.argv[2:] if a in T] or ["men","women"]
 if len(sides)>1:
     import subprocess; sys.exit(sum(subprocess.call([sys.executable,__file__,sys.argv[1],x]) for x in sides))
@@ -40,10 +40,11 @@ with sync_playwright() as p:
     pg.goto(U("roster")); pg.wait_for_timeout(200)
     t("Coach and staff cards, head coach links to his or her page", pg.locator("#staff .cc").count()==X["coaches"] and pg.locator(".cc:visible").count()==X["cards"] and pg.locator(f"a.cc.wade[href='#{X['coach']}']").count()==1)
     t("Support staff shown", X["support"] in pg.inner_text("#p-roster"))
-    if side=="men":
-        for i in range(11):
+    if True:
+        n=X["cards"]-X["coaches"]
+        for i in range(n):
             pg.locator("#staffSup .cc, #staffLead .cc").nth(i).click(); pg.wait_for_timeout(60); assert pg.inner_text("#dBody").strip(); pg.keyboard.press("Escape"); pg.wait_for_timeout(60)
-        t("All 11 staff cards open", True)
+        t(f"All {n} staff cards open", True)
     pg.locator(".pc").first.click(); pg.wait_for_timeout(200)
     t("Player name links to LSU roster", pg.locator("#dName a[href*='lsusports.net']").count()==1)
     pg.keyboard.press("Escape")

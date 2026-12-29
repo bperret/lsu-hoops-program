@@ -102,6 +102,7 @@ header{position:sticky;top:0;z-index:20}
 .staff.lead{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px;margin-left:auto;margin-right:auto}
 @media(max-width:900px){.staff.sup{grid-template-columns:repeat(2,minmax(0,1fr))}.staff.sup .cc:last-child:nth-child(odd){grid-column:1/-1;max-width:50%;justify-self:center}}
 @media(max-width:560px){.staff.lead{grid-template-columns:1fr}.staff.sup{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.staff.sup .cc{padding:12px 8px;min-height:0}.staff.sup .ct b{font-size:19px}.staff.sup .ct small:not(.cr){display:none}.staff.sup .cc:last-child:nth-child(odd){max-width:calc(50% - 5px)}.staff.sup .cb{width:48px;height:48px;font-size:24px}}
+@media(min-width:1000px){.staff.sup.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
 .nw{white-space:nowrap}
 .cc.support{border-top-color:#8a6fb3}
 .cc.support .cb{background:var(--panel);font-family:inherit;font-size:28px}
@@ -830,7 +831,7 @@ document.querySelectorAll(".pf").forEach(b=>{if("GFC".includes(b.dataset.f)&&!P.
 document.querySelectorAll(".pf").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".pf").forEach(c=>c.setAttribute("aria-pressed",c===b));drawRoster();}));
 const tile=c=>c.legend?`<a class="cc wade" href="#${CO.id}"><span class="cb" aria-hidden="true">${c.ini}</span><span class="ct"><small class="cr">${c.em} ${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>${esc(CO.tile)} →</em></span></a>`:`<button type="button" class="cc ${c.grp}" data-c="${c.id}"><span class="cb" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span><span class="ct"><small class="cr">${c.grp==="coach"?c.em+" ":""}${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>Open card →</em></span></button>`;
 $("staff").innerHTML=STAFF.filter(c=>c.grp==="coach").map(tile).join("");
-[["support","staffSup","supWrap"],["lead","staffLead","leadWrap"]].forEach(([k,id,w])=>{const c=STAFF.filter(x=>x.grp===k);$(id).innerHTML=c.map(tile).join("");$(w).hidden=!c.length;});
+[["support","staffSup","supWrap"],["lead","staffLead","leadWrap"]].forEach(([k,id,w])=>{const c=STAFF.filter(x=>x.grp===k);$(id).innerHTML=c.map(tile).join("");$(id).classList.toggle("n4",c.length%4===0&&c.length%3!==0);$(w).hidden=!c.length;});
 if(SUPPORT.length){$("staffMore").hidden=false;$("staffMore").textContent="Also on staff: "+SUPPORT.map(x=>x[0]+" ("+x[1]+")").join(", ")+".";}
 const openC=id=>{const c=STAFF.find(x=>x.id===id);if(!c||c.legend)return;
  $("dNum").innerHTML=`<span class="cb big ${c.grp}" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span>`;

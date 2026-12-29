@@ -1,6 +1,6 @@
 /* LSU Women's Hoops: everything that changes each week. Same shape as data.js (men). The page is index.html; fixed writing is in page-women.js.
    Monday: follow MONDAY.md. Records are derived from G; write {REC} (this season), {ALL} (Mulkey at LSU) or {CAREER} in text. */
-const VERSION="5.3";
+const VERSION="5.4";
 const UPDATED="Dec. 29, 2026";
 const EDITION={label:"Week of Dec. 28",date:"2026-12-28",next:"2027-01-04",nextLabel:"Mon. Jan. 4",thru:"Dec. 27",statsThru:"Dec. 27",netThru:"Dec. 27",weekEnd:"2027-01-04T00:00:00-06:00"};
 const RANK={ap:"No. 6",coach:"No. 6",asof:"AP poll, Dec. 21; Coaches poll, Dec. 22"};
@@ -21,8 +21,8 @@ const RUMORS=[
 {h:4,t:"The real test is February",c:"The fan who counted ranked opponents found only one in January: Vanderbilt.",src:TDS,u:TDU,r:"Still true in the Dec. 21 poll. Vanderbilt comes to the PMAC on Jan. 3. The other five ranked SEC games all fall in February."},
 {h:4,t:"Why was UConn ranked 11th?",c:"One fan could not follow the voters: \"Why was UConn ranked 11th at 9-4? Crazy.\" The reply was three words: strength of schedule.",src:TDS,u:TDU,r:"The NET agrees with the reply. UConn is 6th at 10-5 because it has played ten Quad 1 games. LSU has played three."},
 {h:4,t:"Credit to the role players",c:"A poster singled out Grace Knox and ZaKiyah Johnson, who \"play their roles for this team so well.\" The catch: Johnson has to stay out of foul trouble.",src:TDS,u:TDU,r:"Fair. Knox leads the team with 7.4 rebounds. Johnson is third in scoring at 14.6, and both had 11 points and 8 rebounds against UConn."},
-{h:3,t:"The doubters are coming around",c:"\"Coach looks like she has formed them into a good team,\" wrote a fan who had worried about the schedule.",src:TDS,u:TDU,r:"The numbers were there first. LSU led the country in scoring at Christmas, and Torvik has the defense No. 1."},
-{h:2,t:"Go easy on Geno",c:"Some fans took shots at UConn's coach. Another stepped in: \"Our coach has great respect for him.\"",src:TDS,u:TDU,r:"They know each other well by now. Mulkey and Auriemma are 5-5 against each other."}
+{h:3,t:"Bring home the SEC",c:"With the easy games done, one fan set the target: \"I'd love an sec title.\"",src:"TigerDroppings, Alcorn State thread, Dec. 28",u:"https://www.tigerdroppings.com/rant/lsu-sports/lsu-women-favored-by-805-vs-alcorn-st/126227587/page-5/",r:"LSU has not won one under Mulkey. Torvik projects 14-2 in the league. South Carolina, Texas and Kentucky are all unbeaten too."},
+{h:2,t:"Recruiting or scheduling?",c:"Fans argued about what has held LSU back. One pick: \"recruiting has hurt us more than scheduling.\"",src:"TigerDroppings, Alcorn State thread, Dec. 28",u:"https://www.tigerdroppings.com/rant/lsu-sports/lsu-women-favored-by-805-vs-alcorn-st/126227587/page-5/",r:"The schedule is a fair question. LSU has played three Quad 1 games. South Carolina has played nine and won them all."}
 ];
 /* Weekly scouting. Only sourced numbers. */
 const SCOUT=[
@@ -203,7 +203,54 @@ const STAFF=[
  big:[["26","Her age when Baylor made her an assistant"],["2020","WBCA Thirty Under 30"]],
  path:[["Before 2017","Baylor, several roles, including graduate assistant"],["2017-19","Baylor, associate director of operations"],["2019-21","Baylor, assistant coach"],["2021-22","LSU, assistant coach"],["Since 2022","LSU, director of recruiting, and assistant coach again since 2023"]],
  bg:["Mulkey first noticed her as a 16-year-old player at Midway High School.","She was the youngest assistant in the Big 12 when Baylor promoted her."],
- lsu:["Came to Baton Rouge with Mulkey in 2021.","Helped land ESPN's top-rated signing class."],url:"https://lsusports.net/sports/wbball/roster/coach/kaylin-rice/"}
+ lsu:["Came to Baton Rouge with Mulkey in 2021.","Helped land ESPN's top-rated signing class."],url:"https://lsusports.net/sports/wbball/roster/coach/kaylin-rice/"},
+{id:"schwartz",grp:"support",em:"🎥",name:"Joe Schwartz",role:"Assistant Coach & Assistant Director of Operations",line:"Former Texas walk-on. Runs video and the practice squad.",
+ facts:[["Hometown","Waco, Texas"],["Alma mater","Texas (2018)"],["LSU season","6th"],["Coaching since","September 2023"]],
+ big:[["4","Letters as a Texas walk-on"],["2023","National title on staff"]],
+ path:[["To 2018","Texas, walk-on under Rick Barnes and Shaka Smart"],["2019","New Orleans Saints and Pelicans, service associate"],["2021","LSU, assistant director of operations"],["Since 2023","LSU, assistant coach too"]],
+ bg:["Handles video, recruiting graphics, camps, and stats and analytics.","Coached at his old high school in Waco, Vanguard College Prep.","Named to the Big 12 Commissioner's Honor Roll eight times."],
+ lsu:["Organizes the Dream Team, the practice squad that gets LSU ready for games."],url:"https://lsusports.net/staff/joe-schwartz/"},
+{id:"roberts",grp:"support",em:"⭐",name:"Jennifer Roberts",role:"Director of Player Personnel & Influence",line:"With Mulkey since 2000. Helps players with NIL.",
+ facts:[["Hometown","Shreveport, La."],["Alma mater","Louisiana Tech (1997)"],["LSU season","6th"],["With Mulkey since","2000"]],
+ big:[["8","Seasons as a Baylor assistant"],["2005","National title with Baylor"],["2023","National title with LSU"]],
+ path:[["1990s","Louisiana Tech, Lady Techsters team manager for four years"],["2000","Baylor, assistant coach for eight seasons, then operations"],["2021","LSU, director of player personnel"],["Since 2022","LSU, director of player personnel and influence"]],
+ bg:["Guides players on endorsement deals and building their own brands.","Also runs player appearances and community service, and works with academics.","Women's Hoop Scoop named her a top ten recruiting assistant in 2006."],
+ lsu:["LSU called her job the first of its kind in women's college basketball when Mulkey created it in July 2022."],url:"https://lsusports.net/sports/wbball/roster/season/2026-27/staff/jennifer-roberts"},
+{id:"ward",grp:"support",em:"🗂️",name:"Emily Ward",role:"Director of Operations",line:"Captain of the 2023 champions. Started as a walk-on.",
+ facts:[["Hometown","Bossier City, La."],["Alma mater","LSU (2022)"],["Master's","LSU (2024)"],["In the job since","August 2025"]],
+ big:[["4","Seasons as an LSU player"],["2023","National champion and captain"]],
+ path:[["2019-23","LSU, player"],["2023-24","LSU radio, color analyst for several games"],["To 2025","Louisiana Economic Development, director of business development"],["August 2025","LSU, director of operations"]],
+ bg:["Joined the team as a preferred walk-on and earned a scholarship before the 2022-23 opener.","Made the SEC Community Service Team in 2023."],
+ lsu:["Has a title from this program as a player. Now she runs its operations."],url:"https://lsusports.net/staff/emily-ward-staff"},
+{id:"powers",grp:"support",em:"🔎",name:"Chante' Powers",role:"Assistant Director of Operations & Recruiting",line:"Former WNBA operations director and high school head coach.",
+ facts:[["Hometown","Waco, Texas"],["Alma mater","Texas-Arlington (2000)"],["Master's","Baylor (2002)"],["LSU season","6th"]],
+ big:[["3","High schools as head coach"],["2002-05","Houston Comets, WNBA"]],
+ path:[["2000-02","Baylor, graduate assistant"],["2002-05","Houston Comets, director of operations"],["Then","Travis, Brenham and Crowley high schools in Texas, head coach"],["Six years","Southeast Missouri State, assistant and recruiting coordinator"],["June 2021","Texas State, assistant and recruiting coordinator"],["Since 2021","LSU, operations and recruiting"]],
+ bg:["Coached Teaira McCowan at Brenham High. McCowan was the No. 3 pick in the 2019 WNBA Draft.","Her recruiting helped Southeast Missouri State reach its first NCAA Tournament in 13 years."],
+ lsu:["Her scouting work behind the scenes was part of the 2023 title run.","Oversees the team's student managers."],url:"https://lsusports.net/sports/wbball/roster/coach/chante-powers/"},
+{id:"braud",grp:"support",em:"📅",name:"Renee' Braud",role:"Administrative Coordinator",line:"25th season with the program. Keeps the office running.",
+ facts:[["Season with the team","25th"],["Before that","Two seasons with LSU football"],["Boosters","Fast Break Club liaison"],["Alumni","Runs Alumni Weekend"]],
+ big:[["25","Seasons with LSU women's basketball"],["5","Final Fours before the 2023 title"]],
+ path:[["Two seasons","LSU football"],["Since 2002","LSU women's basketball"]],
+ bg:["Handles Mulkey's calendar, the budget, summer camps, recruiting visits and the postseason banquet."],
+ lsu:["Was here for all five Final Fours from 2004 to 2008, and for the first title in 2023."],url:"https://lsusports.net/sports/wbball/roster/season/2026-27/staff/renee-braud"},
+{id:"lene",grp:"support",em:"💪",name:"Thomas Lené",role:"Assistant Strength & Conditioning Coach",line:"Won titles with Mulkey at Baylor and LSU.",
+ facts:[["Hometown","Waco, Texas"],["Alma mater","Baylor (2016)"],["Joined LSU","May 2022"],["LSU season","5th"]],
+ big:[["2019","National title with Baylor"],["2023","National title with LSU"]],
+ path:[["Four seasons","Baylor, assistant strength coach, then interim director of athletic performance"],["Two seasons","Drake, associate strength coach"],["One season","VCU women, director of sports performance"],["May 2022","LSU, strength and conditioning"]],
+ bg:["Has a bachelor's in exercise physiology and a master's in sport pedagogy, both from Baylor."],
+ lsu:["LSU won its first national title in his first season."],url:"https://lsusports.net/staff/thomas-lene"},
+{id:"barbee",grp:"support",em:"🩺",name:"Amanda Barbee",role:"Associate Athletic Trainer",line:"LSU graduate. Back in Baton Rouge since 2019.",
+ facts:[["Hometown","New Orleans, La."],["Alma mater","LSU (2010)"],["Master's","Houston (2011)"],["Returned","June 2019"]],
+ big:[["7","Years at Houston"],["2007","National title season with LSU football, as a student"]],
+ path:[["To 2010","LSU, student in athletic training"],["Seven years","Houston, assistant director of sports medicine"],["June 2019","LSU, women's basketball trainer"]],
+ bg:["Worked with Houston's women's basketball team the whole time she was there, and with women's golf for the last three years."],
+ lsu:["Was here before Mulkey arrived."],url:"https://lsusports.net/staff/amanda-barbee/"},
+{id:"koch",grp:"support",em:"📣",name:"Kirby Koch",role:"Assistant Communications Director",line:"Went from volunteer intern to leading the team's communications.",
+ facts:[["Hometown","Sugar Land, Texas"],["Alma mater","LSU (2023)"],["Master's","LSU (2025)"],["Season with the team","2nd"]],
+ path:[["January 2020","LSU Athletics, volunteer intern"],["June 2021","LSU swimming and diving, communications"],["Through 2025","LSU baseball, daily social media"],["August 2025","LSU women's basketball, assistant communications director"]],
+ bg:["Also helped with game notes and press conferences for LSU football."],
+ lsu:["Spent six years in the communications office as a student before he was hired full time."],url:"https://lsusports.net/staff/kirby-koch/"}
 ];
 const TEAM={lsu:{pts:100.5,fg:53.6,tp:41.1,ft:73.0,reb:48.1,ast:20.9,stl:16.9,blk:5.9,tov:13.7},opp:{pts:46.8,fg:28.1,tp:23.9,ft:70.6,reb:28.7,ast:8.6,stl:6.7,blk:2.3,tov:26.1}};
 /* ESPN season totals, a second source to check the box rows against: FG,FGA,3P,FT,FTA,ORB,TRB,AST,STL,BLK,TOV */
@@ -216,7 +263,7 @@ const SEED={h:"Projected seed",f:"No. 2",d:"Dec. 24",s:"ESPN's Charlie Creme has
 const ODDS=[{h:"Projected record",v:null,f:"29-2",s:"Torvik, Dec. 28 (29.1 wins on average, 14-2 in the SEC)."},{h:"Win the title",v:11.1,f:"+800",s:"DraftKings, on ESPN's futures page, Dec. 28. It was +1200 a week ago. About an 11.1% implied chance."}];
 const PROJ=[["ESPN, Charlie Creme","No. 2 seed, 5th overall","Dec. 24"],["Her Hoop Stats","No. 2 seed","Dec. 11"],["Torvik","29-2, 14-2 SEC","Dec. 28"],["NCAA NET","No. 3 (Quad 1: 3-0)","Dec. 27"],["SEC media poll","3rd in the SEC","Preseason"]];
 const TITLE=[["DraftKings","+800","Dec. 28"],["Sportsbook Review","+2000","Dec. 16"],["BetMGM","+1900","Dec. 2"]];
-const SUPPORT=[["Joe Schwartz","Assistant Coach & Assistant Director of Operations"],["Jennifer Roberts","Director of Player Personnel & Influence"],["Emily Ward","Director of Operations"],["Chante' Powers","Assistant Director of Operations & Recruiting"],["Renee' Braud","Administrative Coordinator"],["Thomas Lené","Assistant Strength & Conditioning Coach"],["Amanda Barbee","Associate Athletic Trainer"],["Kirby Koch","Assistant Communications Director"]];
+const SUPPORT=[];
 const RAFTERS=[["33","Seimone Augustus","2002-06","Raised Jan. 24, 2010. National Player of the Year in 2005 and 2006. 2,702 points."],["34","Sylvia Fowles","2004-08","Raised Nov. 12, 2017. WNBA MVP that same year. LSU announced her statue in September 2026."]];
 const RECRUITS=[["Caroline Bradley","C","6-6","Oak Grove, La.","ESPN ranks her the No. 3 player in the class of 2027 and the top post. She signed on Nov. 11 and stays home in Louisiana."]];
 const TERMS=[["Lay","What teammates and Mulkey call MiLaysia Fulwiley."],["The Show","This season's name for LSU women's basketball. You will see it on the signs."],["Paint points","Points scored close to the basket. LSU scored 72 of them on opening night."],["Points off turnovers","What LSU does after a steal. It had 58 at Northwestern State."],["Net rating","Points scored minus points allowed per 100 possessions, adjusted for opponent."],["Effective FG%","Field goal percentage with threes counted as 1.5 makes."],["NET","The NCAA's official ranking, used by the selection committee to sort teams and quadrants."],["Quad 1 win","A win over a strong opponent, graded by location. The committee counts these."],["Hosting","The top 16 seeds play the first two rounds at home. A No. 2 seed would mean March in Baton Rouge."],["Double-double","Ten or more in two stats in one game, usually points and rebounds."],["Transfer portal","How college players change schools. Jada Williams, Reynolds and Larry came through it this year, and Fulwiley the year before."],["PMAC","The Pete Maravich Assembly Center, home of both LSU teams."]];

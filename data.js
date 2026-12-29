@@ -1,6 +1,6 @@
 /* LSU Hoops Gameday Program: everything that changes lives in this file. The page (index.html) never needs editing for a new edition.
    Monday: follow MONDAY.md. Records are derived from G; write {REC} where a record must appear in text. */
-const VERSION="5.3";
+const VERSION="5.4";
 const UPDATED="Dec. 29, 2026";
 /* Weekly cadence: one edition every Monday after the AP poll. */
 const EDITION={label:"Week of Dec. 28",date:"2026-12-28",next:"2027-01-04",nextLabel:"Mon. Jan. 4",thru:"Dec. 28",statsThru:"Dec. 28",netThru:"Dec. 26",weekEnd:"2027-01-04T00:00:00-06:00"};
@@ -8,7 +8,7 @@ const RANK={ap:"No. 4",coach:"No. 6",asof:"AP poll, Dec. 21; Coaches poll, Dec. 
 const POLLS=[["Pre","NR","NR"],["Nov. 9","NR","NR"],["Nov. 16","25","25"],["Nov. 23","20","23"],["Nov. 30","17","18"],["Dec. 7","14","16"],["Dec. 14","5","8"],["Dec. 21","4","6"]];
 const NEWS=[["Dec. 28", "LSU 86, Washington State 63. tPear is back for a night, LSU opens 18-2, and Dessert has a season-high 20 points and 10 rebounds."], ["Dec. 28", "Still No. 5 in the NET, through games of Dec. 26. LSU is 3-0 in Quad 1 and 3-0 in Quad 2."], ["Dec. 27", "The president could sign the Protect College Sports Act this week, reports say, maybe at a bowl game on New Year's Day. That would settle the fifth seasons of Clark and Dent."], ["Dec. 26", "Dent's 10 assists against Louisiana gave him seven games this season with 10 or more. Busting Brackets says that ties Randy Livingston's LSU record from 1994-95."], ["Dec. 23", "Kentucky's Supreme Court puts Skyy Clark's fifth season back in force while his appeal goes on. It covers more than 30 athletes."], ["Dec. 22", "LSU 83, Louisiana 66. Johnny Jones runs the bench while tPear serves the first game of his suspension. Dioubate has 15 points, 12 rebounds and 5 blocks."]];
 /* Rumor Mill: real fan-board and social chatter, labeled unverified. Heat 1-5. Never crimes, sexual, drugs, health or family claims about real people; never invent. */
-const RUMORS=[{"h": 5, "t": "Around here we say 13-0", "c": "The top reply under the Louisiana story corrected the writer: \"We say 13-0 around these parts, Staff Reporter.\"", "src": "TigerDroppings, Louisiana game thread, Dec. 22", "u": "https://www.tigerdroppings.com/lsu-basketball/no-4-lsu-pulls-away-from-ul-lafayette-to-remain-unbeaten/126200556/", "r": "So do we, because that is what happened on the court. The official count is one lower, since LSU vacated the ULM win."}, {"h": 5, "t": "Why is Houston ranked higher?", "c": "The question got 41 upvotes under the AP poll story. Another fan pointed out that LSU won by double digits \"in their own city.\"", "src": "TigerDroppings, AP poll thread, Dec. 21", "u": "https://www.tigerdroppings.com/lsu-basketball/lsu-climbs-the-rankings-receives-first-place-votes-in-ap-poll/126187741/", "r": "LSU did win 76-63 in Houston on Dec. 13, and it is Houston's only loss. The gap in the poll is 31 points. The NET likes Houston more too: 2nd, with LSU 5th."}, {"h": 4, "t": "Give each assistant a game", "c": "Who sits in tPear's chair for the first two SEC games? \"I'm thinking each of them will get a game,\" one fan guessed. Others want Rick Stansbury.", "src": "TigerDroppings, Tiger Rant, Dec. 23", "u": "https://www.tigerdroppings.com/rant/lsu-sports/will-johnny-hc-the-next-2-games/126204960/", "r": "LSU has not said. Jones told reporters he would check with Wade after Christmas."}, {"h": 4, "t": "Welcome back, Johnny", "c": "Fans were glad to see Johnny Jones in charge again. One called him \"a class act.\"", "src": "TigerDroppings, Jones press conference thread, Dec. 22 and 23", "u": "https://www.tigerdroppings.com/lsu-basketball/video-johnny-jones-postgame-press-conference-after-the-ul-lafayette-win/126201742/", "r": "A better night than his last one in the job. LSU fired him in March 2017 and hired Wade to replace him. Wade hired him back in April."}, {"h": 3, "t": "Sit out Washington State instead", "c": "One fan wanted tPear to skip a 6-9 team, not an SEC game. The board voted him down hard. The most popular answer: \"The better question is why did we agree.\"", "src": "TigerDroppings, Tiger Rant, Dec. 23", "u": "https://www.tigerdroppings.com/rant/lsu-sports/lsu-v-washington-state-mbb-game/126207032/", "r": "The three games were part of the deal with the SEC: Louisiana, South Carolina and Alabama. Washington State was never one of them."}, {"h": 2, "t": "Sweet 16 lock with that bracket", "c": "A fan liked the path in ESPN's latest bracket. The next reply: \"Way too early.\"", "src": "TigerDroppings, bracketology thread, Dec. 22", "u": "https://www.tigerdroppings.com/lsu-basketball/lsu-earns-high-seed-in-espns-latest-bracketology/126195089/", "r": "Joe Lunardi has LSU as a No. 2 seed that opens against Kent State. All 18 SEC games are still to play."}];
+const RUMORS=[{"h": 5, "t": "It is 14-0, thank you", "c": "The top post in the best-start thread: \"Really 14 - 0 dont care what anybody says.\" It drew 44 upvotes and no downvotes.", "src": "TigerDroppings, best start thread, Dec. 28", "u": "https://www.tigerdroppings.com/rant/lsu-sports/lsu-basketball-best-start-since-1999-2000/126240180/", "r": "On the court, yes, and that is how we count it. The official record is 13-0 without ULM. Either way it is LSU's best start since 1999-2000."}, {"h": 5, "t": "Who gets the chair Saturday?", "c": "Fans have been guessing since before Christmas. \"I'm thinking each of them will get a game,\" one wrote. Others want Rick Stansbury.", "src": "TigerDroppings, Tiger Rant, Dec. 23", "u": "https://www.tigerdroppings.com/rant/lsu-sports/will-johnny-hc-the-next-2-games/126204960/", "r": "tPear is keeping it quiet. After the Washington State game he said he would announce it Saturday."}, {"h": 4, "t": "13-5 would be plenty", "c": "A thread asked if LSU could go 15-3 in the SEC. The most popular answer aimed lower: \"I'd be amped up with 13-5.\"", "src": "TigerDroppings, SEC record thread, Dec. 28", "u": "https://www.tigerdroppings.com/rant/lsu-sports/if-lsu-can-go-15-3-in-conference-play-this-year-they-will-be-back-over-0500/126237489/", "r": "Our numbers say 11-7. Six of the games LSU is favored to win are close to even."}, {"h": 4, "t": "Two seed or one seed?", "c": "One fan predicted a 2. The first reply wanted more: \"no reason we shouldn't be a 1 seed.\" He is counting on the schedule.", "src": "TigerDroppings, seed prediction thread, Dec. 29", "u": "https://www.tigerdroppings.com/rant/lsu-sports/predict-lsus-mbb-seed-in-the-ncaa-tournament/126241404/", "r": "Joe Lunardi had LSU as a No. 2 seed on Dec. 22. Grantley CBB gave LSU a 22% chance of a No. 1."}, {"h": 3, "t": "Empty the bench", "c": "Up 24, one fan wanted Gilad Levy in the game. The board voted him down. \"Every possession matters for seeding,\" went the reply.", "src": "TigerDroppings, Tiger Rant, Dec. 28", "u": "https://www.tigerdroppings.com/rant/lsu-sports/up-24-why-no-roo-or-gilad/126240111/", "r": "Only eight Tigers played against Washington State. Levy has played in five of the 14 games."}, {"h": 2, "t": "No. 1 by the end of January", "c": "A fan sees LSU on top of the poll after three weeks of SEC play. \"Let it happen!\"", "src": "TigerDroppings, best start thread, Dec. 28", "u": "https://www.tigerdroppings.com/rant/lsu-sports/lsu-basketball-best-start-since-1999-2000/126240180/", "r": "LSU is No. 4. Those three weeks bring Alabama, Tennessee, Kentucky, Texas A&M and Texas."}];
 const RAFTERS=[["50","Bob Pettit","1951-54","Retired 1954. 27.4 points and 14.8 rebounds a game. Hall of Famer."],["23","Pete Maravich","1967-70","Retired 1970. NCAA record 3,667 points, 44.2 a game."],["33","Shaquille O'Neal","1989-92","Retired 2000. Two-time SEC Player of the Year."],["40","Rudy Macklin","1981 Final Four","Retired 2010. 2,080 points and a school-record 1,276 rebounds."],["35","Mahmoud Abdul-Rauf","1988-90","Retired 2020. Played as Chris Jackson. All-American."]];
 const SAGA=[
 {era:"2013 to 2017",ic:"🏀",away:1,sh:"Pre-LSU",t:"Before LSU",w:"Chattanooga and VCU",p:["Nashville native, Clemson Class of 2005, former Clemson student manager. Assistant at Harvard and VCU under Shaka Smart.","Two years as head coach at Chattanooga, then two at his old VCU job. LSU hired him in March 2017. He was 34."],r:[["2013-14","Chattanooga","18-15","CIT first round"],["2014-15","Chattanooga","22-10",""],["2015-16","VCU","25-11","NCAA Tournament"],["2016-17","VCU","26-9","NCAA Round of 64"]]},
@@ -28,181 +28,6 @@ const ERAS={home:[["First stint","105-51"],["The return","{REC}"],["All at LSU",
 const RECRUITS=[["Reese Alston","PG","6-2","Houston (Second Baptist)","Five-star point guard. First to sign on Nov. 11."],["King Gibson","G","6-5","Greensboro, N.C. (Spire Academy)","Five-star. Rivals ranks him the No. 1 combo guard in the class."],["Xavier Young","C","6-10","Lewisville, Texas (Faith Family Academy)","Five-star big man. Reclassified from 2028 to join a year early. Averaged 10.4 points and 7.8 rebounds on the UAA circuit."]];
 /* Weekly scouting for each opponent in the coming week. Refresh every Monday. players: tap a row to expand. Only sourced numbers. */
 const SCOUT=[
- {
-  "o": "Washington State",
-  "rec": "6-9",
-  "conf": "Pac-12",
-  "coach": "David Riley",
-  "c1": "#981E32",
-  "c2": "#FFFFFF",
-  "team": [
-   [
-    "Points per game",
-    "74.3"
-   ],
-   [
-    "Turnovers per game",
-    "15.5"
-   ],
-   [
-    "Three-point %",
-    "31.4"
-   ],
-   [
-    "Torvik T-Rank",
-    "No. 153"
-   ],
-   [
-    "Torvik-based projection",
-    "LSU 86-67"
-   ],
-   [
-    "LSU win chance",
-    "96%"
-   ]
-  ],
-  "lineupLabel": "Players to know",
-  "players": [
-   {
-    "n": "3",
-    "name": "Jaylen Harrell",
-    "pos": "G",
-    "cl": "R-Fr.",
-    "from": "6-5 · Boston",
-    "line": "11.7 pts",
-    "st": [
-     [
-      "Rebounds",
-      "3.1"
-     ],
-     [
-      "Steals",
-      "1.5"
-     ],
-     [
-      "FG%",
-      "48.1"
-     ],
-     [
-      "3P%",
-      "32.4"
-     ],
-     [
-      "FT%",
-      "93.5"
-     ]
-    ],
-    "note": "The leading scorer. Transferred from Providence. Almost never misses at the line."
-   },
-   {
-    "n": "7",
-    "name": "Lazerek Houston",
-    "pos": "G",
-    "cl": "So.",
-    "from": "5-10 · Lincoln, Neb.",
-    "line": "10.3 pts",
-    "st": [
-     [
-      "Assists",
-      "4.0"
-     ],
-     [
-      "FG%",
-      "40.0"
-     ],
-     [
-      "3P%",
-      "34.7"
-     ],
-     [
-      "FT%",
-      "83.7"
-     ]
-    ],
-    "note": "The point guard and the shortest Cougar. LSU's press will come at him first."
-   },
-   {
-    "n": "33",
-    "name": "Jamari Phillips",
-    "pos": "G",
-    "cl": "Jr.",
-    "from": "6-4 · Oakland, Calif.",
-    "line": "10.0 pts",
-    "st": [
-     [
-      "Rebounds",
-      "3.0"
-     ],
-     [
-      "Steals",
-      "1.2"
-     ],
-     [
-      "3P%",
-      "31.8"
-     ]
-    ],
-    "note": "Led them with 16 points in the win over Eastern Washington on Dec. 22."
-   },
-   {
-    "n": "0",
-    "name": "Ronnie Harrison Jr.",
-    "pos": "F",
-    "cl": "Sr.",
-    "from": "6-8 · Forney, Texas",
-    "line": "10.0 pts",
-    "st": [
-     [
-      "Rebounds",
-      "6.7"
-     ],
-     [
-      "Assists",
-      "1.8"
-     ],
-     [
-      "FG%",
-      "40.0"
-     ],
-     [
-      "FT%",
-      "82.1"
-     ]
-    ],
-    "note": "The top rebounder. Had 11 against Eastern Washington."
-   },
-   {
-    "n": "10",
-    "name": "Sebastian Akins",
-    "pos": "G",
-    "cl": "Jr.",
-    "from": "6-3 · Concord, N.C.",
-    "line": "8.7 pts",
-    "st": [
-     [
-      "Assists",
-      "2.9"
-     ],
-     [
-      "Steals",
-      "1.3"
-     ],
-     [
-      "FT%",
-      "90.5"
-     ]
-    ],
-    "note": "A second ball handler who came from Wake Forest."
-   }
-  ],
-  "bench": "No. 24 Dominik Robinson (F, 6-10): 5.5 points on 56.5% shooting. No. 2 Tyler Kropp (F, 6-10): 6.2 points and 3.7 rebounds.",
-  "keys": [
-   "tPear is back on the bench. This is his only game in a stretch of four.",
-   "The last game before the SEC. LSU has won every home game this season.",
-   "Ball security. The Cougars turn it over 15.5 times a game, and LSU only forced 4 against Louisiana."
-  ],
-  "src": "ESPN stats (15 games); WSU Athletics roster; Spokesman-Review recap, Dec. 22; Torvik ratings (Dec. 28)"
- },
  {
   "o": "South Carolina",
   "rec": "11-2",
@@ -390,30 +215,30 @@ const G=[
 {d:"Tue. Dec. 22",t:"2026-12-22T17:00:00-06:00",o:"Louisiana",l:"H",tv:"SEC Network",n:"Wade suspended (1 of 3)",s:[83,66],lsu:[30,43,6,11,17,30,8,38,16,2,8,10,15],opp:[24,61,12,28,6,11,10,22,12,6,2,4,22],top:["Mo Dioubate: 15 points, 12 rebounds, career-high-tying 5 blocks","Michael Ruzic: 14 points on 5 of 8, 7 rebounds","Brice Dessert: 13 points on 5 of 5 shooting","Donovan Dent: 13 points, 10 assists","Abdi Bashir Jr.: 10 points on 3 of 4"],rec:"Johnny Jones coached in Wade's place. Louisiana led by eight in the first half and it was 38-38 at the break. LSU won the second half 45-28 and led by as many as 21. The Tigers shot 69.8%, their best of the season, and won the paint 40-18. They also missed 13 free throws and forced only 4 turnovers. Jones: \"I thought our guys did a great job of closing out the half.\""},
 {d:"Mon. Dec. 28",t:"2026-12-28T19:00:00-06:00",o:"Washington State",l:"H",tv:"SECN+",s:[86,63],lsu:[31,70,5,19,19,28,20,45,16,13,6,10,12],opp:[24,54,10,25,5,8,6,29,13,7,5,20,21],top:["Brice Dessert: season-high 20 points on 8 of 11, 10 rebounds (7 offensive)","Mo Dioubate: 15 points on 5 of 6, 9 rebounds","Saliou Niang: 15 points, 7 rebounds, 3 steals","Donovan Dent: 7 points, 8 assists, 4 steals","Abdi Bashir Jr.: 9 points on three threes"],rec:"Wade coached this one between suspension games. LSU opened 18-2, led 44-29 at the half and never trailed. The Tigers grabbed 20 offensive rebounds, won the paint 50-26 and turned 20 turnovers into 26 points. They won by 23 on a night they made 5 of 19 threes. Wade called it \"the final exam before SEC play.\""},
 {d:"Sat. Jan. 2",t:"2027-01-02T14:30:00-06:00",o:"South Carolina",l:"H",tv:"SEC Network",sec:1,n:"SEC opener · Wade suspended (2 of 3)",big:1,wp:83,pj:[81,71]},
-{d:"Tue. Jan. 5",t:"2027-01-05T18:00:00-06:00",o:"at Alabama",l:"A",tv:"SEC Network",sec:1,n:"Wade suspended (3 of 3)",wp:50,pj:[89,89]},
-{d:"Sat. Jan. 9",t:"2027-01-09T19:30:00-06:00",o:"Tennessee",l:"H",tv:"SEC Network",sec:1,big:1,wp:65,pj:[78,74]},
-{d:"Wed. Jan. 13",t:"2027-01-13T18:00:00-06:00",o:"at Kentucky",l:"A",tv:"SEC Network",sec:1,n:"Rupp Arena",big:1,wp:52,pj:[80,79]},
-{d:"Sat. Jan. 16",t:"2027-01-16T17:00:00-06:00",o:"at Texas A&M",l:"A",tv:"SEC Network",sec:1,wp:50,pj:[88,88]},
-{d:"Tue. Jan. 19",t:"2027-01-19T20:00:00-06:00",o:"Texas",l:"H",tv:"SEC Network",sec:1,wp:55,pj:[82,81]},
-{d:"Sat. Jan. 23",t:"2027-01-23T14:30:00-06:00",o:"Auburn",l:"H",tv:"SEC Network",sec:1,big:1,wp:68,pj:[81,76]},
-{d:"Tue. Jan. 26",t:"2027-01-26T20:00:00-06:00",o:"at Arkansas",l:"A",tv:"SEC Network",sec:1,wp:48,pj:[79,79]},
+{d:"Tue. Jan. 5",t:"2027-01-05T18:00:00-06:00",o:"at Alabama",l:"A",tv:"SEC Network",sec:1,n:"Wade suspended (3 of 3)",wp:51,pj:[89,89]},
+{d:"Sat. Jan. 9",t:"2027-01-09T19:30:00-06:00",o:"Tennessee",l:"H",tv:"SEC Network",sec:1,big:1,wp:66,pj:[78,74]},
+{d:"Wed. Jan. 13",t:"2027-01-13T18:00:00-06:00",o:"at Kentucky",l:"A",tv:"SEC Network",sec:1,n:"Rupp Arena",big:1,wp:55,pj:[80,79]},
+{d:"Sat. Jan. 16",t:"2027-01-16T17:00:00-06:00",o:"at Texas A&M",l:"A",tv:"SEC Network",sec:1,wp:51,pj:[88,88]},
+{d:"Tue. Jan. 19",t:"2027-01-19T20:00:00-06:00",o:"Texas",l:"H",tv:"SEC Network",sec:1,wp:55,pj:[83,81]},
+{d:"Sat. Jan. 23",t:"2027-01-23T14:30:00-06:00",o:"Auburn",l:"H",tv:"SEC Network",sec:1,big:1,wp:68,pj:[82,76]},
+{d:"Tue. Jan. 26",t:"2027-01-26T20:00:00-06:00",o:"at Arkansas",l:"A",tv:"SEC Network",sec:1,wp:49,pj:[79,79]},
 {d:"Sat. Jan. 30",t:"2027-01-30T14:30:00-06:00",o:"at Georgia",l:"A",tv:"SEC Network",sec:1,wp:58,pj:[82,79]},
-{d:"Tue. Feb. 2",t:"2027-02-02T20:00:00-06:00",o:"Vanderbilt",l:"H",tv:"ESPNU",sec:1,wp:49,pj:[80,80]},
-{d:"Sat. Feb. 6",t:"2027-02-06T15:00:00-06:00",o:"Ole Miss",l:"H",tv:"ESPN2",sec:1,wp:57,pj:[78,76]},
-{d:"Sat. Feb. 13",t:"2027-02-13T12:00:00-06:00",o:"at Oklahoma",l:"A",tv:"SEC Network",sec:1,wp:67,pj:[78,73]},
-{d:"Wed. Feb. 17",t:"2027-02-17T19:00:00-06:00",o:"Florida",l:"H",tv:"SEC Network",sec:1,big:1,wp:53,pj:[80,80]},
-{d:"Sat. Feb. 20",t:"2027-02-20T17:00:00-06:00",o:"at Mississippi State",l:"A",tv:"SEC Network",sec:1,wp:59,pj:[81,78]},
-{d:"Wed. Feb. 24",t:"2027-02-24T18:00:00-06:00",o:"at Auburn",l:"A",tv:"SEC Network",sec:1,wp:45,pj:[78,79]},
-{d:"Sat. Feb. 27",t:"2027-02-27T19:30:00-06:00",o:"Texas A&M",l:"H",tv:"SEC Network",sec:1,wp:72,pj:[91,85]},
+{d:"Tue. Feb. 2",t:"2027-02-02T20:00:00-06:00",o:"Vanderbilt",l:"H",tv:"ESPNU",sec:1,wp:50,pj:[80,80]},
+{d:"Sat. Feb. 6",t:"2027-02-06T15:00:00-06:00",o:"Ole Miss",l:"H",tv:"ESPN2",sec:1,wp:56,pj:[79,77]},
+{d:"Sat. Feb. 13",t:"2027-02-13T12:00:00-06:00",o:"at Oklahoma",l:"A",tv:"SEC Network",sec:1,wp:68,pj:[78,72]},
+{d:"Wed. Feb. 17",t:"2027-02-17T19:00:00-06:00",o:"Florida",l:"H",tv:"SEC Network",sec:1,big:1,wp:54,pj:[81,80]},
+{d:"Sat. Feb. 20",t:"2027-02-20T17:00:00-06:00",o:"at Mississippi State",l:"A",tv:"SEC Network",sec:1,wp:59,pj:[81,79]},
+{d:"Wed. Feb. 24",t:"2027-02-24T18:00:00-06:00",o:"at Auburn",l:"A",tv:"SEC Network",sec:1,wp:46,pj:[78,79]},
+{d:"Sat. Feb. 27",t:"2027-02-27T19:30:00-06:00",o:"Texas A&M",l:"H",tv:"SEC Network",sec:1,wp:72,pj:[92,85]},
 {d:"Tue. Mar. 2",t:"2027-03-02T20:00:00-06:00",o:"Arkansas",l:"H",tv:"ESPNU",sec:1,wp:71,pj:[82,76]},
-{d:"Sat. Mar. 6",t:"2027-03-06T13:00:00-06:00",o:"at Missouri",l:"A",tv:"SEC Network",sec:1,n:"Regular-season finale",wp:58,pj:[80,78]},
+{d:"Sat. Mar. 6",t:"2027-03-06T13:00:00-06:00",o:"at Missouri",l:"A",tv:"SEC Network",sec:1,n:"Regular-season finale",wp:59,pj:[80,78]},
 {d:"Mar. 10-14",t:"",o:"SEC Tournament",l:"N",tv:"SEC Network, ESPN",n:"Bridgestone Arena, Nashville",big:1}
 ];
 
 /* This week's writing. Rewrite every Monday: cover title, deck and cards; storylines; rumor lede; stats lede and insights. */
 const COPY={
- "cover": {"title": "Still perfect. Now the SEC.", "deck": "{REC} on the court and No. 4 in the country. LSU pulled away from Louisiana without tPear, and Skyy Clark won another round in court. Then tPear came back for a night and LSU beat Washington State by 23. The SEC starts Saturday, Jan. 2.", "cards": [{"e": "🏀", "t": "Who to watch", "p": "Donovan Dent. He averages 8.5 assists and had 10 more against Louisiana. He has seven games with 10 or more, and Busting Brackets says that ties the LSU season record.", "href": "#roster", "link": "Full roster"}, {"e": "📈", "t": "How good are we?", "p": "Fifth in the NET, with six wins over Quad 1 and Quad 2 teams. Torvik has the offense 9th and the defense 49th.", "href": "#stats", "link": "The numbers"}, {"e": "⚖️", "t": "The fine print", "p": "tPear coached Monday. Now he sits for South Carolina and Alabama. LSU has not named his stand-in. The official record is one win lighter than ours, because LSU vacated the ULM game.", "href": "#story", "link": "Storylines"}]},
- "story": "<h3 style=\"margin-top:20px\">A familiar face in the big chair</h3>\n  <p>Minutes before tip on Dec. 22, LSU said who would coach in tPear's place: Johnny Jones. He held the job from 2012 to 2017. LSU fired him and hired Wade. Nine years later, Wade picked him to fill in.</p>\n  <p>It started badly. LSU went more than six minutes without a basket and trailed 23-15. Louisiana made seven threes in the first half. A late run tied it 38-38. Then LSU won the second half 45-28. The play of the night came with the lead at six: Mo Dioubate missed a free throw, grabbed his own rebound and dunked it.</p>\n  <div class=\"callout\"><b>Jones on who is in charge</b>\"We know who drives the ship. Will's not only a great coach. He's like a CEO.\"</div>\n  <h3>Clark's case is almost over</h3>\n  <p>Two things went Skyy Clark's way before Christmas. On Dec. 22 the NCAA told schools that players suing for a fifth season will be cleared once the Protect College Sports Act becomes law. The Senate has passed it, and reports say the president could sign it this week, maybe at a bowl game on New Year's Day. On Dec. 23 Kentucky's Supreme Court put his original court order back in force while the appeal goes on.</p>\n  <p>Donovan Dent is in the same class and gets the same protection. The Baton Rouge hearing on Jan. 5 was still on the calendar in the last reports we found. If the bill is signed first, it may not matter.</p>\n  <h3>Who coaches the SEC opener?</h3>\n  <p>tPear was back Monday and LSU beat Washington State 86-63. Now he misses South Carolina on Jan. 2 and Alabama on Jan. 5. LSU has not named anyone for those two. Jones said he would check with Wade after Christmas. The other two former head coaches on staff are Rick Stansbury and Damon Stoudamire.</p>\n  <h3>The defense has a question to answer</h3>\n  <p>LSU shot 69.8% against Louisiana, its best night of the season. It needed to. The Cajuns made 12 of 28 threes and turned the ball over only four times. In five days LSU fell from 35th to 53rd in Torvik's defensive ratings. Washington State was a start: 63 points, 20 turnovers, and a climb back to 49th.</p>\n  <h3>Eighteen games that decide everything</h3>\n  <p>South Carolina is 11-2 and has three scorers who stand 6-10 or taller. Then come Alabama, Tennessee and Kentucky in nine days. Vanderbilt and Texas are unbeaten too. Our numbers favor LSU in 13 of the 18 SEC games. Two are coin flips, at Alabama and at Texas A&M. Only three are safer than 70%.</p>",
+ "cover": {"title": "Still perfect. Now the SEC.", "deck": "{REC} on the court and No. 4 in the country. LSU pulled away from Louisiana without tPear, and Skyy Clark won another round in court. Then tPear came back for a night and LSU beat Washington State by 23. The SEC starts Saturday, Jan. 2.", "cards": [{"e": "🏀", "t": "Who to watch", "p": "Donovan Dent. He averages 8.5 assists and had 10 more against Louisiana. He has seven games with 10 or more, and Busting Brackets says that ties the LSU season record.", "href": "#roster", "link": "Full roster"}, {"e": "📈", "t": "How good are we?", "p": "Fifth in the NET, with six wins over Quad 1 and Quad 2 teams. Torvik has the offense 9th and the defense 49th.", "href": "#stats", "link": "The numbers"}, {"e": "⚖️", "t": "The fine print", "p": "tPear coached Monday. Now he sits for South Carolina and Alabama. He says he will name his stand-in Saturday. The official record is one win lighter than ours, because LSU vacated the ULM game.", "href": "#story", "link": "Storylines"}]},
+ "story": "<h3 style=\"margin-top:20px\">A familiar face in the big chair</h3>\n  <p>Minutes before tip on Dec. 22, LSU said who would coach in tPear's place: Johnny Jones. He held the job from 2012 to 2017. LSU fired him and hired Wade. Nine years later, Wade picked him to fill in.</p>\n  <p>It started badly. LSU went more than six minutes without a basket and trailed 23-15. Louisiana made seven threes in the first half. A late run tied it 38-38. Then LSU won the second half 45-28. The play of the night came with the lead at six: Mo Dioubate missed a free throw, grabbed his own rebound and dunked it.</p>\n  <div class=\"callout\"><b>Jones on who is in charge</b>\"We know who drives the ship. Will's not only a great coach. He's like a CEO.\"</div>\n  <h3>Clark's case is almost over</h3>\n  <p>Two things went Skyy Clark's way before Christmas. On Dec. 22 the NCAA told schools that players suing for a fifth season will be cleared once the Protect College Sports Act becomes law. The Senate has passed it, and reports say the president could sign it this week, maybe at a bowl game on New Year's Day. On Dec. 23 Kentucky's Supreme Court put his original court order back in force while the appeal goes on.</p>\n  <p>Donovan Dent is in the same class and gets the same protection. The Baton Rouge hearing on Jan. 5 was still on the calendar in the last reports we found. If the bill is signed first, it may not matter.</p>\n  <h3>Who coaches the SEC opener?</h3>\n  <p>tPear was back Monday and LSU beat Washington State 86-63. Now he misses South Carolina on Jan. 2 and Alabama on Jan. 5. He would not say who runs the bench. He plans to announce it Saturday. The other two former head coaches on staff are Rick Stansbury and Damon Stoudamire.</p>\n  <h3>The defense has a question to answer</h3>\n  <p>LSU shot 69.8% against Louisiana, its best night of the season. It needed to. The Cajuns made 12 of 28 threes and turned the ball over only four times. In five days LSU fell from 35th to 53rd in Torvik's defensive ratings. Washington State was a start: 63 points, 20 turnovers, and a climb back to 49th.</p>\n  <h3>Eighteen games that decide everything</h3>\n  <p>South Carolina is 11-2 and has three scorers who stand 6-10 or taller. Then come Alabama, Tennessee and Kentucky in nine days. Vanderbilt and Texas are unbeaten too. Our numbers favor LSU in 15 of the 18 SEC games, but six of those are at 56% or less. Vanderbilt at home is a coin flip. Only three are safer than 70%.</p>",
  "timeline": [
   [
    "March 26",
@@ -480,7 +305,7 @@ const COPY={
    "Johnny Jones coaches LSU again. The Tigers beat Louisiana 83-66 in the first game of Wade's suspension."
   ]
  ],
- "rumorLede": "Christmas week on TigerDroppings: the count, the coaches and Houston. <b>None of this is verified.</b> Ranked by heat, with a reality check under each. Chatter, not news.",
+ "rumorLede": "The board after Washington State: the count, the chair and the seed line. <b>None of this is verified.</b> Ranked by heat, with a reality check under each. Chatter, not news.",
  "statsTitle": "A top-10 offense: the numbers agree",
  "statsLede": "LSU scores 90.4 a game and makes 52.8% of its shots. Torvik ranks the offense 9th in the country and the defense 49th."
 };
@@ -569,7 +394,7 @@ const TEAM={lsu:{pts:90.4,fg:52.8,tp:37.5,ft:73.0,reb:35.7,ast:17.7,stl:8.8,blk:
 const KP=[["NET rank","No. 5",""],["Quad 1","3-0",""],["Quad 2","3-0",""],["Quad 3","1-0",""],["Quad 4","5-0",""],["Home / road / neutral","8-0 / 1-0 / 3-0",""]];
 const TR=[["T-Rank","No. 25",""],["Adjusted offense","123.2","9"],["Adjusted defense","99.8","49"],["Effective FG%","59.2","9"],["Opponent eFG%","45.9","39"],["Turnover rate","16.0","80"],["Turnovers forced","20.0","64"],["Offensive rebound %","35.4","84"],["Opp. offensive rebound %","30.4","140"],["Free throw rate","45.2","30"],["2-point %","60.6","12"],["Opponent 2-point %","45.4","28"],["3-point %","37.5","42"],["Opponent 3-point %","31.2","98"],["Wins Above Bubble","+3.8","1"]];
 const MAKE=[["Grantley CBB",99,"Listed as above 99%, with a 22% chance of a No. 1 seed","Dec. 21"],["CFB Root",90.3,"200,000 simulated seasons; 17.7% chance of a top-4 seed","Dec. 26"]];
-const ODDS=[{h:"Projected record",v:null,f:"25-7",s:"Our game odds from Torvik's ratings, Dec. 28 (24.6 wins, 11-7 in the SEC). Torvik's own forecast is 24.2 wins, 10-8 in the SEC. Grantley CBB said 26-6 on Dec. 21."},{h:"Win the title",v:4.3,f:"+2200",s:"DraftKings, Dec. 28, the same as a week ago. About a 4.3% implied chance."}];
+const ODDS=[{h:"Projected record",v:null,f:"25-7",s:"Our game odds from Torvik's ratings, Dec. 29 (24.7 wins, 11-7 in the SEC). Torvik's own forecast is 24.4 wins, 10-8 in the SEC. Grantley CBB said 26-6 on Dec. 21."},{h:"Win the title",v:4.3,f:"+2200",s:"DraftKings, Dec. 28, the same as a week ago. About a 4.3% implied chance."}];
 const PROJ=[["ESPN, Joe Lunardi","No. 2 seed","Dec. 22"],["Bleacher Report","No. 2 seed, 6th overall","Dec. 22"],["CFB Root","No. 4 seed, 13th overall","Dec. 26"],["Grantley CBB","No. 1 seed (22% odds)","Dec. 21"],["Lunardi, in November","No. 7 seed","Nov. 24"],["NCAA NET","No. 5 (Quad 1: 3-0)","Dec. 26"]];
 const TITLE=[["FanDuel","+1400","Dec. 21"],["Bet365","+1800","Dec. 21"],["BetMGM","+2000","Dec. 21"],["Caesars","+2000","Dec. 21"],["DraftKings","+2200","Dec. 28"]];
 /* Front office, support staff and leadership cards. SUPPORT is only for people without a card. */

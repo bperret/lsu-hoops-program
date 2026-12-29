@@ -2,9 +2,9 @@
 
 A living gameday program for LSU basketball in 2026-27, built to send to someone getting into the team. It has two sides, men and women, with one design. One new edition of each every Monday.
 
-- **Current version:** 5.3
+- **Current version:** 5.4
 - **Women's data as of:** Dec. 28, 2026 (15-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET and stats through Dec. 27. Torvik, win chances and DraftKings odds Dec. 28. Projected seed Dec. 24. Other title odds carry their own dates.
-- **Men's data as of:** Dec. 29, 2026 (14-0 on the court, 13-0 official; AP No. 4 from Dec. 21, Coaches No. 6 from Dec. 28). Box scores and player averages through Dec. 28 (Washington State). Torvik ratings and four factors Dec. 29. NET through Dec. 26. Win chances and DraftKings odds Dec. 28. Other title odds and the Grantley CBB projection are from Dec. 21.
+- **Men's data as of:** Dec. 29, 2026 (14-0 on the court, 13-0 official; AP No. 4 from Dec. 21, Coaches No. 6 from Dec. 28). Box scores and player averages through Dec. 28 (Washington State). Torvik ratings and four factors Dec. 29. NET through Dec. 26 (newest published). Win chances and Rumor Mill Dec. 29. DraftKings odds Dec. 28. Other title odds and the Grantley CBB projection are from Dec. 21.
 
 ## At A Glance
 
@@ -46,7 +46,7 @@ How to work on any app is in the App Roster's [Working Rules](https://claude.ai/
 |---|---|
 | Home | Headline, three cards, projected finish, March odds, NET, Road to Nashville season grid |
 | Games | Next game with countdown, this week's scouting reports, schedule, results, box scores with four factors, picks |
-| Roster | Player cards and sheets, coach cards (Wade opens the Legend). Men: cards for front office, support staff and leadership. Women: other staff in one line |
+| Roster | Player cards and sheets, coach cards (Wade opens the Legend). Cards for support staff on both sides, plus leadership on the men's side |
 | Stats | How We Play, poll climb, team and player numbers, NET and Torvik, March odds |
 | Storylines | This week's stories, the weekly dose, the Rumor Mill, how this roster happened |
 | Legend of tPear (men) | Will Wade's career, every season record, TigerDroppings lore |
@@ -74,12 +74,18 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 ## Tools
 
 - `tools/build.js`: writes `public/` with both sides. Vercel runs it, then `check.js`.
-- `tools/features.py <repo folder>`: opens every page in Chrome and checks the features Benton asked for (32 men, 32 women). Run `tools/build.js` first.
+- `tools/features.py <repo folder>`: opens every page in Chrome and checks the features Benton asked for (32 men, 33 women). Run `tools/build.js` first.
 - `tools/check.js`: data checks that must always pass (box scores add up, averages match, odds agree, this week is scouted, records are computed, NEWS in order, content rules).
 - `tools/team_avg.js --write` (add `women` for the women): team averages from the box rows into `data.js`.
 - `tools/torvik_odds.py` and `tools/torvik_odds_women.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 5.4 (Dec. 29, 2026)
+- Women's roster: cards for all eight support staff, from their LSU bios. Eight cards sit four across on a wide screen.
+- Men: win chances and projected scores rerun with Torvik's Dec. 29 ratings. Rumor Mill rewritten from Dec. 28 and 29 threads. Wade will name the acting coach Saturday.
+- Women: two new Rumor Mill cards from the Alcorn State thread.
+- Checked, nothing newer published: men's NET (Dec. 26), women's NET (Dec. 27), men's polls, women's Coaches poll (Dec. 22; the next is due Dec. 29).
 
 ### 5.3 (Dec. 29, 2026)
 - Cover ticket: the opponent, date and venue always shrink to fit, so long names no longer cross the tear line. Tested with every opponent left, both sides.
