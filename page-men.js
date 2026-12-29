@@ -6,13 +6,11 @@ brand:"Tiger Hoops",
 kicker:"Official gameday program · 2026-27 season",
 road:"Road to Nashville",
 rosterLede:"Zero players back from last season. Tap a player for background, season stats, best games and highlight videos.",
-staffLede:"Tap a coach for the full card. Tap Wade for his story.",
-statsTitle:"A top-10 offense: the numbers agree",
+staffLede:"Tap anyone for a full card. Tap Wade for his story.",
 pollNote:"Unranked in the preseason. The AP took Dec. 28 off, so the Dec. 21 ranking stands. Source: AP and USA Today Coaches polls.",
 teams:"365",
 boxSources:"Sports-Reference, CBS Sports and ESPN",
 statsNote:" RJ Luis played one game and has left the team.",
-sources:"LSU Athletics, Sports-Reference, ESPN, NCAA, Bart Torvik, TeamRankings, AP, CBS, On3, Tiger Rag, And The Valley Shook and TigerDroppings",
 staffSources:"LSU Athletics and LSU.edu releases and bios, ESPN, AP, Sports Illustrated, Saturday Down South, Tiger Rag, WBRZ, The Reveille",
 boxFrom:"Sports-Reference",
 gamelog:"https://www.sports-reference.com/cbb/schools/louisiana-state/men/2027-gamelogs.html",
@@ -51,12 +49,12 @@ style:`<div class="band"><div class="wrap">
     </g>
    </svg><p class="cap">Niang (7) and Dent (3) trap the ball in the corner while the others jump the passing lanes.</p></div>
   <div class="hwpt">
-   <div class="card"><h3><i class="emo" aria-hidden="true">🛡️</i>The press</h3><p>LSU picks you up full court and traps. Saliou Niang plays the point of the press, the first defender the inbounder sees. Wade says Niang "makes the press work." Dent averages 2.2 steals a game.</p><p style="margin:0">Against Arizona State: 20 points off turnovers to ASU's 6. Against High Point: 19 turnovers turned into 36 points. Opponents shoot 39.9%. The cost: fouls, and open threes when the press breaks. Louisiana made 12.</p></div>
-   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Paint first</h3><p>Dent drives, draws help and kicks to Abdi Bashir or Skyy Clark for three. LSU makes 61.6% of its twos.</p><p style="margin:0">Swing factor: the three. Bashir shoots 45%. When the threes miss, the offense stalls: 7 of 27 against ULM. When they fall, it looks like High Point: 10 of 16 and 113 points.</p></div>
+   <div class="card"><h3><i class="emo" aria-hidden="true">🛡️</i>The press</h3><p>LSU picks you up full court and traps. Saliou Niang plays the point of the press, the first defender the inbounder sees. Wade says Niang "makes the press work." Dent averages 2.4 steals a game.</p><p style="margin:0">Against Arizona State: 20 points off turnovers to ASU's 6. Against High Point: 19 turnovers turned into 36 points. Opponents shoot 40.1%. The cost: fouls, and open threes when the press breaks. Louisiana made 12.</p></div>
+   <div class="card"><h3><i class="emo" aria-hidden="true">🏀</i>Paint first</h3><p>Dent drives, draws help and kicks to Abdi Bashir or Skyy Clark for three. LSU makes 60.6% of its twos.</p><p style="margin:0">Swing factor: the three. Bashir shoots 44%. When the threes miss, the offense stalls: 7 of 27 against ULM. When they fall, it looks like High Point: 10 of 16 and 113 points.</p></div>
   </div>
  </div>
  <div class="hwp4">
-  <div class="card"><h3><i class="emo" aria-hidden="true">📏</i>Defensive glass</h3><p>Wade's target: 70% of opponents' misses.</p><div class="meter"><span><b>vs La. Tech</b><b>62%</b></span><div class="bar"><i style="width:62%"></i><em style="left:70%"></em></div></div><div class="meter"><span><b>Season (Torvik)</b><b>69.0%</b></span><div class="bar"><i style="width:69%"></i><em style="left:70%"></em></div></div><p class="src" style="margin:0">Gold line: Wade's 70% target.</p></div>
+  <div class="card"><h3><i class="emo" aria-hidden="true">📏</i>Defensive glass</h3><p>Wade's target: 70% of opponents' misses.</p><div id="dglass"></div><p class="src" style="margin:0">Season: Torvik. Last game: box score. Gold line: the 70% target.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">💪</i>Offensive glass</h3><p style="margin:0">LSU won second-chance points 19 to 7 against ULM. At Gonzaga, Ruzic and Dioubate had 13 offensive rebounds between them.</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">🐢</i>Slow starts</h3><p style="margin:0">Down 13 at Gonzaga, 12 to Arizona State, 14 to SMU, and 8 at home to Louisiana. LSU won all four. Wade on the early escapes: "the way we're winning right now is not real sustainable."</p></div>
   <div class="card"><h3><i class="emo" aria-hidden="true">🧊</i>Toughness</h3><p style="margin:0">Wade's word for the identity is mental dominance: "We got to be stone cold." Two overtime wins in two days backed it up.</p></div>

@@ -214,6 +214,7 @@ th[aria-sort=ascending] button::after{content:" ▴"}
 .bar em{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--gold)}
 .callout{background:var(--gold);color:#1b1025;padding:16px 18px;margin-top:16px}
 .callout b{font:800 20px "Barlow Condensed",sans-serif;display:block}
+#stMain .callout+h3{margin-top:24px}
 .timeline{border-left:4px solid var(--pur);padding-left:18px;display:grid;gap:14px}
 .timeline div b{font:800 18px "Barlow Condensed",sans-serif;display:block}
 .odds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
@@ -540,6 +541,7 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
      <rect x="190" width="2" height="84" fill="#1b1025" opacity=".4"/>
      <text x="16" y="26" font-family="Barlow Condensed" font-weight="700" font-size="15" fill="#461d7c">NEXT GAME · ADMIT ONE</text>
      <text id="tkO" x="16" y="56" font-family="Graduate" font-size="21" fill="#1b1025"></text>
+     <text id="tkO2" x="16" y="59" font-family="Graduate" font-size="16" fill="#1b1025"></text>
      <text id="tkD" x="16" y="75" font-family="Barlow" font-weight="600" font-size="13" fill="#1b1025"></text>
      <text id="tkV" x="226" y="54" text-anchor="middle" font-family="Graduate" font-size="24" fill="#461d7c"></text>
     </g>
@@ -581,17 +583,21 @@ footer{background:var(--purd);color:#d9ccef;font-size:14px}
  <h3 style="margin-top:36px;text-align:center"><i class="emo" aria-hidden="true">📋</i>Coaching Staff</h3>
  <p class="src" style="text-align:center;margin:4px auto 0" data-slot="staffLede"></p>
  <div class="staff" id="staff"></div>
- <p class="src" id="staffMore" style="text-align:center;margin:14px auto 0"></p>
+ <div id="supWrap" hidden><h3 style="margin-top:32px;text-align:center"><i class="emo" aria-hidden="true">🗂️</i>Front Office &amp; Support</h3>
+ <div class="staff sup" id="staffSup"></div></div>
+ <div id="leadWrap" hidden><h3 style="margin-top:32px;text-align:center"><i class="emo" aria-hidden="true">🏛️</i>LSU Leadership</h3>
+ <div class="staff lead" id="staffLead"></div></div>
+ <p class="src" id="staffMore" style="text-align:center;margin:14px auto 0" hidden></p>
 </div></div></section>
 
 <section class="page" id="p-stats" aria-labelledby="h-stats"><div class="band"><div class="wrap">
- <h2 id="h-stats" tabindex="-1"><i class="emo" aria-hidden="true">📊</i><span data-slot="statsTitle"></span></h2>
+ <h2 id="h-stats" tabindex="-1"><i class="emo" aria-hidden="true">📊</i><span id="stTitle"></span></h2>
  <p class="lede" id="stLede"></p>
- <div class="sumrow" id="statSum"></div>
- <details class="sec" open><summary><span><i class="emo" aria-hidden="true">🪜</i>Poll climb</span></summary><div class="secb"><p class="src">Where LSU has ranked each Monday this season.</p><div class="polls" id="polls"></div><p class="src" data-slot="pollNote"></p></div></details>
  <div class="xc"><button class="chip" id="expAll">Expand All</button><button class="chip" id="colAll">Collapse All</button></div>
- <details class="sec" open><summary><span><i class="emo" aria-hidden="true">💡</i>What the numbers say</span></summary><div class="secb"><div class="grid3" style="margin-top:12px" id="insights"></div></div></details>
- <details class="sec" open><summary><span><i class="emo" aria-hidden="true">⚔️</i>LSU vs opponents, per game</span></summary><div class="secb" style="max-width:760px;margin:0 auto"><p class="src"><span style="color:var(--hi)">■</span> LSU &nbsp; <span style="opacity:.6">■</span> Opponents</p>
+ <div class="sumrow" id="statSum"></div>
+ <details class="sec"><summary><span><i class="emo" aria-hidden="true">🪜</i>Poll climb</span></summary><div class="secb"><p class="src">Where LSU has ranked each Monday this season.</p><div class="polls" id="polls"></div><p class="src" data-slot="pollNote"></p></div></details>
+ <details class="sec"><summary><span><i class="emo" aria-hidden="true">💡</i>What the numbers say</span></summary><div class="secb"><div class="grid3" style="margin-top:12px" id="insights"></div></div></details>
+ <details class="sec"><summary><span><i class="emo" aria-hidden="true">⚔️</i>LSU vs opponents, per game</span></summary><div class="secb" style="max-width:760px;margin:0 auto"><p class="src"><span style="color:var(--hi)">■</span> LSU &nbsp; <span style="opacity:.6">■</span> Opponents</p>
    <div class="vs" id="vsBars"></div>
    <p class="src">All games through <span data-ed="statsThru"></span>, computed from the box scores (<span data-slot="boxSources"></span>).</p></div></details>
  <details class="sec"><summary><span><i class="emo" aria-hidden="true">🧮</i>Advanced ratings</span></summary><div class="secb"><p>Net rating: points scored minus points allowed per 100 possessions, adjusted for the opponent. It is the best single number for team strength. Ranks are out of <span data-slot="teams"></span> teams. Lower is better.</p>
@@ -675,11 +681,20 @@ $("score").innerHTML=`<div><b>${Math.round(W+EXP)}-${Math.round(L+NWP-EXP)}</b><
 $("h-cover").textContent=COPY.cover.title;$("cvD").textContent=COPY.cover.deck;
 $("cvCards").innerHTML=COPY.cover.cards.map(c=>`<div class="card"><h3><i class="emo" aria-hidden="true">${c.e}</i>${esc(c.t)}</h3><p>${esc(c.p)}</p><a href="${esc(c.href)}">${esc(c.link)}</a></div>`).join("");
 $("stMain").innerHTML=COPY.story;$("stLine").innerHTML=COPY.timeline.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join("");
-$("rmLede").innerHTML=COPY.rumorLede;$("stLede").textContent=COPY.statsLede;
+$("rmLede").innerHTML=COPY.rumorLede;$("stLede").textContent=COPY.statsLede;$("stTitle").textContent=COPY.statsTitle;
 $("netLine").textContent=`The committee's main sorting tool. LSU is ${KP[0][1]} (${KP.slice(1,5).map(q=>q[0]+": "+q[1]).join(", ")}).`;
-$("tkO").textContent=short(NX.o).toUpperCase();$("tkD").textContent=NX.d+(NX.tv?" · "+NX.tv:"");$("tkV").textContent=NX.l==="H"?"PMAC":NX.l==="A"?"AWAY":"NEUTRAL";
-{const fitV=()=>{const t=$("tkV");t.setAttribute("font-size","24");const w=t.getComputedTextLength();if(w>58)t.setAttribute("font-size",(24*58/w).toFixed(1));};fitV();if(document.fonts)document.fonts.ready.then(fitV);}
-$("foot").textContent=`${EDITION.label} edition (version ${VERSION}). New editions every Monday. Next: ${EDITION.nextLabel}. Built for personal use from ${PAGE.sources} reporting.`;
+$("tkD").textContent=NX.d+(NX.tv?" · "+NX.tv:"");$("tkV").textContent=NX.l==="H"?"PMAC":NX.l==="A"?"AWAY":"NEUTRAL";
+/* Ticket text always fits: the stub starts at x=190 and text starts at x=16, so the name gets 164. Long names go on two lines, then shrink. */
+{const fit=(t,max,size)=>{t.setAttribute("font-size",size);const w=t.getComputedTextLength?t.getComputedTextLength():0;if(w>max)t.setAttribute("font-size",(size*max/w).toFixed(1));return w>max?size*max/w:size;};
+ const name=short(NX.o).toUpperCase(),t2=$("tkO2");
+ const fitAll=()=>{const t=$("tkO");t.setAttribute("y",56);t.textContent=name;t2.textContent="";
+  if(fit(t,164,21)<17&&name.includes(" ")){const w=name.split(" ");let k=1,best=1e9;for(let i=1;i<w.length;i++){const m=Math.max(w.slice(0,i).join(" ").length,w.slice(i).join(" ").length);if(m<best){best=m;k=i;}}
+   t.setAttribute("y",43);t.textContent=w.slice(0,k).join(" ");t2.textContent=w.slice(k).join(" ");const z=Math.min(fit(t,164,16),fit(t2,164,16));t.setAttribute("font-size",z);t2.setAttribute("font-size",z);}
+  fit($("tkD"),164,13);fit($("tkV"),58,24);};
+ /* Hidden pages and unloaded fonts measure wrong, so fit again when the cover shows and when a font arrives. */
+ fitAll();if(document.fonts){document.fonts.ready.then(fitAll);document.fonts.addEventListener?.("loadingdone",fitAll);}
+ if(window.ResizeObserver)new ResizeObserver(fitAll).observe($("tkO").ownerSVGElement);}
+$("foot").textContent=`${EDITION.label} edition, version ${VERSION}`;
 
 {const nx=new Date(EDITION.next+"T23:59:00-06:00").getTime();if(Date.now()>nx+2*864e5){const el=$("stale");el.hidden=false;el.textContent=`This is the ${EDITION.label} edition. Scores, stats and polls since then are not in yet. Editions come out on Mondays.`;}}
 /* calendar link */
@@ -800,7 +815,7 @@ drawPickSum();
   return`<button class="rg${g.sec?" sec":""}${g===NX?" nx":""}" data-i="${i}" style="background:${bg};color:${fg}" aria-label="${esc(g.d)}, ${esc(g.o)}${p!=null?", "+p+" percent win chance":""}"><small>${esc(sd(g))}</small><b>${esc(ab(g.o))}</b><em>${p!=null?p+"%":(g.o==="SEC Tournament"?"Tourney":"TBD")}</em></button>`;}).join("");
  $("vacKey").hidden=!G.some(g=>g.vac);
  const big=todo.filter(g=>g.wp!=null&&g.wp<50).length;
- $("roadSum").textContent=`${W}-${L} so far. Torvik projects ${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}. LSU is the underdog in ${big} of the ${todo.filter(g=>g.wp!=null).length} games left. Tap any game.`;
+ $("roadSum").textContent=`${W}-${L} so far. Torvik projects ${Math.round(W+exp)}-${Math.round(L+todo.filter(g=>g.wp!=null).length-exp)}. LSU is the underdog in ${big} of the ${todo.filter(g=>g.wp!=null).length} games left.`;
  $("road").addEventListener("click",e=>{const b=e.target.closest(".rg");if(b)openGame(+b.dataset.i);});}
 
 /* roster */
@@ -815,7 +830,8 @@ document.querySelectorAll(".pf").forEach(b=>{if("GFC".includes(b.dataset.f)&&!P.
 document.querySelectorAll(".pf").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".pf").forEach(c=>c.setAttribute("aria-pressed",c===b));drawRoster();}));
 const tile=c=>c.legend?`<a class="cc wade" href="#${CO.id}"><span class="cb" aria-hidden="true">${c.ini}</span><span class="ct"><small class="cr">${c.em} ${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>${esc(CO.tile)} →</em></span></a>`:`<button type="button" class="cc ${c.grp}" data-c="${c.id}"><span class="cb" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span><span class="ct"><small class="cr">${c.grp==="coach"?c.em+" ":""}${esc(c.role)}</small><b>${esc(c.name)}</b><small>${esc(c.line)}</small><em>Open card →</em></span></button>`;
 $("staff").innerHTML=STAFF.filter(c=>c.grp==="coach").map(tile).join("");
-$("staffMore").textContent="Also on staff: "+SUPPORT.map(x=>x[0]+" ("+x[1]+")").join(", ")+".";
+[["support","staffSup","supWrap"],["lead","staffLead","leadWrap"]].forEach(([k,id,w])=>{const c=STAFF.filter(x=>x.grp===k);$(id).innerHTML=c.map(tile).join("");$(w).hidden=!c.length;});
+if(SUPPORT.length){$("staffMore").hidden=false;$("staffMore").textContent="Also on staff: "+SUPPORT.map(x=>x[0]+" ("+x[1]+")").join(", ")+".";}
 const openC=id=>{const c=STAFF.find(x=>x.id===id);if(!c||c.legend)return;
  $("dNum").innerHTML=`<span class="cb big ${c.grp}" aria-hidden="true">${c.grp==="coach"?c.ini:c.em}</span>`;
  $("dName").innerHTML=`<a class="plink" href="${c.url}" title="Official LSU bio">${esc(c.name)}<span aria-hidden="true"> ↗</span><span class="sr"> (official LSU bio, opens LSUsports.net)</span></a>`;$("dSub").textContent=c.em+" "+c.role;
@@ -830,7 +846,7 @@ const openC=id=>{const c=STAFF.find(x=>x.id===id);if(!c||c.legend)return;
  +`<p class="src">Sources: ${PAGE.staffSources}.</p>`
  +`<p style="margin-top:12px"><a class="btn" href="${c.url}">${c.grp==="lead"?"Official Page":"Official LSU Bio"}</a></p>`;
  show();};
-["staff"].forEach(k=>$(k).addEventListener("click",e=>{const b=e.target.closest("button.cc");if(b)openC(b.dataset.c);}));
+["staff","staffSup","staffLead"].forEach(k=>$(k).addEventListener("click",e=>{const b=e.target.closest("button.cc");if(b)openC(b.dataset.c);}));
 const openP=n=>{
  const p=P.find(x=>x.n===n);if(!p)return;
  $("dNum").innerHTML=jersey(p.n);$("dName").innerHTML=`<a class="plink" href="${PAGE.rosterUrl}" title="Official LSU photo and bio">${esc(p.name)}<span aria-hidden="true"> ↗</span><span class="sr"> (official LSU photo and bio, opens LSUsports.net)</span></a>`;$("dSub").textContent=posName[p.pos]+" · "+p.role;
@@ -847,6 +863,10 @@ $("rosterGrid").addEventListener("click",e=>{const b=e.target.closest(".pc");if(
 
 /* stats */
 $("statSum").innerHTML=`<div><b>+${(TEAM.lsu.pts-TEAM.opp.pts).toFixed(1)}</b><span>Point margin per game</span></div><div><b>${esc(KP[0][1])}</b><span>NCAA NET</span></div><div><b>${esc(TR[0][1])}</b><span>Bart Torvik T-Rank</span></div>`;
+/* Defensive glass meters: season from the TR table, then the latest finished game from its box score. Both follow the data. */
+{const el=$("dglass"),g=done.filter(x=>x.lsu).pop(),o=TR.find(r=>r[0]==="Opp. offensive rebound %");
+ if(el&&g&&o){const s=100-parseFloat(o[1]),d=g.lsu[7]-g.lsu[6],l=100*d/(d+g.opp[6]);
+  el.innerHTML=[["Season",s],["Last game: "+(k=>PAGE.AB[k]||k)(short(g.o).replace(/^No\. \d+ /,"")),l]].map(([n,v])=>`<div class="meter"><span><b>${esc(n)}</b><b>${v.toFixed(1)}%</b></span><div class="bar"><i style="width:${v.toFixed(1)}%"></i><em style="left:70%"></em></div></div>`).join("");}}
 const VS=[["Points","pts",""],["FG %","fg","%"],["3-point %","tp","%"],["Free throw %","ft","%"],["Rebounds","reb",""],["Assists","ast",""],["Steals","stl",""],["Blocks","blk",""],["Turnovers","tov",""]];
 $("vsBars").innerHTML=VS.map(([l,k,u])=>{const a=TEAM.lsu[k],b=TEAM.opp[k],m=Math.max(a,b);return`<div class="r"><span>${l}</span><span class="bars" aria-hidden="true"><i style="width:${a/m*100}%"></i><i class="op" style="width:${b/m*100}%"></i></span><b>${a.toFixed(1)}${u}</b><span>${b.toFixed(1)}${u}</span></div>`;}).join("");
 const mrow=r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${r[2]?"No. "+esc(r[2]):""}</td></tr>`;

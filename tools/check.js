@@ -64,6 +64,11 @@ for(let i=1;i<NEWS.length;i++) if(md(NEWS[i][0])>md(NEWS[i-1][0])) fail(`NEWS ou
 if(/the Pear/i.test(js)) fail('"the Pear" appears; write "tPear"');
 if(RUMORS.length>6) fail(`RUMORS has ${RUMORS.length}; max 6`);
 for(const r of RUMORS) if(!/^https:\/\//.test(r.u)) fail(`rumor without link: ${r.t}`);
+// 7b. The Stats headline must still be true. "top-10 offense" or "best defense" is checked against Torvik's ranks in TR.
+{const C=grab('COPY'),TR=grab('TR'),rk=k=>+(TR.find(r=>r[0]==='Adjusted '+k)||[])[2],tt=C.statsTitle||'';
+  if(!tt.trim()) fail('COPY.statsTitle is missing');
+  for(const x of tt.matchAll(/top[- ](\d+) (offense|defense)/gi)) if(!(rk(x[2].toLowerCase())<=+x[1])) fail(`Stats headline says "${x[0]}" but Torvik ranks the ${x[2]} No. ${rk(x[2].toLowerCase())}`);
+  for(const x of tt.matchAll(/(?:best|No\. 1|top) (offense|defense)/gi)) if(rk(x[1].toLowerCase())!==1) fail(`Stats headline says "${x[0]}" but Torvik ranks the ${x[1]} No. ${rk(x[1].toLowerCase())}`);}
 // 8. Finished games have scores.
 const u=unscored(G,EDITION); u.fails.forEach(fail); u.warns.forEach(warn);
 // 9. The writing is new, not only the numbers.

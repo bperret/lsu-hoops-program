@@ -2,9 +2,9 @@
 
 A living gameday program for LSU basketball in 2026-27, built to send to someone getting into the team. It has two sides, men and women, with one design. One new edition of each every Monday.
 
-- **Current version:** 5.2.1
+- **Current version:** 5.3
 - **Women's data as of:** Dec. 28, 2026 (15-0; AP No. 6 from Dec. 21, Coaches No. 6 from Dec. 22). NET and stats through Dec. 27. Torvik, win chances and DraftKings odds Dec. 28. Projected seed Dec. 24. Other title odds carry their own dates.
-- **Men's data as of:** Dec. 28, 2026, before the Washington State game (13-0 on the court, 12-0 official; AP No. 4 from Dec. 21, Coaches No. 6 from Dec. 28). NET through Dec. 26. Torvik ratings, win chances and DraftKings odds Dec. 28; four factors Dec. 26. LSU box scores and player averages through Dec. 22, the last game. Other title odds and the Grantley CBB projection are from Dec. 21.
+- **Men's data as of:** Dec. 29, 2026 (14-0 on the court, 13-0 official; AP No. 4 from Dec. 21, Coaches No. 6 from Dec. 28). Box scores and player averages through Dec. 28 (Washington State). Torvik ratings and four factors Dec. 29. NET through Dec. 26. Win chances and DraftKings odds Dec. 28. Other title odds and the Grantley CBB projection are from Dec. 21.
 
 ## At A Glance
 
@@ -25,6 +25,8 @@ A living gameday program for LSU basketball in 2026-27, built to send to someone
 - `women.html` is generated. Never edit or commit it.
 - Never type a record that can be computed: write `{REC}` (this season) or `{ALL}` (the coach's LSU total) in text. The women's side also has `{CAREER}` (Mulkey's career).
 - Men: `{REC}` counts games as played. The Nov. 18 ULM win counts as a win here, always, whatever the SEC or NCAA says (Benton, Dec. 28). `vac:1` on that game in `G` draws it gray with a line through it on Road to Nashville. LSU vacated it on Dec. 15, so the official record is one win lower. Say so wherever it matters.
+- The Stats headline is `COPY.statsTitle`, weekly writing on both sides. `check.js` fails if it claims a top-10 offense or the best defense and the Torvik ranks in `TR` say otherwise.
+- The Defensive Glass bars are computed: the season from `TR`, the last game from its box row in `G`. Never type them.
 - `EDITION.statsThru` and `EDITION.netThru` feed every "through" date on the Stats page and player sheets. Update them with the data.
 - Before every push: `node tools/check.js` (data checks, both sides), then the Playwright check at 390 and 1280 wide.
 
@@ -44,7 +46,7 @@ How to work on any app is in the App Roster's [Working Rules](https://claude.ai/
 |---|---|
 | Home | Headline, three cards, projected finish, March odds, NET, Road to Nashville season grid |
 | Games | Next game with countdown, this week's scouting reports, schedule, results, box scores with four factors, picks |
-| Roster | Player cards and sheets, coach cards (Wade opens the Legend), support staff in one line |
+| Roster | Player cards and sheets, coach cards (Wade opens the Legend). Men: cards for front office, support staff and leadership. Women: other staff in one line |
 | Stats | How We Play, poll climb, team and player numbers, NET and Torvik, March odds |
 | Storylines | This week's stories, the weekly dose, the Rumor Mill, how this roster happened |
 | Legend of tPear (men) | Will Wade's career, every season record, TigerDroppings lore |
@@ -60,9 +62,9 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 | Constant | Contents |
 |---|---|
 | `EDITION`, `VERSION`, `UPDATED`, `RANK`, `POLLS` | Edition dates, version, polls |
-| `COPY` | This week's writing: cover title, deck and cards; storylines; timeline; rumor lede; stats lede |
+| `COPY` | This week's writing: cover title, deck and cards; storylines; timeline; rumor lede; stats headline and lede |
 | `G` | Every game. Played: `s`, `lsu`/`opp` box rows (FG, FGA, 3P, 3PA, FT, FTA, ORB, TRB, AST, STL, BLK, TOV, PF), `top`, `rec`. Upcoming: `t` or `day`, `tv`, `wp`, `pj` |
-| `P`, `STAFF`, `SUPPORT` | Players, coaches, support staff names |
+| `P`, `STAFF`, `SUPPORT` | Players; cards for coaches (`coach`), support staff (`support`) and leadership (`lead`); names of staff without a card |
 | `TEAM`, `KP`, `TR`, `INSIGHTS`, `ADVNOTE` | Team averages (from `tools/team_avg.js`), NET, Torvik, insight cards |
 | `MAKE`, `ODDS`, `PROJ`, `TITLE` | March odds, each with a date. Women: `MAKE` is empty because no public model gives a percentage, so `SEED` (projected seed) shows in its place |
 | `TOTALS` (women) | ESPN season totals, the second source for the box rows |
@@ -72,12 +74,21 @@ Old links (`#tourney`, `#style`, `#future`, `#guide`) open the page that now hol
 ## Tools
 
 - `tools/build.js`: writes `public/` with both sides. Vercel runs it, then `check.js`.
-- `tools/features.py <repo folder>`: opens every page in Chrome and checks the features Benton asked for (25 men, 27 women). Run `tools/build.js` first.
+- `tools/features.py <repo folder>`: opens every page in Chrome and checks the features Benton asked for (32 men, 32 women). Run `tools/build.js` first.
 - `tools/check.js`: data checks that must always pass (box scores add up, averages match, odds agree, this week is scouted, records are computed, NEWS in order, content rules).
 - `tools/team_avg.js --write` (add `women` for the women): team averages from the box rows into `data.js`.
 - `tools/torvik_odds.py` and `tools/torvik_odds_women.py`: win chances from Torvik's ratings.
 
 ## Changelog
+
+### 5.3 (Dec. 29, 2026)
+- Cover ticket: the opponent, date and venue always shrink to fit, so long names no longer cross the tear line. Tested with every opponent left, both sides.
+- Men's roster: cards are back for the nine support staff and two LSU leaders (removed in 4.0).
+- Stats, both sides: every section opens closed. Expand All and Collapse All moved above the summary numbers.
+- Stats headline moved to the weekly data, with a check that it is still true.
+- Defensive Glass: season and last game, both computed. The Louisiana Tech number is gone.
+- Footer now gives only the edition and version. "Tap any game" removed from the Road line. More space under the yellow box on Storylines.
+- Men: Washington State result (W 86-63) with full box score, player averages, Torvik ratings, one news item and the lines that previewed the game. Not refreshed: NET, polls, win chances, Rumor Mill, scouting.
 
 ### 5.2.1 (Dec. 28, 2026)
 - Polls: men stay No. 6 in the Dec. 28 Coaches poll. The AP released no men's or women's poll on Dec. 28, so the Dec. 21 AP ranks stand and `POLLS` gets no new row. The poll chart note says so on both sides; take that line out with the next AP poll. The women's Coaches poll is still Dec. 22 (next one Tuesday).
